@@ -1,0 +1,2747 @@
+{
+  "id": "genetics",
+  "title": "The Cartoon Guide to Genetics",
+  "subtitle": "Peas, Chromosomes, DNA, and the Code of Life!",
+  "author": "Larry Gonick & Mark Wheelis",
+  "icon": "🧬",
+  "color": "#10B981",
+  "description": "Explore the history of heredity, Mendel's pea plants, chromosomes, DNA, the genetic code, gene regulation, and genetic engineering!",
+  "questions": [
+    {
+      "id": "gen_16",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "What is selective breeding?",
+      "options": [
+        "Separating organisms by age",
+        "Changing an animal's diet",
+        "Choosing offspring at random",
+        "Choosing parents with desired traits"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about how farmers control mating.",
+      "explanation": "Breeders choose which individuals reproduce, increasing the chance of desired inherited traits in later generations."
+    },
+    {
+      "id": "gen_17",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "What term describes the transfer of characteristics from parents to offspring?",
+      "acceptedAnswers": [
+        "heredity",
+        "inheritance"
+      ],
+      "hint": "It explains family resemblance.",
+      "explanation": "Heredity is the transmission of biological characteristics between generations."
+    },
+    {
+      "id": "gen_18",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "A farmer saves seeds only from the plants with the largest fruit for many generations. What is the farmer doing?",
+      "options": [
+        "Preventing all reproduction",
+        "Making every plant genetically identical",
+        "Selecting for larger fruit",
+        "Testing spontaneous generation"
+      ],
+      "answerIndex": 2,
+      "hint": "Consider which plants are allowed to contribute seeds.",
+      "explanation": "Repeated selection can increase inherited traits that contribute to larger fruit."
+    },
+    {
+      "id": "gen_19",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "Why did observing domesticated animals help people understand reproduction?",
+      "options": [
+        "People could repeatedly observe mating and later births",
+        "Domestication eliminated inherited differences",
+        "Animals revealed chromosomes to the naked eye",
+        "All animals reproduced without mating"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about the advantage of keeping animals nearby.",
+      "explanation": "Keeping animals allowed people to observe the timing and patterns of reproduction."
+    },
+    {
+      "id": "gen_20",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "What is the transfer of pollen to the receptive part of a flower called?",
+      "acceptedAnswers": [
+        "pollination"
+      ],
+      "hint": "It occurs before seeds develop.",
+      "explanation": "Pollination allows pollen to reach the female reproductive structures of a flower."
+    },
+    {
+      "id": "gen_21",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "In the story of Jacob's flock, what observation was important for genetics?",
+      "options": [
+        "Speckled animals could not reproduce",
+        "All offspring matched their parents exactly",
+        "Willow branches always made offspring black",
+        "Black animals sometimes produced speckled offspring"
+      ],
+      "answerIndex": 3,
+      "hint": "Separate the observed outcome from the explanation people gave it.",
+      "explanation": "The offspring's appearance showed that traits not apparent in parents can appear in descendants."
+    },
+    {
+      "id": "gen_22",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "Which statement best describes Hippocrates' historical theory of heredity?",
+      "options": [
+        "Traits came entirely from the environment",
+        "Genes were carried on chromosomes",
+        "Only the mother's egg contained hereditary material",
+        "Reproductive fluids collected contributions from different body parts"
+      ],
+      "answerIndex": 3,
+      "hint": "This theory was developed long before microscopes revealed cells.",
+      "explanation": "Hippocrates proposed that material from body parts entered reproductive fluids; this is a historical idea, not modern genetics."
+    },
+    {
+      "id": "gen_23",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "What did Aristotle incorrectly propose about the parents' contributions to a child?",
+      "options": [
+        "Only the mother supplied the inherited form",
+        "Both parents supplied chromosomes equally",
+        "Neither parent contributed to heredity",
+        "The father supplied the inherited form and the mother supplied material"
+      ],
+      "answerIndex": 3,
+      "hint": "Recall the unequal roles he assigned to the two parents.",
+      "explanation": "Aristotle's theory denied the mother's equivalent hereditary contribution, unlike modern genetics."
+    },
+    {
+      "id": "gen_24",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "What was the old belief that living organisms could arise directly from nonliving matter called?",
+      "acceptedAnswers": [
+        "spontaneous generation"
+      ],
+      "hint": "People once thought maggots arose from decaying meat.",
+      "explanation": "Spontaneous generation was the mistaken explanation that organisms routinely arose from nonliving material."
+    },
+    {
+      "id": "gen_25",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "Why did Francesco Redi cover some jars of meat with cheesecloth?",
+      "options": [
+        "To make the meat a different kind of food",
+        "To keep flies away while allowing air to enter",
+        "To prevent all moisture from escaping",
+        "To keep the meat colder than the uncovered jars"
+      ],
+      "answerIndex": 1,
+      "hint": "Consider which variable the covering changed.",
+      "explanation": "The cover prevented flies from reaching the meat, testing whether flies were necessary for maggots to appear there."
+    },
+    {
+      "id": "gen_26",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "Redi found maggots on meat in open jars but not on meat protected from flies. What did this support?",
+      "options": [
+        "Maggots come from flies rather than the meat itself",
+        "All meat contains visible fly eggs before storage",
+        "Maggots cannot survive in air",
+        "Air alone creates maggots"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about what the two sets of jars had in common.",
+      "explanation": "The result linked maggots to flies' access rather than spontaneous generation from meat."
+    },
+    {
+      "id": "gen_27",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "What instrument allowed Anton van Leeuwenhoek to study tiny organisms?",
+      "acceptedAnswers": [
+        "microscope",
+        "light microscope"
+      ],
+      "hint": "It makes very small objects visible.",
+      "explanation": "Leeuwenhoek used magnifying lenses to observe microorganisms and follow the lives of small animals."
+    },
+    {
+      "id": "gen_28",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "What was wrong with the preformation theory that sperm contained a complete miniature person?",
+      "options": [
+        "It required animals to reproduce asexually",
+        "It correctly described chromosomes but not genes",
+        "It failed to explain how the embryo actually develops and both parents contribute",
+        "It predicted that sperm had no hereditary role"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about whether a miniature individual explains inheritance from both parents.",
+      "explanation": "Preformation is an obsolete theory: an embryo develops from a fertilized egg rather than an already formed tiny person."
+    },
+    {
+      "id": "gen_29",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "What is the union of a sperm and an egg called?",
+      "acceptedAnswers": [
+        "fertilization",
+        "fertilisation"
+      ],
+      "hint": "It begins the development of a sexually produced offspring.",
+      "explanation": "Oscar Hertwig observed that fertilization involves the union of one sperm and one egg."
+    },
+    {
+      "id": "gen_30",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Early Ideas About Heredity",
+      "question": "Why was the mammalian egg historically difficult to find?",
+      "options": [
+        "It is microscopic and relatively few are produced",
+        "It is larger than most organs",
+        "It is present only in birds",
+        "It is made only after birth of the offspring"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the abundance of sperm with that of eggs.",
+      "explanation": "Mammals produce relatively few eggs, and those eggs are very small."
+    },
+    {
+      "id": "gen_01",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "Which plant did Austrian monk Gregor Mendel famously cultivate and cross-breed in his monastery garden to discover the laws of inheritance?",
+      "options": [
+        "Garden pea plants (Pisum sativum)",
+        "Fruit fly apple trees",
+        "Red and white roses",
+        "Sweet corn kernels"
+      ],
+      "answerIndex": 0,
+      "hint": "They grow quickly, have clear traits like purple vs. white flowers, and can self-pollinate!",
+      "explanation": "Mendel worked with garden pea plants (Pisum sativum) between 1856 and 1863, carefully breeding thousands of plants to track traits like seed shape and plant height."
+    },
+    {
+      "id": "gen_31",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "What does it mean when a plant variety breeds true for a trait?",
+      "options": [
+        "It acquires a new trait in every generation",
+        "It produces offspring with many different traits",
+        "It reliably produces offspring with the same trait",
+        "It cannot reproduce without another species"
+      ],
+      "answerIndex": 2,
+      "hint": "Consider what happens when members of that variety reproduce.",
+      "explanation": "A true-breeding variety reliably produces offspring with the same inherited characteristic under the relevant breeding conditions."
+    },
+    {
+      "id": "gen_32",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "What is a hybrid in the book's discussion of breeding?",
+      "options": [
+        "Offspring of parents from different varieties",
+        "An offspring produced only by self-fertilization",
+        "A parent that never reproduces",
+        "A group of genetically identical cells"
+      ],
+      "answerIndex": 0,
+      "hint": "Think of a cross between two distinct varieties.",
+      "explanation": "A hybrid combines hereditary contributions from different varieties, such as tall and short pea plants."
+    },
+    {
+      "id": "gen_33",
+      "type": "short_answer",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "What term did early breeders use for an unexpected individual with a new inherited characteristic?",
+      "acceptedAnswers": [
+        "sport",
+        "sports"
+      ],
+      "hint": "It is an older breeding term, not an athletic activity.",
+      "explanation": "A sport is an unusual individual differing from its parents, sometimes offering a new trait for breeding."
+    },
+    {
+      "id": "gen_34",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "Why did nineteenth-century breeders cross useful sports with ordinary varieties?",
+      "options": [
+        "To prevent inherited traits from being transmitted",
+        "To remove every difference between species",
+        "To show that plants do not have sex organs",
+        "To establish new varieties with useful traits"
+      ],
+      "answerIndex": 3,
+      "hint": "Consider why a breeder might want an unusual characteristic to persist.",
+      "explanation": "Breeders could select descendants carrying a useful new trait and develop stable varieties."
+    },
+    {
+      "id": "gen_35",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "Which earlier research mistake did Mendel avoid?",
+      "options": [
+        "Counting offspring carefully",
+        "Controlling which plants supplied pollen",
+        "Crossing varieties that differed in too many traits at once",
+        "Using true-breeding varieties"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about how to keep an experiment interpretable.",
+      "explanation": "Starting with clearly defined contrasting traits made inheritance patterns easier to analyze."
+    },
+    {
+      "id": "gen_36",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "Why were peas particularly useful for Mendel's experiments?",
+      "options": [
+        "They reproduced only through grafting",
+        "They had no inherited variation",
+        "They had stable varieties with clear contrasting traits and could form hybrids",
+        "Every cross gave exactly identical results"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about what makes traits easy to count.",
+      "explanation": "Peas offered observable differences such as height and seed shape and allowed controlled breeding."
+    },
+    {
+      "id": "gen_37",
+      "type": "short_answer",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "What are the pollen-producing structures of a pea flower called?",
+      "acceptedAnswers": [
+        "anthers",
+        "anther"
+      ],
+      "hint": "Mendel removed these before they matured.",
+      "explanation": "Anthers produce pollen; removing them prevents unwanted self-pollination."
+    },
+    {
+      "id": "gen_38",
+      "type": "short_answer",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "What is the part of a flower on which Mendel placed pollen from a chosen parent?",
+      "acceptedAnswers": [
+        "stigma",
+        "the stigma"
+      ],
+      "hint": "It is the receptive structure on the female part of the flower.",
+      "explanation": "Pollen lands on the stigma during pollination."
+    },
+    {
+      "id": "gen_39",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "Why did Mendel remove immature anthers before making a controlled cross?",
+      "options": [
+        "To change the alleles inside the egg",
+        "To stop the flower producing eggs",
+        "To make the plant shorter",
+        "To prevent the flower from fertilizing itself"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about the source of the flower's pollen.",
+      "explanation": "Removing anthers prevented the flower's own pollen from interfering with the planned cross."
+    },
+    {
+      "id": "gen_40",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "Why did Mendel cover flowers with bags after applying selected pollen?",
+      "options": [
+        "To make the plants breed true instantly",
+        "To exclude stray pollen",
+        "To keep seeds from becoming round",
+        "To stop the egg from forming"
+      ],
+      "answerIndex": 1,
+      "hint": "Consider other pollen that might reach the flower.",
+      "explanation": "The bags helped ensure that the chosen pollen donor was the actual parent."
+    },
+    {
+      "id": "gen_41",
+      "type": "short_answer",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "What is fertilization using pollen from the same plant called?",
+      "acceptedAnswers": [
+        "self-fertilization",
+        "self fertilization",
+        "self-pollination",
+        "self pollination",
+        "selfing"
+      ],
+      "hint": "Pea flowers can do this without a second plant.",
+      "explanation": "Peas can self-pollinate and self-fertilize because their flowers contain both male and female reproductive structures."
+    },
+    {
+      "id": "gen_42",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "Which of these was a contrasting seed-shape trait Mendel studied?",
+      "options": [
+        "Large versus transparent",
+        "Red versus striped",
+        "Hard versus hollow",
+        "Round versus wrinkled"
+      ],
+      "answerIndex": 3,
+      "hint": "Recall how the book depicts the two kinds of peas.",
+      "explanation": "Round and wrinkled peas were easily distinguished and counted in Mendel's crosses."
+    },
+    {
+      "id": "gen_43",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "What happened when Mendel crossed true-breeding tall peas with true-breeding short peas?",
+      "options": [
+        "All first-generation offspring were tall",
+        "All were short",
+        "Half were short",
+        "All were medium height"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about whether the parents' traits blended.",
+      "explanation": "Tallness was dominant in the particular varieties used by Mendel, so the hybrids were tall."
+    },
+    {
+      "id": "gen_44",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden and Selective Breeding",
+      "question": "What two things did Mendel carefully record to discover numerical inheritance patterns?",
+      "options": [
+        "Only the total number of seeds without classifying them",
+        "Only the color of the parent plants",
+        "The traits of offspring and the number in each category",
+        "The order in which plants were watered"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about what is needed to calculate a ratio.",
+      "explanation": "Counting offspring in each trait category allowed Mendel to compare observations with predicted ratios."
+    },
+    {
+      "id": "gen_02",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "When an organism carries two different versions (alleles) of a gene, the allele that masks or hides the other is called _______.",
+      "acceptedAnswers": [
+        "dominant",
+        "the dominant allele",
+        "dominant allele"
+      ],
+      "hint": "The opposite of 'recessive'.",
+      "explanation": "A dominant allele expresses its phenotype even if only one copy is present (like tall T over short t). The hidden trait is called recessive!"
+    },
+    {
+      "id": "gen_03",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "When Mendel crossed purebred tall pea plants (TT) with purebred short pea plants (tt), all the offspring in the first generation (F1) were tall. What happened when he allowed these F1 plants to self-pollinate (F2 generation)?",
+      "options": [
+        "The short trait reappeared in a 3 tall to 1 short ratio",
+        "Every single offspring was medium height",
+        "All the offspring became short",
+        "Only purple flowers grew, with no short plants ever again"
+      ],
+      "answerIndex": 0,
+      "hint": "The famous Mendelian 3:1 ratio!",
+      "explanation": "In the F2 generation, 75% were tall (TT or Tt) and 25% were short (tt). The recessive trait wasn't destroyed; it was just hidden!"
+    },
+    {
+      "id": "gen_04",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "Different versions or variations of the same gene (such as purple flower vs. white flower) are called _______.",
+      "acceptedAnswers": [
+        "alleles",
+        "allele"
+      ],
+      "hint": "Starts with 'A'. You inherit one of these from mom and one from dad.",
+      "explanation": "Alleles are alternative forms of a gene located at the same spot on a chromosome. For example, 'T' for tall and 't' for dwarf."
+    },
+    {
+      "id": "gen_05",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "In genetics, what is the difference between a GENOTYPE and a PHENOTYPE?",
+      "options": [
+        "Genotype is the combination of alleles (like Aa), while phenotype is an observable trait (like tallness)",
+        "Genotype is for plants, phenotype is for animals",
+        "Phenotype is inherited from the father, genotype from the mother",
+        "Genotype changes with age, phenotype is permanent"
+      ],
+      "answerIndex": 0,
+      "hint": "'Pheno' relates to physical appearance; 'Geno' relates to the underlying genes.",
+      "explanation": "Genotype is the combination of alleles (such as AA, Aa or aa). Phenotype is an observable characteristic (such as tall or short stature)."
+    },
+    {
+      "id": "gen_45",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "In the book's pea example, what is the genotype of a true-breeding short plant if A is tall and a is short?",
+      "acceptedAnswers": [
+        "aa"
+      ],
+      "hint": "A true-breeding plant has two matching alleles.",
+      "explanation": "A short plant must carry two recessive a alleles in this simple model."
+    },
+    {
+      "id": "gen_46",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "What is an organism called when it has two identical alleles of a gene?",
+      "acceptedAnswers": [
+        "homozygous",
+        "homozygote"
+      ],
+      "hint": "The first part of the word means same.",
+      "explanation": "AA and aa are homozygous genotypes because the alleles match."
+    },
+    {
+      "id": "gen_47",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "What is an organism called when it has two different alleles of a gene?",
+      "acceptedAnswers": [
+        "heterozygous",
+        "heterozygote"
+      ],
+      "hint": "The first part of the word means different.",
+      "explanation": "Aa is heterozygous because its two alleles differ."
+    },
+    {
+      "id": "gen_48",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "If A is dominant for tallness, which two genotypes produce the same tall phenotype?",
+      "options": [
+        "AA and aa",
+        "Only aa",
+        "AA and Aa",
+        "Aa and aa"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about whether one dominant copy is enough.",
+      "explanation": "Either AA or Aa produces tallness under complete dominance."
+    },
+    {
+      "id": "gen_49",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "An Aa pea self-fertilizes. What is the expected genotype ratio?",
+      "options": [
+        "1 AA : 1 Aa",
+        "2 AA : 1 Aa : 1 aa",
+        "1 AA : 2 Aa : 1 aa",
+        "3 AA : 1 aa"
+      ],
+      "answerIndex": 2,
+      "hint": "List the four combinations of pollen and egg alleles.",
+      "explanation": "The four equally likely combinations are AA, Aa, aA and aa."
+    },
+    {
+      "id": "gen_50",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "What is the expected chance of a short offspring from Aa × Aa, with A dominant for tallness?",
+      "acceptedAnswers": [
+        "25%",
+        "25 percent",
+        "1/4",
+        "one quarter",
+        "0.25"
+      ],
+      "hint": "A short offspring needs an a from each parent.",
+      "explanation": "One of the four equally likely combinations is aa, so the probability is one quarter."
+    },
+    {
+      "id": "gen_51",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "An Aa tall plant is crossed with an aa short plant. What phenotype ratio is expected?",
+      "options": [
+        "All short",
+        "All tall",
+        "3 tall : 1 short",
+        "1 tall : 1 short"
+      ],
+      "answerIndex": 3,
+      "hint": "The short parent can provide only a.",
+      "explanation": "Half of the offspring are Aa and half are aa."
+    },
+    {
+      "id": "gen_52",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "Among the tall offspring of an Aa × Aa cross, what fraction is expected to be true-breeding tall?",
+      "options": [
+        "1/3",
+        "3/4",
+        "1/4",
+        "1/2"
+      ],
+      "answerIndex": 0,
+      "hint": "Exclude the short offspring before calculating the fraction.",
+      "explanation": "Among the three tall outcomes, only AA is true-breeding."
+    },
+    {
+      "id": "gen_53",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "If height A/a and seed shape S/s assort independently, which gametes can an AaSs plant make?",
+      "options": [
+        "AA, aa, SS, ss",
+        "Aa, Ss only",
+        "AS and as only",
+        "AS, As, aS, as"
+      ],
+      "answerIndex": 3,
+      "hint": "Each gamete receives one allele from each gene.",
+      "explanation": "Independent assortment permits all four combinations in equal proportions."
+    },
+    {
+      "id": "gen_54",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "What phenotype ratio is expected from AaSs × AaSs if both genes assort independently and show complete dominance?",
+      "acceptedAnswers": [
+        "9:3:3:1",
+        "9 3 3 1",
+        "9 to 3 to 3 to 1"
+      ],
+      "hint": "Consider the 16 equally likely combinations in a two-gene cross.",
+      "explanation": "The expected categories are nine double-dominant, three of each single-dominant type and one double-recessive."
+    },
+    {
+      "id": "gen_55",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
+      "question": "How could a breeder distinguish an AA tall plant from an Aa tall plant?",
+      "options": [
+        "Cross it with an aa plant and look for short offspring",
+        "Assume any tall plant is AA",
+        "Measure the tall plant's height once",
+        "Cross it with an AA plant and count only tall offspring"
+      ],
+      "answerIndex": 0,
+      "hint": "A recessive offspring reveals an allele hidden in its parent.",
+      "explanation": "An Aa plant can produce aa offspring in a test cross; an AA plant cannot under this model."
+    },
+    {
+      "id": "gen_56",
+      "type": "short_answer",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What are the basic structural units of organisms that Hooke observed in cork?",
+      "acceptedAnswers": [
+        "cells",
+        "cell"
+      ],
+      "hint": "They are the tiny compartments of living tissues.",
+      "explanation": "Hooke described the cell-like compartments in cork, and later research established cells as basic units of life."
+    },
+    {
+      "id": "gen_57",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "How do new cells generally arise in the book's account of cell theory?",
+      "options": [
+        "By crystallization of water",
+        "By division of existing cells",
+        "By spontaneous generation from nutrients",
+        "By fusion of all neighboring cells"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about how a growing tissue increases its cell count.",
+      "explanation": "Cells arise through division of pre-existing cells."
+    },
+    {
+      "id": "gen_58",
+      "type": "short_answer",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What structure in a typical plant or animal cell contains the chromosomes?",
+      "acceptedAnswers": [
+        "nucleus",
+        "the nucleus",
+        "cell nucleus"
+      ],
+      "hint": "It is a distinct compartment inside the cell.",
+      "explanation": "The nucleus contains the cell's nuclear chromosomes."
+    },
+    {
+      "id": "gen_59",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "Why were chromosomes given a name relating to color?",
+      "options": [
+        "Their DNA naturally glowed in darkness",
+        "Their colors determined every inherited trait",
+        "They were always green",
+        "They could be seen after staining"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about how early microscopists made structures visible.",
+      "explanation": "Chromosomes absorb certain stains, making them easier to observe microscopically."
+    },
+    {
+      "id": "gen_60",
+      "type": "short_answer",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What is the process of nuclear division that normally gives two daughter cells matching chromosome sets?",
+      "acceptedAnswers": [
+        "mitosis"
+      ],
+      "hint": "It occurs during ordinary growth and tissue renewal.",
+      "explanation": "Mitosis distributes duplicated chromosomes to daughter nuclei."
+    },
+    {
+      "id": "gen_61",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What happens to each chromosome before mitosis?",
+      "options": [
+        "It is divided into gametes",
+        "Its DNA is copied",
+        "It joins permanently to its homolog",
+        "It loses all its genes"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about what must happen before two cells get matching sets.",
+      "explanation": "DNA replication generates two sister chromatids before mitosis."
+    },
+    {
+      "id": "gen_62",
+      "type": "short_answer",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What is the region that joins sister chromatids and helps connect them to the spindle?",
+      "acceptedAnswers": [
+        "centromere",
+        "the centromere"
+      ],
+      "hint": "It is the constricted region of a duplicated chromosome.",
+      "explanation": "The centromere region organizes attachments that allow chromatids to be moved during division."
+    },
+    {
+      "id": "gen_63",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What is the role of spindle fibers during mitosis?",
+      "options": [
+        "They help move chromosomes apart",
+        "They translate RNA into protein",
+        "They make the cell's sugar",
+        "They digest the nuclear DNA"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about the need to move matching copies to opposite sides.",
+      "explanation": "The spindle attaches to chromosomes and helps separate sister chromatids."
+    },
+    {
+      "id": "gen_64",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "Why do chromosomes become easier to see during cell division?",
+      "options": [
+        "They multiply without copying DNA",
+        "They absorb all of the cell's water",
+        "They permanently leave the nucleus",
+        "They condense into compact structures"
+      ],
+      "answerIndex": 3,
+      "hint": "Consider the difference between loose threads and tightly bundled threads.",
+      "explanation": "Condensation makes individual chromosomes more compact and visible."
+    },
+    {
+      "id": "gen_65",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "A diploid cell has six chromosomes. How many chromosomes should each daughter cell have after normal mitosis?",
+      "options": [
+        "2",
+        "12",
+        "6",
+        "3"
+      ],
+      "answerIndex": 2,
+      "hint": "Mitosis preserves chromosome number.",
+      "explanation": "Each daughter gets a complete six-chromosome set."
+    },
+    {
+      "id": "gen_66",
+      "type": "short_answer",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What name is given to the two cells produced by an ordinary cell division?",
+      "acceptedAnswers": [
+        "daughter cells",
+        "daughter cell"
+      ],
+      "hint": "It is a family relationship term.",
+      "explanation": "The resulting cells are called daughter cells."
+    },
+    {
+      "id": "gen_67",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "During mitosis, what must separate to ensure that both daughter nuclei get a copy of every chromosome?",
+      "options": [
+        "Pollen grains",
+        "Entire homologous pairs without their copies separating",
+        "Amino acids",
+        "Sister chromatids"
+      ],
+      "answerIndex": 3,
+      "hint": "Recall what was produced when DNA was replicated.",
+      "explanation": "Each sister chromatid becomes a chromosome in one daughter nucleus."
+    },
+    {
+      "id": "gen_68",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What would be a consequence if a duplicated chromosome failed to separate during mitosis?",
+      "options": [
+        "Both daughters would necessarily have the correct chromosome count",
+        "All chromosomes would become gametes",
+        "The DNA sequence would be replaced by RNA",
+        "The daughter cells could receive unequal chromosome numbers"
+      ],
+      "answerIndex": 3,
+      "hint": "Follow the two chromosome copies to their destinations.",
+      "explanation": "A segregation error can leave one cell with an extra copy and another missing a copy."
+    },
+    {
+      "id": "gen_69",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "Why do skin cells and muscle cells usually retain the same nuclear genetic instructions?",
+      "options": [
+        "They have no nuclei",
+        "They descend from cells that copied and distributed their chromosomes",
+        "They receive different chromosomes at each division",
+        "They acquire genes only from their surroundings"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about the accuracy of ordinary cell division.",
+      "explanation": "Mitosis normally preserves the nuclear genome even as cells develop different roles."
+    },
+    {
+      "id": "gen_70",
+      "type": "short_answer",
+      "chapter": "Chapter 4: Cells, Chromosomes and Mitosis",
+      "question": "What is the usual human body-cell chromosome number?",
+      "acceptedAnswers": [
+        "46",
+        "46 chromosomes",
+        "23 pairs"
+      ],
+      "hint": "Humans have two sets of 23 chromosomes.",
+      "explanation": "Most nucleated human somatic cells contain 46 chromosomes arranged in 23 pairs."
+    },
+    {
+      "id": "gen_06",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "The special type of cell division that reduces the chromosome count by half to produce sperm and egg cells (gametes) is called _______.",
+      "acceptedAnswers": [
+        "meiosis",
+        "reduction division"
+      ],
+      "hint": "Compare ordinary body-cell division with the special division used in sexual reproduction.",
+      "explanation": "Meiosis reduces the number of chromosome sets by half. In animals it produces haploid reproductive cells or their precursors, so fertilization can restore the diploid set."
+    },
+    {
+      "id": "gen_71",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "What name is given to a cell that has one complete set of chromosomes?",
+      "acceptedAnswers": [
+        "haploid",
+        "haploid cell"
+      ],
+      "hint": "Gametes are examples.",
+      "explanation": "A haploid cell has one chromosome set rather than two."
+    },
+    {
+      "id": "gen_72",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "What name is given to a cell with two sets of chromosomes?",
+      "acceptedAnswers": [
+        "diploid",
+        "diploid cell"
+      ],
+      "hint": "The prefix refers to two.",
+      "explanation": "A typical diploid cell has one set of chromosomes from each parent."
+    },
+    {
+      "id": "gen_73",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "Why must gametes have half the ordinary chromosome count in a diploid sexual species?",
+      "options": [
+        "Chromosomes are destroyed after fertilization",
+        "The egg must have twice as many chromosomes as the sperm",
+        "Only sperm contributes chromosomes",
+        "Fertilization combines two gametes and restores the diploid number"
+      ],
+      "answerIndex": 3,
+      "hint": "Add the two gamete chromosome sets.",
+      "explanation": "Two haploid gametes unite to produce a diploid zygote."
+    },
+    {
+      "id": "gen_74",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "What are the matched maternal and paternal chromosomes of a pair called?",
+      "acceptedAnswers": [
+        "homologous chromosomes",
+        "homologs",
+        "homologues",
+        "homologous pair"
+      ],
+      "hint": "They carry corresponding genes.",
+      "explanation": "Homologous chromosomes contain corresponding loci, although their alleles may differ."
+    },
+    {
+      "id": "gen_75",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "How many nuclear divisions take place during meiosis?",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "answerIndex": 2,
+      "hint": "Consider what happens first to homologs and then to sister chromatids.",
+      "explanation": "Meiosis involves two divisions following one round of DNA replication."
+    },
+    {
+      "id": "gen_76",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "What separates during the first meiotic division?",
+      "options": [
+        "Homologous chromosomes",
+        "Individual bases within DNA",
+        "Amino acids in proteins",
+        "Sister chromatids in every chromosome"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about how the number of chromosome sets is reduced.",
+      "explanation": "Homologous chromosomes separate in meiosis I, reducing the number of chromosome sets."
+    },
+    {
+      "id": "gen_77",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "What separates during the second meiotic division?",
+      "options": [
+        "Homologous pairs that have not yet separated",
+        "The two parents' whole genomes intact",
+        "Sister chromatids",
+        "DNA bases from their sugars"
+      ],
+      "answerIndex": 2,
+      "hint": "Compare this division with mitosis.",
+      "explanation": "Meiosis II separates sister chromatids."
+    },
+    {
+      "id": "gen_78",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "A diploid cell with eight chromosomes makes haploid gametes. How many chromosomes should each gamete contain?",
+      "acceptedAnswers": [
+        "4",
+        "four",
+        "4 chromosomes"
+      ],
+      "hint": "Divide the chromosome count by two.",
+      "explanation": "A haploid gamete receives one chromosome from each of four homologous pairs."
+    },
+    {
+      "id": "gen_79",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "How many chromosomes are normally found in a human egg or sperm cell?",
+      "options": [
+        "23",
+        "22",
+        "44",
+        "46"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare gametes with the diploid human chromosome count.",
+      "explanation": "Human gametes normally contain one set of 23 chromosomes."
+    },
+    {
+      "id": "gen_80",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "Ignoring crossing over, how many different combinations of maternal and paternal chromosomes can a cell with three homologous pairs produce in gametes?",
+      "options": [
+        "6",
+        "9",
+        "8",
+        "3"
+      ],
+      "answerIndex": 2,
+      "hint": "Each pair provides two independent possibilities.",
+      "explanation": "Three independent pairs give 2 × 2 × 2 = 8 possible combinations."
+    },
+    {
+      "id": "gen_81",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "Why did chromosome behavior support Mendel's idea of paired hereditary factors?",
+      "options": [
+        "Homologs occur in pairs and separate into gametes",
+        "Chromosomes blend permanently at fertilization",
+        "Only one parent supplies chromosomes",
+        "Chromosome number doubles in each gamete"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare segregation of alleles with segregation of chromosomes.",
+      "explanation": "The pairing and segregation of homologs explain why allele pairs separate during gamete formation."
+    },
+    {
+      "id": "gen_82",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "In what year was Mendel's work independently rediscovered by other scientists?",
+      "acceptedAnswers": [
+        "1900"
+      ],
+      "hint": "It happened at the start of the twentieth century.",
+      "explanation": "Hugo de Vries, Carl Correns and Erich von Tschermak rediscovered Mendel's work in 1900."
+    },
+    {
+      "id": "gen_83",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "Which group in the book can include naturally haploid individuals?",
+      "options": [
+        "Male honeybees",
+        "All female birds",
+        "All adult mammals",
+        "All flowering plants"
+      ],
+      "answerIndex": 0,
+      "hint": "Think of the book's example of bee reproduction.",
+      "explanation": "Male honeybees typically develop from unfertilized eggs and are haploid."
+    },
+    {
+      "id": "gen_84",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Meiosis and Chromosome Inheritance",
+      "question": "What term describes organisms with more than two complete chromosome sets?",
+      "acceptedAnswers": [
+        "polyploid",
+        "polyploidy",
+        "polyploid organisms"
+      ],
+      "hint": "The prefix means many.",
+      "explanation": "Polyploid organisms carry multiple complete chromosome sets; this occurs in many plants."
+    },
+    {
+      "id": "gen_07",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "Why did geneticist Thomas Hunt Morgan choose the tiny fruit fly (Drosophila melanogaster) for his lab experiments?",
+      "options": [
+        "They reproduce every 2 weeks, lay hundreds of eggs, and have only 4 pairs of chromosomes",
+        "Fruit flies have human-like teeth and hair",
+        "They can survive for 10 years without food",
+        "Their DNA is green under regular sunlight"
+      ],
+      "answerIndex": 0,
+      "hint": "Quick generation turnaround and easy storage in glass milk bottles!",
+      "explanation": "Morgan's 'Fly Room' at Columbia University thrived because fruit flies reproduce rapidly (new generation in 10-14 days), produce huge broods, and have simple chromosomes!"
+    },
+    {
+      "id": "gen_85",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "Why must many genes lie on each chromosome?",
+      "options": [
+        "There are far more genes than chromosomes",
+        "Every chromosome carries only one gene",
+        "Alleles never occur on chromosomes",
+        "Genes are found exclusively outside the nucleus"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the number of inherited traits with the number of chromosomes.",
+      "explanation": "The relatively small number of chromosomes must carry many genes."
+    },
+    {
+      "id": "gen_86",
+      "type": "short_answer",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "What is the tendency for genes on the same chromosome to be inherited together called?",
+      "acceptedAnswers": [
+        "linkage",
+        "genetic linkage"
+      ],
+      "hint": "It limits independent assortment.",
+      "explanation": "Linked genes are physically connected on a chromosome and may travel together into a gamete."
+    },
+    {
+      "id": "gen_87",
+      "type": "short_answer",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "What is the exchange of corresponding DNA segments between homologous chromosomes during meiosis called?",
+      "acceptedAnswers": [
+        "crossing over",
+        "crossing-over",
+        "recombination",
+        "genetic recombination"
+      ],
+      "hint": "It can make new combinations of linked alleles.",
+      "explanation": "Crossing over exchanges DNA between homologous chromosomes, creating recombinant chromosomes."
+    },
+    {
+      "id": "gen_88",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "Two linked genes lie very close together. How often are they usually separated by crossing over compared with genes farther apart?",
+      "options": [
+        "More often",
+        "Less often",
+        "Always in every gamete",
+        "Exactly as often"
+      ],
+      "answerIndex": 1,
+      "hint": "Consider the amount of chromosome between the genes.",
+      "explanation": "Nearby genes have fewer opportunities for a crossover between them."
+    },
+    {
+      "id": "gen_89",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "In the book's tomato example, a cross produces mostly parental trait combinations and a few new combinations. What best explains this?",
+      "options": [
+        "Blending of the parental genes",
+        "Complete linkage with no crossing over",
+        "Perfect independent assortment",
+        "Linkage with some crossing over"
+      ],
+      "answerIndex": 3,
+      "hint": "The rare combinations suggest that linked genes can sometimes separate.",
+      "explanation": "The genes are linked, but crossing over sometimes creates recombinant offspring."
+    },
+    {
+      "id": "gen_90",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "In a test cross, 96 of 100 offspring have parental combinations and four are recombinant. What is the recombination frequency?",
+      "options": [
+        "50%",
+        "96%",
+        "25%",
+        "4%"
+      ],
+      "answerIndex": 3,
+      "hint": "Count only offspring with new combinations.",
+      "explanation": "Four recombinant offspring out of 100 give a recombination frequency of 4%."
+    },
+    {
+      "id": "gen_91",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "Which pair of genes is likely closest together, if their observed recombination frequencies are 2%, 10%, 20%, and 35% respectively?",
+      "options": [
+        "The pair with 35%",
+        "The pair with 20%",
+        "The pair with 10%",
+        "The pair with 2%"
+      ],
+      "answerIndex": 3,
+      "hint": "The closest pair is least often separated.",
+      "explanation": "Low recombination frequency usually indicates nearby loci on the same chromosome."
+    },
+    {
+      "id": "gen_92",
+      "type": "short_answer",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "What do geneticists call a diagram showing the relative positions of genes on a chromosome?",
+      "acceptedAnswers": [
+        "gene map",
+        "genetic map",
+        "linkage map",
+        "chromosome map"
+      ],
+      "hint": "Crossing-over frequencies can be used to build one.",
+      "explanation": "A genetic map uses recombination data to estimate relative gene positions."
+    },
+    {
+      "id": "gen_93",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "What are the typical human sex chromosome combinations described in the book?",
+      "options": [
+        "XO and YY only",
+        "XX and XY",
+        "XX and YY",
+        "AA and Aa"
+      ],
+      "answerIndex": 1,
+      "hint": "They involve two differently named chromosomes.",
+      "explanation": "XX and XY are the usual human chromosomal patterns, although other variations occur."
+    },
+    {
+      "id": "gen_94",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "In the typical human XX/XY model, which gamete can contribute either an X or a Y chromosome?",
+      "options": [
+        "Sperm",
+        "Egg",
+        "Both always contribute Y",
+        "Neither"
+      ],
+      "answerIndex": 0,
+      "hint": "One parent has two different sex chromosomes.",
+      "explanation": "A typical XY individual produces sperm carrying either X or Y; typical XX eggs carry X."
+    },
+    {
+      "id": "gen_95",
+      "type": "short_answer",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "What is the term for a gene located on the X chromosome whose inheritance depends on that chromosome?",
+      "acceptedAnswers": [
+        "X-linked",
+        "X linked",
+        "X-linked gene",
+        "sex-linked",
+        "sex linked"
+      ],
+      "hint": "Think about the chromosome carrying the gene.",
+      "explanation": "An X-linked gene is inherited along with the X chromosome."
+    },
+    {
+      "id": "gen_96",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "Why can a recessive X-linked allele be expressed in a typical XY individual who carries it?",
+      "options": [
+        "The X chromosome always carries two copies",
+        "There may be no corresponding allele on the Y chromosome to mask it",
+        "The allele must be inherited from the father",
+        "All Y-linked genes are recessive"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare the available copies of the gene.",
+      "explanation": "For many X-linked genes, an XY individual has only one allele, so a recessive variant can be expressed."
+    },
+    {
+      "id": "gen_97",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "If a mother is heterozygous for an X-linked recessive hemophilia allele and the father is unaffected, what fraction of their sons is expected to inherit that allele?",
+      "options": [
+        "None",
+        "1/2",
+        "All",
+        "1/4"
+      ],
+      "answerIndex": 1,
+      "hint": "A son receives his X chromosome from his mother.",
+      "explanation": "The mother passes either of her two X chromosomes with equal probability."
+    },
+    {
+      "id": "gen_98",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+      "question": "Which example shows that not all animals use the human XX/XY system?",
+      "options": [
+        "In honeybees, males can develop from unfertilized eggs",
+        "All animals produce only X-bearing gametes",
+        "All animals have exactly 46 chromosomes",
+        "Every animal uses Y to determine sex"
+      ],
+      "answerIndex": 0,
+      "hint": "Recall the different mechanisms described for other species.",
+      "explanation": "Honeybees are an example of haplodiploid sex determination, distinct from the usual mammalian system."
+    },
+    {
+      "id": "gen_99",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "Why does the book turn from gorillas and bananas to E. coli when explaining how genes work?",
+      "options": [
+        "Bacteria are larger than animal cells",
+        "Bacteria have no molecules",
+        "Bacteria use no hereditary information",
+        "A bacterium is simpler to study than a multicellular organism"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about the number of structures to investigate.",
+      "explanation": "E. coli has simpler cellular organization, helping scientists study fundamental genetic processes."
+    },
+    {
+      "id": "gen_100",
+      "type": "short_answer",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What is the full name of the bacterium abbreviated E. coli?",
+      "acceptedAnswers": [
+        "Escherichia coli",
+        "E coli",
+        "E. coli"
+      ],
+      "hint": "It is a common bacterium studied by geneticists.",
+      "explanation": "Escherichia coli is a widely studied bacterium, many strains of which normally live in animal intestines."
+    },
+    {
+      "id": "gen_101",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "Which group lists the six elements emphasized as major ingredients of living matter?",
+      "options": [
+        "Carbon, hydrogen, oxygen, nitrogen, phosphorus, sulfur",
+        "Hydrogen, helium, lithium, oxygen, nitrogen, neon",
+        "Carbon, oxygen, iron, lead, copper, zinc",
+        "Carbon, iron, sodium, chlorine, calcium, gold"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about the elements in proteins and nucleic acids.",
+      "explanation": "These six elements account for much of the chemical composition of living cells."
+    },
+    {
+      "id": "gen_102",
+      "type": "short_answer",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What is a very large molecule made of many smaller building blocks called?",
+      "acceptedAnswers": [
+        "macromolecule",
+        "polymer"
+      ],
+      "hint": "Proteins and nucleic acids are examples.",
+      "explanation": "A macromolecule is a large molecule, often built by connecting many smaller units."
+    },
+    {
+      "id": "gen_103",
+      "type": "short_answer",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What are the repeating building blocks of nucleic acids called?",
+      "acceptedAnswers": [
+        "nucleotides",
+        "nucleotide"
+      ],
+      "hint": "DNA and RNA are chains of these units.",
+      "explanation": "Nucleotides contain a sugar, a phosphate and a nitrogenous base."
+    },
+    {
+      "id": "gen_104",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What are the three main components of a nucleotide?",
+      "options": [
+        "Sugar, phosphate, base",
+        "Three amino acids",
+        "Amino acid, lipid, sugar",
+        "Water, salt, protein"
+      ],
+      "answerIndex": 0,
+      "hint": "Consider both the backbone and the information-bearing part.",
+      "explanation": "A nucleotide consists of a sugar, a phosphate group and a nitrogenous base."
+    },
+    {
+      "id": "gen_105",
+      "type": "short_answer",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What is the name of the bond joining adjacent amino acids in a protein chain?",
+      "acceptedAnswers": [
+        "peptide bond",
+        "peptide linkage"
+      ],
+      "hint": "The chain is called a polypeptide.",
+      "explanation": "A peptide bond links one amino acid to the next."
+    },
+    {
+      "id": "gen_106",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What primarily determines the way a protein chain can fold?",
+      "options": [
+        "The color of its cell",
+        "Its amino acid sequence",
+        "The age of the microscope",
+        "The number of chromosomes in the organism alone"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about interactions among different building blocks.",
+      "explanation": "The amino acid sequence determines many interactions that help establish a protein's three-dimensional structure."
+    },
+    {
+      "id": "gen_107",
+      "type": "short_answer",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What is a biological catalyst that speeds up a chemical reaction called?",
+      "acceptedAnswers": [
+        "enzyme",
+        "an enzyme"
+      ],
+      "hint": "Many of these are proteins.",
+      "explanation": "Enzymes accelerate specific reactions and are central to cellular chemistry."
+    },
+    {
+      "id": "gen_108",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "Why can an enzyme catalyze a specific reaction?",
+      "options": [
+        "It is consumed completely in every reaction",
+        "Its structure allows it to interact with particular substrates",
+        "It contains every possible amino acid sequence",
+        "It changes DNA into chromosomes"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about molecular shape and binding.",
+      "explanation": "The enzyme's active site recognizes its substrates and helps them react."
+    },
+    {
+      "id": "gen_109",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "Which organism did Beadle and Tatum use to connect genes with biochemical reactions?",
+      "options": [
+        "Garden peas",
+        "Human red blood cells",
+        "Tomato plants",
+        "Neurospora bread mold"
+      ],
+      "answerIndex": 3,
+      "hint": "It was a fungus that could grow on a defined nutrient mixture.",
+      "explanation": "They studied mutant strains of Neurospora with altered nutrient requirements."
+    },
+    {
+      "id": "gen_110",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "A mutant mold grows only when a particular nutrient is added to its medium. What might explain this?",
+      "options": [
+        "It cannot make the nutrient because an enzyme is defective",
+        "The mold cannot reproduce under any conditions",
+        "It has no hereditary material",
+        "The nutrient changes all of its genes instantly"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about a missing step in a chemical pathway.",
+      "explanation": "A mutation may disrupt an enzyme needed to synthesize the nutrient, making external supplementation necessary."
+    },
+    {
+      "id": "gen_111",
+      "type": "short_answer",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What historical principle linked a gene to the production of a specific enzyme in Beadle and Tatum's work?",
+      "acceptedAnswers": [
+        "one gene one enzyme",
+        "one gene, one enzyme",
+        "one gene-one enzyme",
+        "one gene–one enzyme"
+      ],
+      "hint": "It was a simple relationship between a hereditary unit and a catalyst.",
+      "explanation": "The historical one-gene, one-enzyme idea was an important step; not all genes encode enzymes."
+    },
+    {
+      "id": "gen_112",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What surprising result did Griffith observe when he mixed killed virulent bacteria with live nonvirulent bacteria?",
+      "options": [
+        "The dead bacteria alone began reproducing",
+        "The bacteria turned into a different animal species",
+        "All bacteria remained nonvirulent",
+        "Some live bacteria acquired the virulent inherited trait"
+      ],
+      "answerIndex": 3,
+      "hint": "Consider whether hereditary information could move between bacteria.",
+      "explanation": "A hereditary factor from the killed bacteria transformed some live bacteria."
+    },
+    {
+      "id": "gen_113",
+      "type": "short_answer",
+      "chapter": "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+      "question": "What molecule did Avery and colleagues identify as the transforming hereditary material?",
+      "acceptedAnswers": [
+        "DNA",
+        "deoxyribonucleic acid"
+      ],
+      "hint": "It is a nucleic acid containing deoxyribose.",
+      "explanation": "Avery's research identified DNA as the substance responsible for bacterial transformation."
+    },
+    {
+      "id": "gen_08",
+      "type": "short_answer",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "Watson and Crick proposed a DNA structure shaped like a twisted ladder, drawing on evidence including X-ray diffraction research by Rosalind Franklin and Maurice Wilkins. This structure is called a double _______.",
+      "acceptedAnswers": [
+        "helix",
+        "double helix"
+      ],
+      "hint": "A geometrical spiral or corkscrew shape.",
+      "explanation": "DNA has a double helix structure: two complementary strands winding around a central axis like a winding spiral staircase."
+    },
+    {
+      "id": "gen_114",
+      "type": "short_answer",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "What does DNA stand for?",
+      "acceptedAnswers": [
+        "deoxyribonucleic acid"
+      ],
+      "hint": "Its name refers to the sugar in its backbone.",
+      "explanation": "DNA is deoxyribonucleic acid, the hereditary material in cells."
+    },
+    {
+      "id": "gen_115",
+      "type": "short_answer",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "What is the sugar found in DNA?",
+      "acceptedAnswers": [
+        "deoxyribose"
+      ],
+      "hint": "It differs slightly from the sugar found in RNA.",
+      "explanation": "Deoxyribose is the five-carbon sugar in DNA nucleotides."
+    },
+    {
+      "id": "gen_116",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "Which four bases occur in ordinary DNA?",
+      "options": [
+        "Adenine, thymine, uracil, guanine",
+        "Cytosine, guanine, thymine, uracil",
+        "Adenine, cytosine, guanine, thymine",
+        "Adenine, cytosine, guanine, uracil"
+      ],
+      "answerIndex": 2,
+      "hint": "One base commonly found in RNA is absent from this list.",
+      "explanation": "The four standard DNA bases are A, C, G and T."
+    },
+    {
+      "id": "gen_117",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "What makes up the sides of the DNA ladder?",
+      "options": [
+        "Alternating sugar and phosphate groups",
+        "A chain of amino acids",
+        "Pairs of nitrogenous bases",
+        "Repeating ribosomes"
+      ],
+      "answerIndex": 0,
+      "hint": "Distinguish the outer strands from the rungs.",
+      "explanation": "Sugar and phosphate form the two outer backbones."
+    },
+    {
+      "id": "gen_118",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "What forms the rungs of the DNA ladder?",
+      "options": [
+        "Pairs of phosphate groups",
+        "Pairs of nitrogenous bases",
+        "Two complete chromosomes",
+        "Two amino acids"
+      ],
+      "answerIndex": 1,
+      "hint": "Recall which components face toward the middle of the helix.",
+      "explanation": "Complementary bases face inward and pair across the two strands."
+    },
+    {
+      "id": "gen_119",
+      "type": "short_answer",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "What type of relatively weak chemical attraction holds paired DNA bases together?",
+      "acceptedAnswers": [
+        "hydrogen bonds",
+        "hydrogen bonding",
+        "hydrogen bond"
+      ],
+      "hint": "These interactions can be broken when the strands separate.",
+      "explanation": "Hydrogen bonds help stabilize specific base pairs between the two DNA strands."
+    },
+    {
+      "id": "gen_120",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "What does it mean that the two DNA strands are antiparallel?",
+      "options": [
+        "They are made of different sugars",
+        "They never touch one another",
+        "They have identical base sequences",
+        "They run in opposite chemical directions"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about the orientation of the sugar-phosphate chains.",
+      "explanation": "One strand runs 5′ to 3′ in the direction in which the other runs 3′ to 5′."
+    },
+    {
+      "id": "gen_121",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "Where are the bases located in the double-helix model?",
+      "options": [
+        "Toward the inside of the helix",
+        "Outside the sugar-phosphate strands",
+        "In a separate third strand",
+        "Only at the ends of the molecule"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the rungs with the rails of a ladder.",
+      "explanation": "The paired bases are stacked inside the two outer backbones."
+    },
+    {
+      "id": "gen_122",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "What feature of DNA can vary to encode different hereditary information?",
+      "options": [
+        "The number of strands at every base pair",
+        "The order of the bases",
+        "The type of sugar in each nucleotide",
+        "The chemical identity of every phosphate"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about letters arranged into different messages.",
+      "explanation": "Different base sequences can store different genetic instructions while using the same backbone chemistry."
+    },
+    {
+      "id": "gen_123",
+      "type": "short_answer",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "Which scientist measured DNA base composition and discovered that A and T occur in equal amounts, as do C and G?",
+      "acceptedAnswers": [
+        "Erwin Chargaff",
+        "Chargaff"
+      ],
+      "hint": "His measurements helped guide the structural model.",
+      "explanation": "Chargaff's observations provided important evidence for specific complementary base pairing."
+    },
+    {
+      "id": "gen_124",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "Why was the pairing of A with T and G with C a breakthrough in understanding the DNA structure?",
+      "options": [
+        "It showed that DNA had no hereditary function",
+        "It proved that all organisms have identical DNA sequences",
+        "It explained the observed equality of the amounts of paired bases",
+        "It required every DNA molecule to contain equal amounts of all four bases"
+      ],
+      "answerIndex": 2,
+      "hint": "Consider what must be present on the opposite strand for each base.",
+      "explanation": "Complementary pairing means each A has a T partner and each G has a C partner."
+    },
+    {
+      "id": "gen_125",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "Two species have different proportions of DNA bases. What can still be true of both species' double-stranded DNA?",
+      "options": [
+        "Their DNA has the same base sequence",
+        "They have identical numbers of chromosomes",
+        "Their A and T amounts match, and their G and C amounts match",
+        "Each of their four bases must be exactly 25%"
+      ],
+      "answerIndex": 2,
+      "hint": "Distinguish the pairing rule from the overall composition.",
+      "explanation": "The paired-base equalities hold even when overall AT and GC composition differs between species."
+    },
+    {
+      "id": "gen_126",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "What is the relationship between the order of the bases on the two DNA strands?",
+      "options": [
+        "The sequences are completely unrelated",
+        "The two strands must have identical sequences when read in the same direction",
+        "The sequence of either strand determines the complementary sequence of the other",
+        "One strand has no bases"
+      ],
+      "answerIndex": 2,
+      "hint": "Consider how the bases are matched at each rung.",
+      "explanation": "Specific base pairing makes the two strands complementary rather than necessarily identical."
+    },
+    {
+      "id": "gen_127",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: DNA and the Double Helix",
+      "question": "Why did the DNA structural model immediately suggest a mechanism for inheritance?",
+      "options": [
+        "The helix cannot separate",
+        "Proteins are already attached to each base",
+        "All genes blend together during copying",
+        "Each strand contains information for constructing its partner"
+      ],
+      "answerIndex": 3,
+      "hint": "Consider what is implied by knowing one strand's sequence.",
+      "explanation": "Complementarity allows an existing DNA strand to serve as a template for a new strand."
+    },
+    {
+      "id": "gen_09",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "According to the base-pairing rules discovered by Erwin Chargaff and Watson & Crick, which nucleotide base always pairs with Adenine (A) in DNA?",
+      "options": [
+        "Thymine (T)",
+        "Guanine (G)",
+        "Cytosine (C)",
+        "Uracil (U)"
+      ],
+      "answerIndex": 0,
+      "hint": "Recall how the bases match across the two strands of DNA.",
+      "explanation": "In DNA, Adenine (A) always pairs with Thymine (T) via two hydrogen bonds, and Cytosine (C) always pairs with Guanine (G) via three hydrogen bonds."
+    },
+    {
+      "id": "gen_10",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "If one strand of a DNA molecule has the base sequence 'C-C-A-T-G', what is the complementary sequence on the other strand?",
+      "acceptedAnswers": [
+        "GGTAC",
+        "G-G-T-A-C",
+        "g g t a c"
+      ],
+      "hint": "Pair C with G, and A with T!",
+      "explanation": "Because Cytosine (C) pairs with Guanine (G) and Adenine (A) pairs with Thymine (T), C-C-A-T-G pairs with G-G-T-A-C."
+    },
+    {
+      "id": "gen_128",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "What is the process of making copies of DNA called?",
+      "acceptedAnswers": [
+        "replication",
+        "DNA replication"
+      ],
+      "hint": "It must take place before chromosomes can be distributed to daughter cells.",
+      "explanation": "DNA replication copies hereditary information before cell division."
+    },
+    {
+      "id": "gen_129",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "Write the complementary sequence directly opposite 5′-ATGCC-3′, reading left to right.",
+      "acceptedAnswers": [
+        "TACGG",
+        "3'-TACGG-5'",
+        "3′-TACGG-5′",
+        "T-A-C-G-G",
+        "3' TACGG 5'"
+      ],
+      "hint": "Pair each base with its partner, keeping the displayed order.",
+      "explanation": "The opposite strand is 3′-TACGG-5′ because A pairs with T and G pairs with C."
+    },
+    {
+      "id": "gen_130",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "A double-stranded DNA sample contains 30% adenine. What percentage of its bases are guanine?",
+      "options": [
+        "40%",
+        "10%",
+        "20%",
+        "30%"
+      ],
+      "answerIndex": 2,
+      "hint": "First find the thymine fraction, then divide the remainder between G and C.",
+      "explanation": "A and T each account for 30%, leaving 40% shared equally between G and C."
+    },
+    {
+      "id": "gen_131",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "What happens first in the simple model of DNA replication?",
+      "options": [
+        "Both strands are converted into RNA",
+        "The entire DNA molecule dissolves into free bases",
+        "The two strands separate",
+        "A protein is translated"
+      ],
+      "answerIndex": 2,
+      "hint": "The existing strands must become accessible as templates.",
+      "explanation": "Separation exposes the bases so complementary nucleotides can be added to each template."
+    },
+    {
+      "id": "gen_132",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "After one round of normal DNA replication, what does each resulting double-stranded molecule contain?",
+      "options": [
+        "One original strand and one new strand",
+        "Two new strands only",
+        "One DNA strand and one permanent RNA strand",
+        "Two original strands only"
+      ],
+      "answerIndex": 0,
+      "hint": "Track the two original strands separately.",
+      "explanation": "Each parental strand acts as a template for a newly synthesized strand."
+    },
+    {
+      "id": "gen_133",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "What is the term for the region where DNA replication starts?",
+      "acceptedAnswers": [
+        "origin",
+        "origin of replication",
+        "replication origin"
+      ],
+      "hint": "It is the starting point for opening the double helix.",
+      "explanation": "Replication starts at an origin where the DNA begins to open."
+    },
+    {
+      "id": "gen_134",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "What raw materials must be available to synthesize new DNA strands?",
+      "options": [
+        "Only amino acids",
+        "DNA nucleotides",
+        "Whole ribosomes",
+        "Only RNA codons"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about the building blocks of the molecule being copied.",
+      "explanation": "DNA synthesis uses free deoxyribonucleotides that are incorporated into the new strand."
+    },
+    {
+      "id": "gen_135",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "Why does a free nucleotide pair with the correct exposed template base?",
+      "options": [
+        "Complementary bases can form matching interactions",
+        "The template chooses nucleotides by their colors",
+        "The sugar on the template is replaced",
+        "All bases attach equally well regardless of structure"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about molecular fit and base pairing.",
+      "explanation": "Complementary pairing helps guide the selection of the proper nucleotide for copying."
+    },
+    {
+      "id": "gen_136",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "What must happen after a new nucleotide pairs with the template?",
+      "options": [
+        "It must be chemically joined to the growing sugar-phosphate backbone",
+        "It must be converted into an amino acid",
+        "It must detach from its sugar permanently",
+        "It must enter a ribosome"
+      ],
+      "answerIndex": 0,
+      "hint": "Base pairing alone does not create a continuous new strand.",
+      "explanation": "DNA polymerase catalyzes formation of bonds in the growing DNA backbone."
+    },
+    {
+      "id": "gen_137",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "Why is copying a circular bacterial chromosome a physical challenge?",
+      "options": [
+        "The chromosome cannot serve as a template",
+        "Circular DNA must become protein first",
+        "The strands must unwind and the new DNA molecules must be separated",
+        "Circular DNA contains no bases"
+      ],
+      "answerIndex": 2,
+      "hint": "Picture two intertwined circular strands.",
+      "explanation": "Replication requires managing twisting and disentangling the copied DNA molecules."
+    },
+    {
+      "id": "gen_138",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "What would be the percentage of thymine in double-stranded DNA that contains 18% adenine?",
+      "acceptedAnswers": [
+        "18%",
+        "18 percent",
+        "18"
+      ],
+      "hint": "Each adenine has a thymine partner.",
+      "explanation": "The percentages of A and T are equal in double-stranded DNA."
+    },
+    {
+      "id": "gen_139",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "A template base is G, but the copying machinery mistakenly adds T opposite it. What is the immediate problem?",
+      "options": [
+        "A mismatched base pair",
+        "A normal complementary G-T pair",
+        "An extra chromosome set",
+        "An amino acid substitution that has already occurred"
+      ],
+      "answerIndex": 0,
+      "hint": "Check the usual pairing partner of G.",
+      "explanation": "G normally pairs with C. An uncorrected copying error can eventually become a mutation."
+    },
+    {
+      "id": "gen_140",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Base Pairing and DNA Replication",
+      "question": "If one DNA molecule is copied twice and all resulting molecules are copied in the second round, how many double-stranded DNA molecules are present at the end?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answerIndex": 2,
+      "hint": "Each completed round doubles the molecule count.",
+      "explanation": "One molecule becomes two, and then each of those two becomes two more."
+    },
+    {
+      "id": "gen_11",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "In a typical plant or animal cell, what molecule carries a protein-coding message from DNA in the nucleus to ribosomes in the cytoplasm?",
+      "options": [
+        "Messenger RNA (mRNA)",
+        "Hemoglobin",
+        "Phospholipid membrane",
+        "Chlorophyll"
+      ],
+      "answerIndex": 0,
+      "hint": "It acts like a mobile working copy of the master blueprint.",
+      "explanation": "Messenger RNA (mRNA) is transcribed from the DNA master strand by RNA polymerase, carrying the genetic instructions out to the protein factories (ribosomes)."
+    },
+    {
+      "id": "gen_13",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "How many consecutive RNA bases make up one codon in the standard genetic code?",
+      "options": [
+        "3 bases (a triplet codon)",
+        "1 base",
+        "2 bases",
+        "10 bases"
+      ],
+      "answerIndex": 0,
+      "hint": "With 4 possible bases, triplets give 4 x 4 x 4 = 64 combinations, plenty for 20 amino acids!",
+      "explanation": "A codon is a three-base sequence. Most codons specify an amino acid, while three standard codons signal termination. AUG specifies methionine and commonly serves as the start codon."
+    },
+    {
+      "id": "gen_141",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "What does RNA stand for?",
+      "acceptedAnswers": [
+        "ribonucleic acid"
+      ],
+      "hint": "It is named after the sugar in its backbone.",
+      "explanation": "RNA is ribonucleic acid, a nucleic acid with ribose sugars."
+    },
+    {
+      "id": "gen_142",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "What sugar is found in RNA?",
+      "acceptedAnswers": [
+        "ribose"
+      ],
+      "hint": "Its name is part of the full name of RNA.",
+      "explanation": "RNA contains ribose rather than DNA's deoxyribose."
+    },
+    {
+      "id": "gen_143",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "Which base in ordinary RNA takes the place of thymine?",
+      "acceptedAnswers": [
+        "uracil",
+        "U",
+        "uracil (U)"
+      ],
+      "hint": "It has a one-letter abbreviation different from T.",
+      "explanation": "RNA normally uses uracil in place of thymine."
+    },
+    {
+      "id": "gen_144",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "Which statement describes a typical difference between DNA and messenger RNA?",
+      "options": [
+        "RNA contains no bases",
+        "DNA uses ribose while RNA uses deoxyribose",
+        "RNA is built from amino acids",
+        "DNA is double-stranded while messenger RNA is usually single-stranded"
+      ],
+      "answerIndex": 3,
+      "hint": "Compare the shapes of their nucleic acid strands.",
+      "explanation": "Messenger RNA is usually a single nucleotide chain, unlike the usual DNA double helix."
+    },
+    {
+      "id": "gen_145",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "What is the copying of a DNA sequence into RNA called?",
+      "acceptedAnswers": [
+        "transcription"
+      ],
+      "hint": "It makes an RNA message rather than another DNA molecule.",
+      "explanation": "Transcription uses a DNA template to synthesize RNA."
+    },
+    {
+      "id": "gen_146",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "Which enzyme synthesizes RNA using DNA as a template?",
+      "acceptedAnswers": [
+        "RNA polymerase",
+        "RNA-polymerase"
+      ],
+      "hint": "Its name identifies the type of molecule it builds.",
+      "explanation": "RNA polymerase joins ribonucleotides into an RNA strand during transcription."
+    },
+    {
+      "id": "gen_147",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "During transcription, why is a small region of DNA opened?",
+      "options": [
+        "To move the entire chromosome into a ribosome",
+        "To destroy both copies of the gene",
+        "To expose one DNA strand as a template",
+        "To release amino acids stored in DNA"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about how the enzyme reads the bases.",
+      "explanation": "Opening DNA makes the template bases accessible for complementary RNA synthesis."
+    },
+    {
+      "id": "gen_148",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "A DNA template reads 3′-TACG-5′. What RNA sequence is transcribed in the 5′-to-3′ direction?",
+      "acceptedAnswers": [
+        "AUGC",
+        "5'-AUGC-3'",
+        "5′-AUGC-3′",
+        "A-U-G-C",
+        "5' AUGC 3'"
+      ],
+      "hint": "Use RNA's base-pairing rules rather than DNA's.",
+      "explanation": "T pairs with A, A with U, C with G and G with C, giving AUGC."
+    },
+    {
+      "id": "gen_149",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "Which sequence in DNA provides a place for RNA polymerase to begin the process of transcription?",
+      "options": [
+        "Stop codon in a protein message",
+        "Anticodon",
+        "Promoter",
+        "Peptide bond"
+      ],
+      "answerIndex": 2,
+      "hint": "Distinguish the beginning of transcription from the beginning of translation.",
+      "explanation": "A promoter is a DNA region that helps recruit transcription machinery to initiate RNA synthesis."
+    },
+    {
+      "id": "gen_150",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "Why is it useful for a gene to be transcribed into RNA rather than directly removing a piece of its DNA?",
+      "options": [
+        "RNA permanently replaces the chromosome",
+        "The original DNA must be destroyed whenever a protein is made",
+        "RNA has no genetic information",
+        "The cell can use a working copy while retaining its hereditary DNA"
+      ],
+      "answerIndex": 3,
+      "hint": "Think of the difference between an original and a copy.",
+      "explanation": "Transcription provides an RNA copy of information without requiring the DNA sequence to be removed."
+    },
+    {
+      "id": "gen_151",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "Why is a genetic code made of two-base words insufficient to assign a distinct word to each of 20 standard amino acids?",
+      "options": [
+        "Four possible bases give only 16 different two-base words",
+        "Two-base words give 64 possibilities",
+        "The same base cannot occur twice in a word",
+        "Two-base words give 20 different possibilities"
+      ],
+      "answerIndex": 0,
+      "hint": "Count choices for each of two positions.",
+      "explanation": "With four choices per position there are 4 × 4 = 16 distinct two-base sequences."
+    },
+    {
+      "id": "gen_152",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "What did Nirenberg's experiment using an RNA made entirely of U bases help establish?",
+      "options": [
+        "UUU specifies every amino acid",
+        "UUU always prevents protein synthesis",
+        "UUU specifies phenylalanine",
+        "UUU is a DNA replication origin"
+      ],
+      "answerIndex": 2,
+      "hint": "A repeated RNA base produces repeated copies of one codon.",
+      "explanation": "The experiment produced a chain of phenylalanine, helping decipher the genetic code."
+    },
+    {
+      "id": "gen_153",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Transcription, RNA and the Genetic Code",
+      "question": "Why is the sequence of the RNA message important for making a particular protein?",
+      "options": [
+        "Its length alone uniquely identifies every protein",
+        "All RNA messages specify the same chain",
+        "Its sugar changes into the amino acids",
+        "The order of its codons determines the order of amino acids"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about the relationship between the information and the product.",
+      "explanation": "The ribosome reads codons in sequence to build the corresponding amino acid chain."
+    },
+    {
+      "id": "gen_12",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "Proteins are long chains built from 20 different chemical building blocks called _______ acids.",
+      "acceptedAnswers": [
+        "amino",
+        "amino acids"
+      ],
+      "hint": "The genetic code maps 3-letter RNA codons to specific _______ acids.",
+      "explanation": "Amino acids are the building blocks of proteins. The sequence of amino acids determines how the protein folds and functions."
+    },
+    {
+      "id": "gen_154",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What is the process of using mRNA instructions to build a protein called?",
+      "acceptedAnswers": [
+        "translation"
+      ],
+      "hint": "It converts a message in nucleotide language into amino acid language.",
+      "explanation": "Translation decodes mRNA to assemble a polypeptide."
+    },
+    {
+      "id": "gen_155",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What kind of RNA brings individual amino acids to the protein-making machinery?",
+      "acceptedAnswers": [
+        "transfer RNA",
+        "tRNA",
+        "transfer ribonucleic acid"
+      ],
+      "hint": "It matches a codon and carries an amino acid.",
+      "explanation": "Transfer RNA delivers amino acids according to the mRNA codon being read."
+    },
+    {
+      "id": "gen_156",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What is the three-base region of a tRNA that recognizes a complementary mRNA codon called?",
+      "acceptedAnswers": [
+        "anticodon",
+        "anti-codon"
+      ],
+      "hint": "It interacts with the message's three-letter word.",
+      "explanation": "The anticodon base-pairs with an mRNA codon during translation."
+    },
+    {
+      "id": "gen_157",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What molecular machine reads mRNA and builds a protein?",
+      "acceptedAnswers": [
+        "ribosome",
+        "the ribosome"
+      ],
+      "hint": "It contains both RNA and protein.",
+      "explanation": "The ribosome positions mRNA and tRNAs and catalyzes peptide-bond formation."
+    },
+    {
+      "id": "gen_158",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "How many distinct three-base codons can be made from four RNA bases?",
+      "options": [
+        "16",
+        "64",
+        "12",
+        "20"
+      ],
+      "answerIndex": 1,
+      "hint": "Multiply the number of choices for all three positions.",
+      "explanation": "There are 4 × 4 × 4 = 64 possible codons."
+    },
+    {
+      "id": "gen_159",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "Why can two different codons specify the same amino acid?",
+      "options": [
+        "The bases have no effect on amino acid choice",
+        "All tRNAs carry all amino acids",
+        "Every protein contains only one amino acid",
+        "The genetic code is redundant"
+      ],
+      "answerIndex": 3,
+      "hint": "Compare the number of possible codons with the number of standard amino acids.",
+      "explanation": "There are more codons than standard amino acids, so several codons can encode the same amino acid."
+    },
+    {
+      "id": "gen_160",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What is the usual start codon for translation?",
+      "options": [
+        "UGA",
+        "UAA",
+        "UAG",
+        "AUG"
+      ],
+      "answerIndex": 3,
+      "hint": "It also specifies methionine.",
+      "explanation": "AUG commonly signals the start of translation and encodes methionine."
+    },
+    {
+      "id": "gen_161",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What happens when a ribosome reaches a stop codon in the correct reading frame?",
+      "options": [
+        "The completed polypeptide is released",
+        "The ribosome begins DNA replication",
+        "The mRNA becomes DNA",
+        "Another ordinary amino acid is added for that codon"
+      ],
+      "answerIndex": 0,
+      "hint": "Stop codons differ from amino-acid-encoding codons.",
+      "explanation": "A stop codon signals termination, allowing the completed chain to be released."
+    },
+    {
+      "id": "gen_162",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "By how many bases does the ribosome advance when it moves to the next codon?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 2,
+      "hint": "Consider the length of a codon.",
+      "explanation": "A ribosome reads successive three-base codons in a reading frame."
+    },
+    {
+      "id": "gen_163",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "Why can bacterial translation begin before transcription is finished?",
+      "options": [
+        "Their DNA is located inside a ribosome",
+        "Bacteria do not use mRNA",
+        "Bacteria lack a nucleus separating the two processes",
+        "All bacteria have no RNA polymerase"
+      ],
+      "answerIndex": 2,
+      "hint": "Compare a bacterial cell with a cell that has a nuclear membrane.",
+      "explanation": "In bacteria, ribosomes can access a growing mRNA while it is still being transcribed."
+    },
+    {
+      "id": "gen_164",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What are the segments removed from a typical eukaryotic precursor mRNA during splicing called?",
+      "acceptedAnswers": [
+        "introns",
+        "intron"
+      ],
+      "hint": "They are cut out before the mature message is used.",
+      "explanation": "Introns are removed during RNA processing, and the remaining exons are joined."
+    },
+    {
+      "id": "gen_165",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What complex of RNA and protein removes introns from precursor mRNA?",
+      "acceptedAnswers": [
+        "spliceosome",
+        "the spliceosome"
+      ],
+      "hint": "Its name is related to joining pieces together.",
+      "explanation": "The spliceosome recognizes splice sites and removes introns while joining exons."
+    },
+    {
+      "id": "gen_166",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "What are nucleosomes primarily made of?",
+      "options": [
+        "Cell membranes surrounding ribosomes",
+        "Pairs of entire bacterial cells",
+        "DNA wrapped around protein cores",
+        "RNA wrapped around amino acids one at a time"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about how long DNA is packaged.",
+      "explanation": "Nucleosomes help organize eukaryotic DNA by wrapping it around histone protein cores."
+    },
+    {
+      "id": "gen_167",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Translation and Gene Expression",
+      "question": "Why does a virus generally need a host cell to reproduce?",
+      "options": [
+        "It has its own fully independent metabolism",
+        "It relies on cellular machinery, including ribosomes, to make proteins",
+        "It contains no information in any form",
+        "Its protein shell can divide like a complete cell"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare the simple structure of a virus with that of a living cell.",
+      "explanation": "Viruses rely on host-cell resources and machinery to produce components for new virus particles."
+    },
+    {
+      "id": "gen_14",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "A permanent change or accidental typo in the DNA sequence of a gene is called a _______.",
+      "acceptedAnswers": [
+        "mutation",
+        "genetic mutation"
+      ],
+      "hint": "Mutations can be caused by radiation, chemicals, or copying errors.",
+      "explanation": "A mutation is a change in the genetic sequence. Mutations can have harmful, neutral or beneficial effects, depending on the change and its context."
+    },
+    {
+      "id": "gen_168",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "What is a mutagen?",
+      "options": [
+        "A protein that translates every codon",
+        "A cell that lacks chromosomes",
+        "A molecule that always prevents DNA copying errors",
+        "An agent that increases the frequency of mutations"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about radiation and certain chemicals.",
+      "explanation": "A mutagen increases the chance of changes in genetic material."
+    },
+    {
+      "id": "gen_169",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "Why is a mutation in a germ cell potentially different from a mutation in a skin cell?",
+      "options": [
+        "Germ-cell mutations never change DNA",
+        "A germ-cell mutation can be passed to offspring",
+        "Skin-cell mutations always alter every gamete",
+        "Both necessarily affect every future generation"
+      ],
+      "answerIndex": 1,
+      "hint": "Consider which cells contribute hereditary material to the next generation.",
+      "explanation": "A mutation in the germ line may be inherited, whereas an ordinary somatic mutation usually is not."
+    },
+    {
+      "id": "gen_170",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "How can a DNA base substitution cause an early end to protein production?",
+      "options": [
+        "It can change an amino-acid codon into a stop codon",
+        "It always removes an entire chromosome",
+        "It converts all RNA into DNA",
+        "It makes a ribosome read four bases at a time"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about the signals that end translation.",
+      "explanation": "A substitution that produces a premature stop codon can yield a shortened polypeptide."
+    },
+    {
+      "id": "gen_171",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "Why might a mutation change a DNA base without changing the resulting amino acid?",
+      "options": [
+        "Different codons can encode the same amino acid",
+        "A changed codon must become a stop codon",
+        "All DNA bases have identical functions",
+        "Every gene encodes only one amino acid"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about redundancy in the genetic code.",
+      "explanation": "A synonymous change can produce a different codon that still specifies the same amino acid."
+    },
+    {
+      "id": "gen_172",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "Why can a defective enzyme allele be recessive?",
+      "options": [
+        "The functional allele physically destroys the defective chromosome",
+        "One working allele may produce enough functional enzyme",
+        "Recessive alleles cannot be inherited",
+        "The defective allele is removed from the DNA in all heterozygotes"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about whether a cell needs both copies to work normally.",
+      "explanation": "For many loss-of-function variants, one functional copy produces enough protein for a normal phenotype."
+    },
+    {
+      "id": "gen_173",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "What is the term for two different alleles that are both expressed in a heterozygote, as in AB blood type?",
+      "acceptedAnswers": [
+        "codominance",
+        "co-dominance",
+        "codominant",
+        "co-dominant"
+      ],
+      "hint": "Neither allele completely hides the other.",
+      "explanation": "In AB blood type, both A and B alleles contribute their characteristic cell-surface antigens."
+    },
+    {
+      "id": "gen_174",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "Why can a nerve cell and a muscle cell behave differently despite carrying much the same DNA?",
+      "options": [
+        "They express different sets of genes",
+        "Muscle cells inherit DNA from only one parent",
+        "Nerve cells normally have no chromosomes",
+        "Every cell type uses a completely different genetic code"
+      ],
+      "answerIndex": 0,
+      "hint": "Consider which instructions are active in a cell.",
+      "explanation": "Different patterns of gene expression produce the proteins required for different cell functions."
+    },
+    {
+      "id": "gen_175",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "What is a group of bacterial genes controlled together and transcribed from a shared promoter called?",
+      "acceptedAnswers": [
+        "operon",
+        "an operon"
+      ],
+      "hint": "The lactose system is a classic example.",
+      "explanation": "An operon coordinates the expression of genes often involved in the same process."
+    },
+    {
+      "id": "gen_176",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "What protein can bind the lac operator and inhibit transcription?",
+      "acceptedAnswers": [
+        "repressor",
+        "lac repressor",
+        "repressor protein"
+      ],
+      "hint": "Its role is to turn gene expression down when lactose is unavailable.",
+      "explanation": "The lac repressor binds DNA and obstructs transcription of the operon."
+    },
+    {
+      "id": "gen_177",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "What DNA region does the lac repressor bind to?",
+      "acceptedAnswers": [
+        "operator",
+        "lac operator",
+        "the operator"
+      ],
+      "hint": "It is distinct from the promoter that recruits RNA polymerase.",
+      "explanation": "The operator is a regulatory DNA site recognized by the repressor."
+    },
+    {
+      "id": "gen_178",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "In the simplified lac operon model, what happens when an inducer derived from lactose binds the repressor?",
+      "options": [
+        "All bacterial DNA replication stops",
+        "The repressor releases the operator, allowing transcription",
+        "The repressor permanently destroys the operator",
+        "The ribosome can no longer read any mRNA"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about a shape change in the repressor.",
+      "explanation": "The inducer reduces the repressor's ability to bind the operator, permitting lac gene expression under suitable conditions."
+    },
+    {
+      "id": "gen_179",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "Why is controlling production of lactose-processing enzymes useful to a bacterium?",
+      "options": [
+        "It avoids wasting resources on enzymes when their substrate is absent",
+        "It prevents the bacterium from using any sugar",
+        "It guarantees every enzyme is produced at maximum levels all the time",
+        "It changes its chromosome number whenever it eats"
+      ],
+      "answerIndex": 0,
+      "hint": "Consider the cost of making unnecessary proteins.",
+      "explanation": "Regulation allows the cell to produce metabolic enzymes when they are needed."
+    },
+    {
+      "id": "gen_180",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "What is the name of the regulation mechanism in the book's histidine operon example that controls whether transcription continues?",
+      "acceptedAnswers": [
+        "attenuation",
+        "transcription attenuation",
+        "transcriptional attenuation"
+      ],
+      "hint": "It involves RNA structures and the availability of an amino acid.",
+      "explanation": "Attenuation can cause early transcription termination or allow transcription to continue, depending on conditions."
+    },
+    {
+      "id": "gen_181",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Mutations and Gene Regulation",
+      "question": "How does rearranging DNA segments help immune cells produce many kinds of antibodies?",
+      "options": [
+        "Every antibody is made from exactly the same amino acid sequence",
+        "Each antibody must have its own completely separate inherited chromosome",
+        "Antibodies are copied directly from dietary proteins",
+        "Different combinations of inherited gene segments can encode different antibodies"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about combining pieces of a genetic toolkit.",
+      "explanation": "Rearrangement of antibody gene segments generates many different antibody sequences from a smaller collection of inherited segments."
+    },
+    {
+      "id": "gen_15",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "In biotechnology and genetic engineering, what are 'Restriction Enzymes' used for?",
+      "options": [
+        "They act like molecular scissors that cut DNA at specific nucleotide sequences",
+        "They prevent bacteria from dividing",
+        "They dissolve cell walls so viruses can escape",
+        "They glue broken chromosomes together backwards"
+      ],
+      "answerIndex": 0,
+      "hint": "Enzymes like EcoRI cut DNA strands with sticky ends so new genes can be inserted!",
+      "explanation": "Restriction enzymes recognize particular DNA sequences and cut DNA. They are important tools in the recombinant DNA technology discussed in the book."
+    },
+    {
+      "id": "gen_182",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "What is DNA formed by joining DNA fragments from different sources called?",
+      "acceptedAnswers": [
+        "recombinant DNA",
+        "recombinant deoxyribonucleic acid"
+      ],
+      "hint": "The name describes combining DNA pieces.",
+      "explanation": "Recombinant DNA contains genetic material joined from different DNA sources."
+    },
+    {
+      "id": "gen_183",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "What enzyme seals breaks in the sugar-phosphate backbone of DNA?",
+      "acceptedAnswers": [
+        "DNA ligase",
+        "ligase"
+      ],
+      "hint": "It joins DNA pieces after they have been brought together.",
+      "explanation": "DNA ligase forms covalent bonds that seal breaks in a DNA strand."
+    },
+    {
+      "id": "gen_184",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "What are small, often circular DNA molecules found separately from the main bacterial chromosome called?",
+      "acceptedAnswers": [
+        "plasmids",
+        "plasmid"
+      ],
+      "hint": "These can serve as carriers of inserted genes.",
+      "explanation": "Plasmids are separate DNA molecules that can replicate within suitable host cells."
+    },
+    {
+      "id": "gen_185",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "What is the general name for a DNA carrier used to introduce a gene into a host cell?",
+      "acceptedAnswers": [
+        "vector",
+        "cloning vector",
+        "DNA vector"
+      ],
+      "hint": "A plasmid can serve this purpose.",
+      "explanation": "A vector carries genetic material into a host cell and can allow that DNA to be copied or expressed."
+    },
+    {
+      "id": "gen_186",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "What does gene cloning allow scientists to obtain?",
+      "options": [
+        "A new species every time a gene is copied",
+        "A mixture containing every possible gene equally",
+        "Many copies of a particular DNA sequence",
+        "A protein without any genetic instructions"
+      ],
+      "answerIndex": 2,
+      "hint": "Distinguish copying a gene from cloning a whole organism.",
+      "explanation": "Gene cloning is the production of copies of a chosen DNA sequence."
+    },
+    {
+      "id": "gen_187",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "Why can rapidly dividing bacteria be useful for producing copies of a gene?",
+      "options": [
+        "The DNA they carry can be copied as the cells multiply",
+        "Every bacterial cell contains all human genes naturally",
+        "Bacterial chromosomes are unable to replicate",
+        "Bacteria make proteins without reading genetic information"
+      ],
+      "answerIndex": 0,
+      "hint": "Consider what happens to DNA during cell division.",
+      "explanation": "A suitable DNA sequence can be propagated as the bacterial population grows."
+    },
+    {
+      "id": "gen_188",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "What additional requirement is needed to produce a protein from an inserted protein-coding gene?",
+      "options": [
+        "The protein must be present before the gene is inserted",
+        "The host must be able to express the gene",
+        "The DNA must contain no nucleotide bases",
+        "The host must stop making RNA"
+      ],
+      "answerIndex": 1,
+      "hint": "Copying DNA is not the same as producing its protein.",
+      "explanation": "Protein production requires transcription and translation using compatible cellular machinery."
+    },
+    {
+      "id": "gen_189",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "Which medically useful human protein is discussed as an example of recombinant DNA technology?",
+      "options": [
+        "Insulin",
+        "Cellulose",
+        "Starch",
+        "Cholesterol"
+      ],
+      "answerIndex": 0,
+      "hint": "It helps regulate blood glucose.",
+      "explanation": "Recombinant DNA technology enables production of human insulin for treating diabetes."
+    },
+    {
+      "id": "gen_190",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "What is an organism carrying a gene introduced from another species commonly called?",
+      "acceptedAnswers": [
+        "transgenic organism",
+        "transgenic",
+        "genetically modified organism",
+        "GMO"
+      ],
+      "hint": "The word refers to a gene transferred into the organism.",
+      "explanation": "A transgenic organism carries introduced genetic material, often from a different species."
+    },
+    {
+      "id": "gen_191",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "Why might a genetic alteration in bone marrow cells affect blood cells?",
+      "options": [
+        "Bone marrow supplies DNA directly to every sperm and egg",
+        "Bone marrow contains cells that give rise to blood cells",
+        "Blood cells are made only in the lungs",
+        "Blood cells cannot be affected by genes"
+      ],
+      "answerIndex": 1,
+      "hint": "Think about where new blood cells develop.",
+      "explanation": "Blood-forming stem and progenitor cells in the marrow produce new blood cells, which can inherit changes made to those cells."
+    },
+    {
+      "id": "gen_192",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "What is a key difference between somatic gene therapy and a heritable germline alteration?",
+      "options": [
+        "Germline changes cannot reach any descendants",
+        "Somatic changes always alter the person's future children",
+        "Somatic changes generally affect the treated person without being inherited",
+        "Both must change every cell of the organism"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about whether reproductive cells carry the alteration.",
+      "explanation": "An alteration in somatic cells normally is not transmitted to offspring, unlike a change present in the germ line."
+    },
+    {
+      "id": "gen_193",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "Why does the book discuss the importance of testing a proposed human genetic treatment carefully before using it?",
+      "options": [
+        "Testing is needed only after every patient has been treated",
+        "A DNA-based treatment cannot have side effects",
+        "A successful idea on paper guarantees a successful treatment",
+        "A treatment may not work as intended and may harm patients"
+      ],
+      "answerIndex": 3,
+      "hint": "Distinguish a plausible idea from evidence that it works safely.",
+      "explanation": "Human genetic interventions require evidence, appropriate ethical review and careful evaluation of risks and benefits."
+    },
+    {
+      "id": "gen_194",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "Why does maintaining genetic diversity help a population survive a new environmental challenge?",
+      "options": [
+        "Some individuals may carry variants that improve survival under the new conditions",
+        "It ensures every mutation is beneficial",
+        "It eliminates the possibility of natural selection",
+        "It makes all individuals equally vulnerable"
+      ],
+      "answerIndex": 0,
+      "hint": "Consider what happens when individuals respond differently to a disease or change in climate.",
+      "explanation": "Diverse inherited variants increase the chance that some individuals will tolerate new stresses and reproduce."
+    },
+    {
+      "id": "gen_195",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering and Its Implications",
+      "question": "Why can losing plant and animal varieties reduce future opportunities for genetic improvement?",
+      "options": [
+        "The loss makes every species genetically identical",
+        "Genetic engineering creates every possible allele automatically",
+        "Useful alleles may disappear when varieties are lost",
+        "All remaining organisms immediately gain extra alleles"
+      ],
+      "answerIndex": 2,
+      "hint": "Consider the importance of having a large genetic toolkit.",
+      "explanation": "Lost genetic diversity can remove valuable hereditary variants that might otherwise be available for future breeding or research."
+    }
+  ]
+}

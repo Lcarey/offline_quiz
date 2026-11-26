@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SciQuiz — Cartoon Science Offline Quiz</title>
+  
+  <!-- iPad and iOS PWA Meta Tags -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SciQuiz">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Web App Manifest & Apple Touch Icons -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for Celebration Confetti -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div id="appContainer">
+    <!-- Top Global App Bar -->
+    <header class="app-header">
+      <div class="header-left" id="headerHomeBtn" role="button" tabindex="0">
+        <span class="logo-icon">🚀</span>
+        <div class="logo-text">
+          <span class="logo-title">SciQuiz</span>
+          <span class="logo-tag">Offline Explorer</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="status-pill" id="offlineStatusPill" title="Status of offline storage">
+          <span class="status-dot"></span>
+          <span class="status-label">Offline Ready</span>
+        </div>
+        <button id="soundToggleBtn" class="icon-btn" aria-label="Toggle Sound" title="Sound Effects">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button id="guideBtn" class="icon-btn" aria-label="iPad Setup Guide" title="iPad Setup Guide">
+          <span>ℹ️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="mainContent">
+
+      <!-- ================= VIEW 1: QUIZ HUB / SELECTION ================= -->
+      <section id="viewHub" class="view-section active">
+        <div class="hub-hero">
+          <h1 class="hero-title">Choose Your Adventure</h1>
+          <p class="hero-desc">Test your knowledge from Larry Gonick's classic Cartoon Guides! Works 100% offline anywhere on your iPad.</p>
+        </div>
+
+        <!-- Quiz Cards Grid -->
+        <div class="quiz-grid" id="quizGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Custom Quizzes & Import Row -->
+        <div class="hub-actions">
+          <button id="openImportModalBtn" class="btn btn-secondary">
+            <span>➕</span> Add or Import New Quiz
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 1.5: CHAPTER SELECTOR ================= -->
+      <section id="viewChapters" class="view-section">
+        <div class="chapters-top-bar">
+          <button id="chaptersBackBtn" class="btn btn-sm btn-outline">
+            ← All Books
+          </button>
+          <button id="quickMixBtn" class="btn btn-sm btn-primary">
+            🎲 Quick Mix (15 Random)
+          </button>
+        </div>
+
+        <div class="book-banner card" id="bookBanner">
+          <span class="book-banner-icon" id="bookBannerIcon">⚡</span>
+          <div class="book-banner-info">
+            <h1 id="bookBannerTitle">The Cartoon Guide to Physics</h1>
+            <p id="bookBannerSubtitle">24 Chapters • 360 Questions</p>
+            <div class="book-progress-text" id="bookProgressText">0 of 24 chapters completed</div>
+          </div>
+        </div>
+
+        <div class="chapters-grid" id="chaptersGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- ================= VIEW 2: ACTIVE QUIZ ================= -->
+      <section id="viewQuiz" class="view-section">
+        <!-- Quiz Header Info -->
+        <div class="quiz-top-bar">
+          <button id="quizBackBtn" class="btn btn-sm btn-outline">
+            ← Exit
+          </button>
+          
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span id="quizProgressText">Question 1 of 15</span>
+              <span id="quizStreakBadge" class="streak-badge hidden">🔥 <span id="streakCount">0</span> Streak!</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="progressBarFill" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="score-pill">
+            <span id="currentScoreDisplay">⭐ 0</span>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="card question-card" id="questionCard">
+          <div class="question-meta">
+            <span class="badge" id="chapterBadge">Chapter 1</span>
+            <span class="badge badge-subtle" id="qTypeBadge">Multiple Choice</span>
+          </div>
+
+          <h2 class="question-text" id="questionText">
+            <!-- Question text injected here -->
+          </h2>
+
+          <!-- Hint Trigger -->
+          <div class="hint-container">
+            <button id="hintToggleBtn" class="hint-btn">
+              <span>💡</span> Need a hint?
+            </button>
+            <div id="hintContent" class="hint-content hidden">
+              <p id="hintText"></p>
+            </div>
+          </div>
+
+          <!-- Multiple Choice Options Container -->
+          <div class="options-grid" id="optionsContainer">
+            <!-- Dynamic choice buttons -->
+          </div>
+
+          <!-- Short Answer / Fill in the blank Container -->
+          <div class="short-answer-container hidden" id="shortAnswerContainer">
+            <div class="input-row">
+              <input type="text" id="shortAnswerInput" 
+                     placeholder="Type your answer here..." 
+                     autocomplete="off" 
+                     autocorrect="off" 
+                     autocapitalize="off" 
+                     spellcheck="false"
+                     enterkeyhint="done" />
+              <button id="submitShortAnswerBtn" class="btn btn-primary">
+                Submit
+              </button>
+            </div>
+            <p class="input-help">Spelling tip: Don't worry about capitalization or extra words like 'a' or 'the'.</p>
+          </div>
+
+          <!-- Feedback & Explanation Card (Appears after answering) -->
+          <div class="feedback-card hidden" id="feedbackCard">
+            <div class="feedback-header">
+              <span class="feedback-icon" id="feedbackIcon">🎉</span>
+              <h3 class="feedback-title" id="feedbackTitle">Spot On!</h3>
+            </div>
+            <p class="feedback-explanation" id="feedbackExplanation"></p>
+            <div class="feedback-actions">
+              <button id="nextQuestionBtn" class="btn btn-primary btn-lg">
+                Next Question →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 3: RESULTS / FINISH ================= -->
+      <section id="viewResults" class="view-section">
+        <div class="results-card card">
+          <div class="results-badge" id="resultsEmoji">🏆</div>
+          <h1 class="results-title" id="resultsTitle">Fantastic Work!</h1>
+          <p class="results-subtitle" id="resultsSubtitle">You've completed the challenge!</p>
+
+          <div class="score-circle-wrap">
+            <div class="score-circle">
+              <span class="score-big" id="resultsScore">15/15</span>
+              <span class="score-percent" id="resultsPercent">100%</span>
+            </div>
+          </div>
+
+          <div class="results-stats">
+            <div class="stat-box">
+              <span class="stat-value" id="resultsCorrect">15</span>
+              <span class="stat-label">Correct</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" id="resultsStreak">15</span>
+              <span class="stat-label">Max Streak</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" id="resultsRating">Master</span>
+              <span class="stat-label">Rank</span>
+            </div>
+          </div>
+
+          <!-- Mistakes Review Drawer if any questions were missed -->
+          <div id="mistakesReviewSection" class="mistakes-section hidden">
+            <h3 class="mistakes-heading">Review What You Missed</h3>
+            <div id="mistakesList" class="mistakes-list">
+              <!-- Injected by app.js -->
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button id="retryQuizBtn" class="btn btn-secondary">
+              🔄 Retake Quiz
+            </button>
+            <button id="backToChaptersBtn" class="btn btn-secondary hidden">
+              📚 All Chapters
+            </button>
+            <button id="returnHubBtn" class="btn btn-primary">
+              🏠 All Books
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= MODAL: IPAD SETUP GUIDE ================= -->
+  <div id="guideModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>📱 Running on iPad (100% Offline)</h2>
+        <button class="modal-close-btn" id="closeGuideModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Open in iPad Safari</strong>
+            <p>Connect iPad to your home Wi-Fi and open the local Mac link (or hosted link) once.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Tap the Share Button</strong>
+            <p>In Safari, tap the Share icon (square with arrow pointing up) at top right.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Tap "Add to Home Screen"</strong>
+            <p>Select <strong>"Add to Home Screen"</strong>. SciQuiz will install as a standalone full-screen iPad app with its own icon!</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">4</span>
+          <div>
+            <strong>Enjoy 100% Offline Anywhere</strong>
+            <p>You can turn on <strong>Airplane Mode</strong> or leave home entirely! All audio effects, questions, and scoring work with no internet.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="guideUnderstoodBtn">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / IMPORT QUIZ ================= -->
+  <div id="importModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2>➕ Add Custom Quiz</h2>
+        <button class="modal-close-btn" id="closeImportModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          You can add quizzes from any book, school topic, or subject! Drop a JSON file, or paste your quiz data below.
+        </p>
+
+        <div class="import-tabs">
+          <button class="tab-btn active" id="tabUploadBtn">File Upload</button>
+          <button class="tab-btn" id="tabPasteBtn">Paste JSON</button>
+          <button class="tab-btn" id="tabFormatBtn">Format Guide</button>
+        </div>
+
+        <div id="tabUploadContent" class="tab-content">
+          <div class="file-dropzone" id="fileDropzone">
+            <span class="dropzone-icon">📁</span>
+            <p>Tap to select a <code>.json</code> quiz file from your iPad or Mac</p>
+            <input type="file" id="quizFileInput" accept=".json" class="file-input-hidden">
+          </div>
+        </div>
+
+        <div id="tabPasteContent" class="tab-content hidden">
+          <textarea id="pasteJsonInput" class="code-textarea" placeholder="Paste your quiz JSON structure here..."></textarea>
+          <button id="importPasteBtn" class="btn btn-primary" style="margin-top: 10px;">Import JSON</button>
+        </div>
+
+        <div id="tabFormatContent" class="tab-content hidden">
+          <p>Every quiz supports multiple choice and fill-in-the-blank questions:</p>
+          <pre class="code-block"><code>{
+  "id": "my_quiz",
+  "title": "History of Spaceflight",
+  "description": "Apollo, Moon landing & Mars rovers",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "question": "Who was the first person to walk on the Moon?",
+      "options": ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "John Glenn"],
+      "answerIndex": 0,
+      "hint": "Apollo 11 commander",
+      "explanation": "Neil Armstrong took one giant leap for mankind on July 20, 1969!"
+    },
+    {
+      "id": "q2",
+      "type": "short_answer",
+      "question": "The Red Planet is named after the Roman god of war: _______.",
+      "acceptedAnswers": ["Mars"],
+      "hint": "Fourth planet from the Sun",
+      "explanation": "Mars appears red due to iron oxide (rust) on its surface."
+    }
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

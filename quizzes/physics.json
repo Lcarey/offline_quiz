@@ -1,0 +1,5181 @@
+{
+  "id": "physics",
+  "title": "The Cartoon Guide to Physics",
+  "subtitle": "Motion, Forces, Gravity, and Electricity!",
+  "author": "Larry Gonick & Art Huffman",
+  "icon": "⚡",
+  "color": "#3B82F6",
+  "description": "Explore all 24 chapters of The Cartoon Guide to Physics: motion, forces, energy, electricity, magnetism, relativity, and quantum electrodynamics.",
+  "questions": [
+    {
+      "id": "phys_01",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "Galileo rolled bronze balls down smooth inclined planes to study falling motion. Why did he use ramps instead of just dropping the balls?",
+      "options": [
+        "To 'dilute' gravity and slow down the motion so he could measure it",
+        "Because gravity doesn't pull objects that are dropped vertically",
+        "To eliminate all friction completely",
+        "Because balls roll faster than they fall"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about how much time Galileo had to measure a falling object.",
+      "explanation": "An inclined plane slows the motion enough to measure it. Galileo used such experiments to study the relationship between elapsed time and distance traveled."
+    },
+    {
+      "id": "phys_16",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "A car moves at a steady 6 m/s for 5 s. How far does it travel?",
+      "options": [
+        "30 m",
+        "11 m",
+        "60 m",
+        "1.2 m"
+      ],
+      "answerIndex": 0,
+      "hint": "Multiply speed by elapsed time.",
+      "explanation": "d = vt = 6 × 5 = 30 m."
+    },
+    {
+      "id": "phys_17",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Motion",
+      "question": "A cyclist covers 120 m in 20 s. What is the average speed?",
+      "acceptedAnswers": [
+        "6 m/s"
+      ],
+      "hint": "Distance divided by time.",
+      "explanation": "6 m/s = 120 m / 20 s."
+    },
+    {
+      "id": "phys_18",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "What does a speedometer measure at a particular moment?",
+      "options": [
+        "Instantaneous speed",
+        "Distance traveled",
+        "Average trip speed",
+        "Acceleration"
+      ],
+      "answerIndex": 0,
+      "hint": "Think of a reading while braking.",
+      "explanation": "Instantaneous speed describes how fast the car is moving right now."
+    },
+    {
+      "id": "phys_19",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Motion",
+      "question": "What information does velocity include that speed alone does not?",
+      "acceptedAnswers": [
+        "direction"
+      ],
+      "hint": "Think about two cars traveling equally fast in opposite directions.",
+      "explanation": "Velocity is a vector: it has magnitude and direction."
+    },
+    {
+      "id": "phys_20",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "East is positive. A car moves west at 8 m/s. What is its velocity?",
+      "options": [
+        "−8 m/s",
+        "+16 m/s",
+        "0 m/s",
+        "+8 m/s"
+      ],
+      "answerIndex": 0,
+      "hint": "Use the sign convention.",
+      "explanation": "West is the negative direction, so velocity is −8 m/s."
+    },
+    {
+      "id": "phys_21",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "A skater speeds up from 2 to 10 m/s in 4 s. What is the average acceleration?",
+      "options": [
+        "2 m/s²",
+        "3 m/s²",
+        "4 m/s²",
+        "8 m/s²"
+      ],
+      "answerIndex": 0,
+      "hint": "Subtract initial velocity before dividing.",
+      "explanation": "a = (10 − 2)/4 = 2 m/s²."
+    },
+    {
+      "id": "phys_22",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Motion",
+      "question": "A car moving forward slows from 12 to 4 m/s in 2 s. Find its acceleration in m/s².",
+      "acceptedAnswers": [
+        "-4",
+        "-4 m/s²",
+        "−4",
+        "−4 m/s²"
+      ],
+      "hint": "Take forward as positive.",
+      "explanation": "a = (4 − 12)/2 = −4 m/s²."
+    },
+    {
+      "id": "phys_23",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "A car drives around a circular track at constant speed. Which way is its acceleration?",
+      "options": [
+        "Along its velocity",
+        "Toward the center",
+        "Zero at all points",
+        "Away from the center"
+      ],
+      "answerIndex": 1,
+      "hint": "Its direction is changing.",
+      "explanation": "Circular motion requires inward acceleration even at constant speed."
+    },
+    {
+      "id": "phys_24",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "A car starts from rest and accelerates at 3 m/s² for 4 s. What is its final speed?",
+      "options": [
+        "48 m/s",
+        "24 m/s",
+        "12 m/s",
+        "7 m/s"
+      ],
+      "answerIndex": 2,
+      "hint": "Use v = at.",
+      "explanation": "3 × 4 = 12 m/s."
+    },
+    {
+      "id": "phys_25",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "From rest, a cart accelerates at 2 m/s² for 5 s. How far does it move?",
+      "options": [
+        "50 m",
+        "10 m",
+        "5 m",
+        "25 m"
+      ],
+      "answerIndex": 3,
+      "hint": "Use d = ½at².",
+      "explanation": "½ × 2 × 25 = 25 m."
+    },
+    {
+      "id": "phys_26",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Motion",
+      "question": "If the time of free fall from rest triples, by what factor does distance fallen increase?",
+      "acceptedAnswers": [
+        "9",
+        "9 times",
+        "nine",
+        "nine times"
+      ],
+      "hint": "Distance is proportional to time squared.",
+      "explanation": "3² = 9."
+    },
+    {
+      "id": "phys_27",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "A heavy ball and a light ball are released together in a vacuum. Which lands first?",
+      "options": [
+        "They land together",
+        "Light ball",
+        "It depends on their color",
+        "Heavy ball"
+      ],
+      "answerIndex": 0,
+      "hint": "Ignore air resistance.",
+      "explanation": "Both have the same gravitational acceleration."
+    },
+    {
+      "id": "phys_28",
+      "type": "short_answer",
+      "chapter": "Chapter 1: Motion",
+      "question": "Using g = 10 m/s², how fast is a dropped ball moving after 3 s? Give m/s.",
+      "acceptedAnswers": [
+        "30",
+        "30 m/s"
+      ],
+      "hint": "Start at zero speed.",
+      "explanation": "v = gt = 30 m/s."
+    },
+    {
+      "id": "phys_29",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "At the highest point of a ball tossed straight up, its acceleration is what?",
+      "options": [
+        "Zero",
+        "Upward at g",
+        "Downward at g",
+        "Horizontal"
+      ],
+      "answerIndex": 2,
+      "hint": "Gravity has not switched off.",
+      "explanation": "Velocity is briefly zero, but acceleration is still downward."
+    },
+    {
+      "id": "phys_02",
+      "type": "short_answer",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "The property of an object that resists any change in its velocity or state of motion is called _______.",
+      "acceptedAnswers": [
+        "inertia",
+        "mass inertia"
+      ],
+      "hint": "Newton's First Law is often called the Law of _______.",
+      "explanation": "Inertia is an object's resistance to any change in its motion. The more mass an object has, the greater its inertia!"
+    },
+    {
+      "id": "phys_03",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "Newton's First Law states that an object moving at constant speed in a straight line will keep moving forever unless what acts upon it?",
+      "options": [
+        "A net external force",
+        "Continuous engine thrust",
+        "Extra mass",
+        "The pull of the center of the universe"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about why a hockey puck on frictionless ice keeps sliding.",
+      "explanation": "Newton's First Law: An object at rest stays at rest, and an object in uniform motion stays in motion, unless acted upon by a net external force (like friction or gravity)."
+    },
+    {
+      "id": "phys_04",
+      "type": "short_answer",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "For an object of constant mass, Newton's Second Law says that net force equals mass multiplied by _______.",
+      "acceptedAnswers": [
+        "acceleration",
+        "accel"
+      ],
+      "hint": "F = m * a. What does the 'a' stand for?",
+      "explanation": "Force = mass × acceleration (F = ma). A larger force produces greater acceleration, while greater mass resists acceleration."
+    },
+    {
+      "id": "phys_05",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "What is the key difference between your MASS and your WEIGHT?",
+      "options": [
+        "Mass is the amount of matter (measured in kg), while weight is the gravitational force pulling on that mass (measured in Newtons)",
+        "Mass changes when you go to the Moon, but weight stays exactly the same",
+        "Mass is measured with a spring scale, weight is measured by counting atoms",
+        "There is no difference—mass and weight are identical in physics"
+      ],
+      "answerIndex": 0,
+      "hint": "On the Moon, where gravity is 1/6th of Earth's, which one changes?",
+      "explanation": "Mass measures inertia and is measured in kilograms. Weight is the gravitational force on that mass (W = mg) and is measured in newtons. A person weighs about one-sixth as much on the Moon while keeping the same mass."
+    },
+    {
+      "id": "phys_30",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "A net force of 18 N acts on a 3 kg object. Find its acceleration.",
+      "options": [
+        "6 m/s²",
+        "54 m/s²",
+        "15 m/s²",
+        "0.17 m/s²"
+      ],
+      "answerIndex": 0,
+      "hint": "Rearrange F = ma.",
+      "explanation": "a = 18/3 = 6 m/s²."
+    },
+    {
+      "id": "phys_31",
+      "type": "short_answer",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "A 4 kg cart accelerates at 3 m/s². Find the net force in newtons.",
+      "acceptedAnswers": [
+        "12",
+        "12 N",
+        "12 newtons"
+      ],
+      "hint": "Multiply mass by acceleration.",
+      "explanation": "F = 4 × 3 = 12 N."
+    },
+    {
+      "id": "phys_32",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "If the same net force acts on a cart with twice the mass, what happens to its acceleration?",
+      "options": [
+        "Quadrupled",
+        "Doubled",
+        "Unchanged",
+        "Halved"
+      ],
+      "answerIndex": 3,
+      "hint": "Compare F/m.",
+      "explanation": "Twice the inertia gives half the acceleration."
+    },
+    {
+      "id": "phys_33",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "Why does an unpowered car eventually stop on a real road?",
+      "options": [
+        "Motion naturally disappears",
+        "Friction and drag exert forces",
+        "Its mass increases",
+        "Gravity stops acting"
+      ],
+      "answerIndex": 1,
+      "hint": "Think of Galileo's rolling ball.",
+      "explanation": "Resistive forces change the car's velocity."
+    },
+    {
+      "id": "phys_34",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "If Earth's gravity suddenly vanished, which path would the Moon initially follow?",
+      "options": [
+        "A tighter circle",
+        "A straight line tangent to its orbit",
+        "Straight away from Earth",
+        "Straight toward Earth"
+      ],
+      "answerIndex": 1,
+      "hint": "Use the first law.",
+      "explanation": "Without gravity the Moon retains its instantaneous velocity."
+    },
+    {
+      "id": "phys_35",
+      "type": "short_answer",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "What force keeps the Moon curving around Earth?",
+      "acceptedAnswers": [
+        "gravity",
+        "gravitational force",
+        "Earth's gravity"
+      ],
+      "hint": "The same interaction makes apples fall.",
+      "explanation": "Gravity accelerates the Moon toward Earth."
+    },
+    {
+      "id": "phys_36",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "If two masses are moved to three times their original separation, their gravitational attraction becomes what fraction?",
+      "options": [
+        "1/9",
+        "1/3",
+        "1/27",
+        "1/6"
+      ],
+      "answerIndex": 0,
+      "hint": "Square the distance factor.",
+      "explanation": "F is proportional to 1/r², so the force is divided by nine."
+    },
+    {
+      "id": "phys_37",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "Two masses remain the same distance apart. One mass doubles. How does their gravitational force change?",
+      "options": [
+        "It doubles",
+        "It stays the same",
+        "It halves",
+        "It quadruples"
+      ],
+      "answerIndex": 0,
+      "hint": "Look at the numerator GMm.",
+      "explanation": "The force is proportional to each mass."
+    },
+    {
+      "id": "phys_38",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "A 20 kg object is on Earth, where g = 9.8 m/s². What is its weight?",
+      "options": [
+        "196 N",
+        "20 N",
+        "2.04 N",
+        "98 N"
+      ],
+      "answerIndex": 0,
+      "hint": "Use W = mg.",
+      "explanation": "20 × 9.8 = 196 N."
+    },
+    {
+      "id": "phys_39",
+      "type": "short_answer",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "What are the tides with the greatest tidal range near full and new moons called?",
+      "acceptedAnswers": [
+        "spring tides",
+        "spring tide"
+      ],
+      "hint": "The name is unrelated to the season.",
+      "explanation": "The Sun and Moon reinforce the tidal pattern when aligned."
+    },
+    {
+      "id": "phys_40",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: The Apple and the Moon",
+      "question": "Why does the Moon produce a tidal bulge on the far side of Earth?",
+      "options": [
+        "The Moon repels water",
+        "Earth has no gravity there",
+        "The Sun blocks lunar gravity",
+        "Its pull on Earth's center exceeds its pull on far-side water"
+      ],
+      "answerIndex": 3,
+      "hint": "Compare gravitational pull at different distances.",
+      "explanation": "Tides arise from differences in gravitational acceleration across Earth."
+    },
+    {
+      "id": "phys_06",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "In the book’s imaginary monkey-and-hunter thought experiment, a projectile is launched directly toward a suspended cartoon target just as the target drops. Neglect air resistance and assume they meet before either reaches the ground. What happens?",
+      "options": [
+        "The projectile meets the falling target because both accelerate downward at the same rate",
+        "The projectile passes above the target because only the target falls",
+        "The projectile passes below the target because only the projectile falls",
+        "The projectile curves upward as the target falls"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the vertical displacement from each object’s path without gravity.",
+      "explanation": "Gravity produces the same downward displacement, ½gt², relative to the no-gravity path of each object. Under the stated ideal assumptions the paths meet."
+    },
+    {
+      "id": "phys_41",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A ball rolls horizontally off a table. Ignoring air resistance, what happens to its horizontal velocity?",
+      "options": [
+        "It decreases steadily",
+        "It increases steadily",
+        "It immediately becomes zero",
+        "It stays constant"
+      ],
+      "answerIndex": 3,
+      "hint": "Gravity acts vertically.",
+      "explanation": "There is no horizontal acceleration."
+    },
+    {
+      "id": "phys_42",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A ball is dropped and another rolls horizontally off the same table at the same instant. Which lands first?",
+      "options": [
+        "Both land together",
+        "The heavier ball",
+        "The rolling ball",
+        "The dropped ball"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare vertical motion only.",
+      "explanation": "Their initial vertical velocities and downward accelerations match."
+    },
+    {
+      "id": "phys_43",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A ball leaves a table horizontally at 4 m/s and falls for 2 s. How far horizontally does it travel?",
+      "options": [
+        "16 m",
+        "2 m",
+        "20 m",
+        "8 m"
+      ],
+      "answerIndex": 3,
+      "hint": "Horizontal motion has constant speed.",
+      "explanation": "x = 4 × 2 = 8 m."
+    },
+    {
+      "id": "phys_44",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A ball falls from a ledge for 2 s with zero initial vertical velocity. Use g = 10 m/s². Find its vertical drop in meters.",
+      "acceptedAnswers": [
+        "20",
+        "20 m",
+        "20 meters"
+      ],
+      "hint": "Use ½gt².",
+      "explanation": "½ × 10 × 2² = 20 m."
+    },
+    {
+      "id": "phys_45",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A ball is launched horizontally at 6 m/s from a fixed height. If its horizontal speed doubles, what happens to its flight time over level ground?",
+      "options": [
+        "Unchanged",
+        "Halves",
+        "Quadruples",
+        "Doubles"
+      ],
+      "answerIndex": 0,
+      "hint": "The starting vertical velocity is unchanged.",
+      "explanation": "Flight time is governed by vertical motion."
+    },
+    {
+      "id": "phys_46",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "What is the shape of an ideal projectile's path near Earth's surface with constant gravity and nonzero horizontal velocity?",
+      "acceptedAnswers": [
+        "parabola",
+        "parabolic",
+        "parabolic path"
+      ],
+      "hint": "Combine constant horizontal speed and constant vertical acceleration.",
+      "explanation": "The horizontal position changes linearly while vertical position changes quadratically."
+    },
+    {
+      "id": "phys_47",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A ball is thrown at an upward angle. At the highest point, what is its vertical velocity?",
+      "options": [
+        "9.8 m/s",
+        "Equal to its initial speed",
+        "Equal to its horizontal speed",
+        "0 m/s"
+      ],
+      "answerIndex": 3,
+      "hint": "The ball changes from rising to falling.",
+      "explanation": "The vertical component passes through zero."
+    },
+    {
+      "id": "phys_48",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "At the top of an angled basketball shot, where does gravity point?",
+      "options": [
+        "Toward the basket",
+        "Along the path",
+        "Downward",
+        "Upward"
+      ],
+      "answerIndex": 2,
+      "hint": "Gravity is independent of the ball's motion.",
+      "explanation": "Acceleration is downward throughout the flight."
+    },
+    {
+      "id": "phys_49",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A projectile has horizontal velocity 3 m/s and vertical velocity 4 m/s. What is its speed?",
+      "options": [
+        "12 m/s",
+        "5 m/s",
+        "7 m/s",
+        "1 m/s"
+      ],
+      "answerIndex": 1,
+      "hint": "Use the Pythagorean theorem.",
+      "explanation": "Speed = √(3² + 4²) = 5 m/s."
+    },
+    {
+      "id": "phys_50",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "Ignoring air resistance, what is the vertical acceleration of a horizontally launched ball near Earth (use positive downward)?",
+      "options": [
+        "9.8 m/s²",
+        "19.6 m/s²",
+        "4.9 m/s²",
+        "0 m/s²"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare it with a dropped object.",
+      "explanation": "All projectiles in this approximation have acceleration g downward."
+    },
+    {
+      "id": "phys_51",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "If gravity were absent, what path would a thrown ball follow?",
+      "options": [
+        "A vertical line regardless of its launch",
+        "A parabola",
+        "A straight line",
+        "A circle"
+      ],
+      "answerIndex": 2,
+      "hint": "Recall the first law.",
+      "explanation": "No net force means constant velocity."
+    },
+    {
+      "id": "phys_52",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A ball is launched horizontally at 5 m/s and lands 15 m away. How many seconds was it in the air?",
+      "acceptedAnswers": [
+        "3",
+        "3 s",
+        "3 seconds"
+      ],
+      "hint": "Divide horizontal distance by horizontal speed.",
+      "explanation": "t = 15/5 = 3 s."
+    },
+    {
+      "id": "phys_53",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "A horizontally launched ball has fallen 5 m after 1 s (using g = 10). How far below the launch height is it after 2 s?",
+      "options": [
+        "40 m",
+        "10 m",
+        "15 m",
+        "20 m"
+      ],
+      "answerIndex": 3,
+      "hint": "Drop grows with time squared.",
+      "explanation": "½ × 10 × 2² = 20 m."
+    },
+    {
+      "id": "phys_54",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Projectiles",
+      "question": "Two balls leave the same height horizontally at different speeds. Which travels farther before landing on level ground?",
+      "options": [
+        "The slower ball",
+        "The faster ball",
+        "Both travel the same distance",
+        "Neither moves sideways"
+      ],
+      "answerIndex": 1,
+      "hint": "Their flight times match.",
+      "explanation": "With the same time aloft, the greater horizontal speed gives greater range."
+    },
+    {
+      "id": "phys_55",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "Why can a satellite stay above a spherical planet while constantly falling?",
+      "options": [
+        "It has no mass",
+        "Gravity stops at orbital altitude",
+        "Its engine must constantly lift it",
+        "The planet's surface curves away beneath it"
+      ],
+      "answerIndex": 3,
+      "hint": "Picture a horizontal launch over a curved surface.",
+      "explanation": "At circular orbital speed the downward fall matches the curvature of the planet."
+    },
+    {
+      "id": "phys_56",
+      "type": "short_answer",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "What force keeps an unpowered satellite in orbit around Earth?",
+      "acceptedAnswers": [
+        "gravity",
+        "gravitational force",
+        "Earth's gravity"
+      ],
+      "hint": "The satellite continually changes direction.",
+      "explanation": "Gravity provides the inward acceleration."
+    },
+    {
+      "id": "phys_57",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "An astronaut lets go of a pencil inside a freely orbiting spacecraft. What happens initially?",
+      "options": [
+        "It floats alongside the astronaut",
+        "Its mass disappears",
+        "It shoots toward the ceiling",
+        "It drops rapidly to the floor"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the acceleration of pencil and spacecraft.",
+      "explanation": "Both share essentially the same free-fall acceleration."
+    },
+    {
+      "id": "phys_58",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "Why does an astronaut feel weightless in orbit?",
+      "options": [
+        "The astronaut and spacecraft fall together",
+        "The astronaut loses mass",
+        "The spacecraft blocks gravity",
+        "Earth's gravity is completely absent"
+      ],
+      "answerIndex": 0,
+      "hint": "Think of a freely falling elevator.",
+      "explanation": "No support force is needed to keep the astronaut alongside the craft."
+    },
+    {
+      "id": "phys_59",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "What would an ideal bathroom scale read under a person in a freely falling elevator?",
+      "options": [
+        "Their mass in kilograms",
+        "Zero",
+        "Twice their usual weight",
+        "Their usual weight"
+      ],
+      "answerIndex": 1,
+      "hint": "The scale measures support force.",
+      "explanation": "The floor and person accelerate together, so the support force vanishes."
+    },
+    {
+      "id": "phys_60",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "Does an astronaut's mass change merely by entering orbit?",
+      "options": [
+        "It becomes zero",
+        "No",
+        "It equals the spacecraft mass",
+        "It halves"
+      ],
+      "answerIndex": 1,
+      "hint": "Mass measures inertia.",
+      "explanation": "Weightlessness is a change in apparent weight, not mass."
+    },
+    {
+      "id": "phys_61",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "What is the direction of velocity in a circular orbit?",
+      "options": [
+        "Tangent to the orbit",
+        "Always north",
+        "Toward the planet's center",
+        "Directly away from the center"
+      ],
+      "answerIndex": 0,
+      "hint": "Imagine the direction of motion if gravity vanished.",
+      "explanation": "Velocity is tangent to the circular path."
+    },
+    {
+      "id": "phys_62",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "What is the direction of acceleration in a circular gravitational orbit?",
+      "options": [
+        "Tangent to the orbit",
+        "Away from the planet",
+        "Toward the planet's center",
+        "Zero"
+      ],
+      "answerIndex": 2,
+      "hint": "The orbit bends inward.",
+      "explanation": "Gravity changes the direction of the velocity."
+    },
+    {
+      "id": "phys_63",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "Why are low Earth satellites placed above most of the atmosphere?",
+      "options": [
+        "To reduce air resistance",
+        "To increase air pressure",
+        "To eliminate inertia",
+        "To escape all gravity"
+      ],
+      "answerIndex": 0,
+      "hint": "Think of drag.",
+      "explanation": "Atmospheric drag removes orbital energy and slows satellites."
+    },
+    {
+      "id": "phys_64",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "A satellite in circular orbit has constant speed. Is its velocity constant?",
+      "options": [
+        "Yes, because gravity is zero",
+        "Yes, because speed is constant",
+        "No, its direction changes",
+        "No, because mass constantly decreases"
+      ],
+      "answerIndex": 2,
+      "hint": "Velocity includes direction.",
+      "explanation": "The continuously turning velocity means the satellite accelerates."
+    },
+    {
+      "id": "phys_65",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "A spacecraft is coasting straight upward with its engines off and negligible drag. How do objects inside feel?",
+      "options": [
+        "Pushed to the floor by thrust",
+        "Weightless",
+        "Heavier than normal",
+        "Pushed sideways by wind"
+      ],
+      "answerIndex": 1,
+      "hint": "Gravity is the only significant force.",
+      "explanation": "Even while rising, the craft and its contents are in free fall together."
+    },
+    {
+      "id": "phys_66",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "What would happen to a satellite launched horizontally too slowly to clear a planet's surface?",
+      "options": [
+        "It moves in a straight line forever",
+        "Its path intersects the surface",
+        "It automatically reaches a circular orbit",
+        "It becomes massless"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare falling with the surface curvature.",
+      "explanation": "Insufficient horizontal speed can produce a trajectory that hits the planet."
+    },
+    {
+      "id": "phys_67",
+      "type": "short_answer",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "What is Earth's natural satellite called?",
+      "acceptedAnswers": [
+        "Moon",
+        "the Moon"
+      ],
+      "hint": "It is responsible for much of the tides.",
+      "explanation": "The Moon is a natural satellite held in orbit by gravity."
+    },
+    {
+      "id": "phys_68",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "In an ideal circular orbit with the engines off, does gravity act on the spacecraft?",
+      "options": [
+        "Yes, continuously",
+        "Only when it slows down",
+        "No, only in the atmosphere",
+        "No, only at launch"
+      ],
+      "answerIndex": 0,
+      "hint": "An orbit is curved motion.",
+      "explanation": "The gravitational force produces centripetal acceleration."
+    },
+    {
+      "id": "phys_69",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Satellite Motion and Weightlessness",
+      "question": "If gravity at orbital altitude is 8 m/s², what is the free-fall acceleration of an astronaut there?",
+      "options": [
+        "0 m/s²",
+        "4 m/s²",
+        "8 m/s²",
+        "9.8 m/s²"
+      ],
+      "answerIndex": 2,
+      "hint": "Weightlessness is not zero gravity.",
+      "explanation": "The astronaut falls at the local gravitational acceleration."
+    },
+    {
+      "id": "phys_70",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "Which scientist established that Mars moves in an elliptical orbit?",
+      "options": [
+        "Michael Faraday",
+        "James Maxwell",
+        "Galileo Galilei",
+        "Johannes Kepler"
+      ],
+      "answerIndex": 3,
+      "hint": "He studied planetary motion before Newton explained it.",
+      "explanation": "Kepler deduced the elliptical orbit of Mars from observations."
+    },
+    {
+      "id": "phys_71",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "What shape is a bound two-body orbit in Newtonian gravity, other than a circle?",
+      "acceptedAnswers": [
+        "ellipse",
+        "elliptical",
+        "an ellipse"
+      ],
+      "hint": "Think of a stretched circle.",
+      "explanation": "A circle is a special case of a bound elliptical orbit."
+    },
+    {
+      "id": "phys_72",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "In an ellipse describing a planet's orbit, where is the Sun in the ideal two-body model?",
+      "options": [
+        "At one focus",
+        "On the outer edge",
+        "At the midpoint of every chord",
+        "At both foci"
+      ],
+      "answerIndex": 0,
+      "hint": "An ellipse has two foci.",
+      "explanation": "The attracting body occupies one focus in the idealized model."
+    },
+    {
+      "id": "phys_73",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "Which of these Newtonian orbit shapes can describe an unbound trajectory?",
+      "options": [
+        "Hyperbola",
+        "Closed ellipse",
+        "A fixed point",
+        "Circle"
+      ],
+      "answerIndex": 0,
+      "hint": "An unbound object need not return.",
+      "explanation": "A hyperbolic path can escape to arbitrarily large distances."
+    },
+    {
+      "id": "phys_74",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "Why does a computer repeatedly recalculate gravity when predicting a satellite trajectory?",
+      "options": [
+        "Gravity randomly switches on and off",
+        "The satellite's mass must double each step",
+        "Newton's laws stop applying after one step",
+        "Position changes, changing the gravitational force"
+      ],
+      "answerIndex": 3,
+      "hint": "The force depends on distance and direction.",
+      "explanation": "As position changes, the gravitational force vector changes."
+    },
+    {
+      "id": "phys_75",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "What two initial quantities are needed to predict an orbit given the masses and force law?",
+      "options": [
+        "Temperature and color",
+        "Weight and density only",
+        "Time and charge only",
+        "Position and velocity"
+      ],
+      "answerIndex": 3,
+      "hint": "Where is it and how is it moving?",
+      "explanation": "Newton's equations determine motion from initial position and velocity."
+    },
+    {
+      "id": "phys_76",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "In step-by-step orbit computation, which law converts the gravitational force into acceleration?",
+      "options": [
+        "Coulomb's law",
+        "Newton's second law",
+        "Ohm's law",
+        "Faraday's law"
+      ],
+      "answerIndex": 1,
+      "hint": "F = ma.",
+      "explanation": "Dividing the force by mass gives acceleration."
+    },
+    {
+      "id": "phys_77",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "What is the main reason planetary orbits are close to ellipses around the Sun?",
+      "options": [
+        "The Sun dominates the solar system's mass",
+        "Planets have no mutual gravity",
+        "The Sun has no motion",
+        "All planets have equal mass"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the Sun with other solar system bodies.",
+      "explanation": "The solar gravitational force dominates, though other bodies perturb orbits."
+    },
+    {
+      "id": "phys_78",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "Why are actual planetary orbits not perfectly fixed ellipses?",
+      "options": [
+        "All planets have constant acceleration vectors",
+        "Gravity is repulsive in space",
+        "Planets stop moving periodically",
+        "Other bodies exert gravitational forces too"
+      ],
+      "answerIndex": 3,
+      "hint": "The ideal ellipse assumes only two bodies.",
+      "explanation": "Additional gravitational interactions perturb the two-body trajectory."
+    },
+    {
+      "id": "phys_79",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "If a satellite's distance from Earth's center doubles, by what factor does its gravitational acceleration change?",
+      "options": [
+        "1/4",
+        "4",
+        "1/2",
+        "2"
+      ],
+      "answerIndex": 0,
+      "hint": "Use the inverse-square law.",
+      "explanation": "g = GM/r², so doubling r divides g by four."
+    },
+    {
+      "id": "phys_80",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "What mathematical procedure updates an orbit in small time steps?",
+      "acceptedAnswers": [
+        "numerical integration",
+        "numerically integrating",
+        "numerical integration of a differential equation"
+      ],
+      "hint": "It approximates continuous equations by many steps.",
+      "explanation": "Numerical integration uses successive estimates of position and velocity."
+    },
+    {
+      "id": "phys_81",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "At a given location, if a satellite's mass doubles, what happens to its gravitational acceleration (neglecting its effect on the planet)?",
+      "options": [
+        "It stays the same",
+        "It halves",
+        "It doubles",
+        "It quadruples"
+      ],
+      "answerIndex": 0,
+      "hint": "Mass cancels from F/m.",
+      "explanation": "a = GM/r² is independent of the satellite mass."
+    },
+    {
+      "id": "phys_82",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "What happens to gravitational force direction as a planet travels around the Sun?",
+      "options": [
+        "It always points along velocity",
+        "It points outward",
+        "It keeps pointing toward the Sun",
+        "It remains fixed in space"
+      ],
+      "answerIndex": 2,
+      "hint": "Gravity is attractive.",
+      "explanation": "The force direction follows the line connecting the two bodies."
+    },
+    {
+      "id": "phys_83",
+      "type": "multiple_choice",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "A computer model predicts an orbit using very large time steps. What is a likely disadvantage?",
+      "options": [
+        "It removes the need for initial conditions",
+        "It can miss important changes in force and velocity",
+        "It always gives a more accurate orbit",
+        "It makes gravity exactly constant"
+      ],
+      "answerIndex": 1,
+      "hint": "The force can vary within each step.",
+      "explanation": "Smaller steps usually better approximate continuously changing motion."
+    },
+    {
+      "id": "phys_84",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Other Orbits",
+      "question": "Which orbit is the special elliptical case in which distance from the central body stays constant?",
+      "acceptedAnswers": [
+        "circle",
+        "circular orbit",
+        "circle orbit"
+      ],
+      "hint": "Both axes of the ellipse have equal length.",
+      "explanation": "A circular orbit has constant radius."
+    },
+    {
+      "id": "phys_07",
+      "type": "short_answer",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "Newton's Third Law states: 'For every action, there is an equal and _______ reaction.'",
+      "acceptedAnswers": [
+        "opposite",
+        "opposing"
+      ],
+      "hint": "If you push a wall, the wall pushes back in which direction?",
+      "explanation": "Action and reaction are always equal in magnitude and opposite in direction. Forces always come in matched pairs!"
+    },
+    {
+      "id": "phys_08",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "How does a rocket propel itself forward in the vacuum of deep space where there is no air to push against?",
+      "options": [
+        "The rocket engine pushes exhaust gases backward, so by Newton's Third Law, the exhaust gases push the rocket forward",
+        "It pulls on invisible cosmic magnetic lines",
+        "It bounces radio waves off distant stars",
+        "Rockets actually cannot accelerate in the vacuum of space"
+      ],
+      "answerIndex": 0,
+      "hint": "Newton's Third Law applies directly between the rocket and its own high-speed exhaust gas.",
+      "explanation": "Rockets do not push against the surrounding air! The rocket exerts a force pushing high-velocity exhaust gas backward; the reaction force of the gas pushes the rocket forward."
+    },
+    {
+      "id": "phys_85",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "You push a wall with 40 N. How much force does the wall exert on you?",
+      "options": [
+        "80 N",
+        "40 N",
+        "0 N",
+        "20 N"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare the action and reaction.",
+      "explanation": "The wall pushes back with equal magnitude in the opposite direction."
+    },
+    {
+      "id": "phys_86",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "Earth pulls on the Moon. Which object exerts the corresponding third-law force?",
+      "options": [
+        "The Sun, pulling on Earth",
+        "The Moon, pushing itself",
+        "Earth, pulling on itself",
+        "The Moon, pulling on Earth"
+      ],
+      "answerIndex": 3,
+      "hint": "Swap the two interacting objects.",
+      "explanation": "The Moon exerts an equal opposite gravitational force on Earth."
+    },
+    {
+      "id": "phys_87",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "Earth and Moon pull on each other equally. Why does Earth accelerate less?",
+      "options": [
+        "Earth feels a smaller force",
+        "Gravity acts only on the Moon",
+        "Earth has much greater mass",
+        "The Moon has no inertia"
+      ],
+      "answerIndex": 2,
+      "hint": "Use a = F/m.",
+      "explanation": "Equal force gives smaller acceleration to the larger mass."
+    },
+    {
+      "id": "phys_88",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "A book rests on a table. What is the third-law partner of Earth's downward pull on the book?",
+      "options": [
+        "The book's downward push on the table",
+        "The book's gravitational pull on Earth",
+        "The table's upward push on the book",
+        "Air pushing on the book"
+      ],
+      "answerIndex": 1,
+      "hint": "Swap objects, not just direction.",
+      "explanation": "The gravitational interaction is between Earth and book."
+    },
+    {
+      "id": "phys_89",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "What is the reaction to the table's upward support force on a book?",
+      "options": [
+        "The book's inertia",
+        "The table's weight",
+        "Earth's pull on the book",
+        "The book's downward force on the table"
+      ],
+      "answerIndex": 3,
+      "hint": "Identify the other object in the contact interaction.",
+      "explanation": "The book and table exert opposite contact forces on each other."
+    },
+    {
+      "id": "phys_90",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "Why don't a horse's pull on a cart and the cart's pull on the horse cancel the acceleration of the cart?",
+      "options": [
+        "They have unequal magnitudes",
+        "They act on different objects",
+        "Only the horse feels a force",
+        "The cart has no mass"
+      ],
+      "answerIndex": 1,
+      "hint": "Draw forces acting on the cart alone.",
+      "explanation": "Only forces acting on the cart contribute to its net force."
+    },
+    {
+      "id": "phys_91",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "When a horse pulls a cart forward, what external force helps the horse move forward?",
+      "options": [
+        "The ground's forward frictional force on its hooves",
+        "The cart's backward pull",
+        "The horse's downward weight",
+        "The ground's backward force on its hooves"
+      ],
+      "answerIndex": 0,
+      "hint": "Consider how the horse pushes the ground.",
+      "explanation": "The hooves push backward, and static friction pushes the horse forward."
+    },
+    {
+      "id": "phys_92",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "Two skaters push apart. One experiences 60 N eastward. What force acts on the other?",
+      "options": [
+        "60 N eastward",
+        "30 N westward",
+        "120 N eastward",
+        "60 N westward"
+      ],
+      "answerIndex": 3,
+      "hint": "The interaction is a force pair.",
+      "explanation": "Third-law forces have equal magnitude and opposite direction."
+    },
+    {
+      "id": "phys_93",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "If two skaters of masses 40 kg and 80 kg push each other, which accelerates more?",
+      "options": [
+        "Neither accelerates",
+        "The 40 kg skater",
+        "Both accelerate equally",
+        "The 80 kg skater"
+      ],
+      "answerIndex": 1,
+      "hint": "Equal force, different inertia.",
+      "explanation": "The lighter skater has twice the acceleration magnitude."
+    },
+    {
+      "id": "phys_94",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "A rocket has an upward thrust of 900 N and a downward weight of 600 N. Neglect drag. Find the upward net force.",
+      "options": [
+        "600 N",
+        "1500 N",
+        "300 N",
+        "900 N"
+      ],
+      "answerIndex": 2,
+      "hint": "Subtract opposite forces on the rocket.",
+      "explanation": "900 − 600 = 300 N upward."
+    },
+    {
+      "id": "phys_95",
+      "type": "short_answer",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "When a swimmer pushes water backward, what pushes the swimmer forward?",
+      "acceptedAnswers": [
+        "water",
+        "the water",
+        "water's reaction force"
+      ],
+      "hint": "Identify the interaction partner.",
+      "explanation": "The water exerts the equal opposite force on the swimmer."
+    },
+    {
+      "id": "phys_96",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "Do action and reaction forces occur one after the other or at the same time?",
+      "options": [
+        "Reaction always occurs first",
+        "Only one force exists at a time",
+        "Action always occurs first",
+        "At the same time"
+      ],
+      "answerIndex": 3,
+      "hint": "A force is an interaction.",
+      "explanation": "The two forces arise simultaneously."
+    },
+    {
+      "id": "phys_97",
+      "type": "short_answer",
+      "chapter": "Chapter 6: Newton’s Third Law",
+      "question": "A rocket hovering with no acceleration has thrust equal to what downward force (ignore drag)?",
+      "acceptedAnswers": [
+        "weight",
+        "gravity",
+        "gravitational force"
+      ],
+      "hint": "Apply the second law to the whole rocket.",
+      "explanation": "Thrust balances gravitational weight, making the net force zero."
+    },
+    {
+      "id": "phys_98",
+      "type": "short_answer",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "What do we call the vector sum of all forces acting on one object?",
+      "acceptedAnswers": [
+        "net force",
+        "resultant force",
+        "total force"
+      ],
+      "hint": "Opposite forces subtract.",
+      "explanation": "The net force determines acceleration."
+    },
+    {
+      "id": "phys_99",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "A 10 N force points east and a 6 N force points west. What is the net force?",
+      "options": [
+        "16 N west",
+        "16 N east",
+        "4 N east",
+        "4 N west"
+      ],
+      "answerIndex": 2,
+      "hint": "Subtract opposite directions.",
+      "explanation": "10 − 6 = 4 N east."
+    },
+    {
+      "id": "phys_100",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "A skier descends a straight slope at constant velocity. What is the net force?",
+      "options": [
+        "Equal to weight",
+        "Down the slope",
+        "Zero",
+        "Equal to friction"
+      ],
+      "answerIndex": 2,
+      "hint": "Constant velocity means no acceleration.",
+      "explanation": "The forces balance according to Newton's second law."
+    },
+    {
+      "id": "phys_101",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "Each end of a light rope is pulled outward with 100 N while it stays at rest. What is the tension?",
+      "options": [
+        "50 N",
+        "100 N",
+        "200 N",
+        "0 N"
+      ],
+      "answerIndex": 1,
+      "hint": "Imagine a scale inserted in the rope.",
+      "explanation": "The scale would read the force transmitted through it, 100 N."
+    },
+    {
+      "id": "phys_102",
+      "type": "short_answer",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "A 5 kg object hangs at rest from a vertical rope. Use g = 10 m/s². Find rope tension in newtons.",
+      "acceptedAnswers": [
+        "50",
+        "50 N",
+        "50 newtons"
+      ],
+      "hint": "Tension balances weight.",
+      "explanation": "T = mg = 50 N."
+    },
+    {
+      "id": "phys_103",
+      "type": "short_answer",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "What force prevents a gently pushed book from starting to slide?",
+      "acceptedAnswers": [
+        "static friction",
+        "friction"
+      ],
+      "hint": "The surfaces are not moving relative to each other.",
+      "explanation": "Static friction adjusts to oppose the attempted sliding up to a maximum."
+    },
+    {
+      "id": "phys_104",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "Once a book is sliding across a stationary table, what direction is kinetic friction on the book?",
+      "options": [
+        "Upward",
+        "Always east",
+        "Opposite its sliding motion",
+        "Along its sliding motion"
+      ],
+      "answerIndex": 2,
+      "hint": "Friction opposes relative sliding.",
+      "explanation": "The contact force resists the book's movement across the table."
+    },
+    {
+      "id": "phys_105",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "A skydiver reaches terminal velocity. What is the relationship between drag and weight?",
+      "options": [
+        "Drag is twice weight",
+        "Drag is zero",
+        "Weight is zero",
+        "Equal magnitudes, opposite directions"
+      ],
+      "answerIndex": 3,
+      "hint": "Terminal velocity is constant.",
+      "explanation": "Net force is zero when air drag balances weight."
+    },
+    {
+      "id": "phys_106",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "What typically happens to air drag as a falling skydiver speeds up?",
+      "options": [
+        "It stays zero",
+        "It increases",
+        "It reverses to point downward",
+        "It decreases"
+      ],
+      "answerIndex": 1,
+      "hint": "More rapid motion through air produces more resistance.",
+      "explanation": "Drag increases until it balances weight at terminal speed."
+    },
+    {
+      "id": "phys_107",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "A ball on a string is swung in a horizontal circle. What provides the inward horizontal force?",
+      "options": [
+        "Its downward weight alone",
+        "The ball's inertia",
+        "String tension",
+        "An outward centrifugal force"
+      ],
+      "answerIndex": 2,
+      "hint": "Find the real interaction that pulls inward.",
+      "explanation": "The inward component of tension bends the path into a circle."
+    },
+    {
+      "id": "phys_108",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "A ball moving in a horizontal circle is released. In what horizontal direction does it initially travel?",
+      "options": [
+        "Toward the center",
+        "Along the string",
+        "Tangent to the circle",
+        "Straight outward along the radius"
+      ],
+      "answerIndex": 2,
+      "hint": "Recall its instantaneous velocity.",
+      "explanation": "The inward constraint vanishes and the ball continues tangentially."
+    },
+    {
+      "id": "phys_109",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "In a spinning amusement park cylinder, what force keeps a rider from sliding downward when the floor drops?",
+      "options": [
+        "An outward gravitational force",
+        "Air pressure above the head",
+        "Friction with the wall",
+        "The normal force alone"
+      ],
+      "answerIndex": 2,
+      "hint": "The wall pushes radially, but another force acts vertically.",
+      "explanation": "Upward static friction can balance weight."
+    },
+    {
+      "id": "phys_110",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "A hanging mass in an accelerating car tilts backward relative to the car. What is the direction of the car's acceleration?",
+      "options": [
+        "Backward",
+        "Forward",
+        "Zero",
+        "Upward"
+      ],
+      "answerIndex": 1,
+      "hint": "The hanging mass lags behind the accelerating car.",
+      "explanation": "Its backward tilt indicates forward acceleration."
+    },
+    {
+      "id": "phys_111",
+      "type": "multiple_choice",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "Which of the four fundamental interactions dominates ordinary friction and contact forces?",
+      "options": [
+        "Gravity",
+        "Weak nuclear interaction",
+        "Strong nuclear interaction",
+        "Electromagnetism"
+      ],
+      "answerIndex": 3,
+      "hint": "Consider atoms interacting at their surfaces.",
+      "explanation": "Electromagnetic interactions between atoms underlie most contact forces."
+    },
+    {
+      "id": "phys_112",
+      "type": "short_answer",
+      "chapter": "Chapter 7: More About Forces",
+      "question": "What is the apparent outward force in a rotating reference frame called?",
+      "acceptedAnswers": [
+        "centrifugal force",
+        "centrifugal"
+      ],
+      "hint": "It is not a real outward interaction in an inertial frame.",
+      "explanation": "Centrifugal force is a fictitious force used in rotating frames."
+    },
+    {
+      "id": "phys_09",
+      "type": "short_answer",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "Momentum is defined as the product of an object's mass and its _______.",
+      "acceptedAnswers": [
+        "velocity",
+        "the velocity",
+        "vector velocity"
+      ],
+      "hint": "p = m * v. A heavy freight train has huge momentum even at low speed!",
+      "explanation": "Momentum is mass times velocity, p = mv. It has a direction. Total momentum is conserved when the net external force on a system is zero."
+    },
+    {
+      "id": "phys_113",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "A 3 kg cart moves east at 4 m/s. What is its momentum?",
+      "options": [
+        "7 kg·m/s east",
+        "12 kg·m/s east",
+        "12 kg·m/s west",
+        "0.75 kg·m/s east"
+      ],
+      "answerIndex": 1,
+      "hint": "Multiply mass by velocity.",
+      "explanation": "p = mv = 12 kg·m/s east."
+    },
+    {
+      "id": "phys_114",
+      "type": "short_answer",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "A 2 kg object moves left at 5 m/s. With right positive, what is its signed momentum in kg·m/s?",
+      "acceptedAnswers": [
+        "-10",
+        "−10",
+        "-10 kg m/s",
+        "−10 kg·m/s"
+      ],
+      "hint": "-5 m/s is its velocity.",
+      "explanation": "p = 2 × (−5) = −10 kg·m/s."
+    },
+    {
+      "id": "phys_115",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "Which has greater momentum magnitude: a 2 kg cart at 6 m/s or a 4 kg cart at 3 m/s?",
+      "options": [
+        "The 2 kg cart",
+        "The 4 kg cart",
+        "They have equal momentum magnitude",
+        "Neither has momentum"
+      ],
+      "answerIndex": 2,
+      "hint": "Calculate mv for both.",
+      "explanation": "Both products are 12 kg·m/s."
+    },
+    {
+      "id": "phys_116",
+      "type": "short_answer",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "What is the name for the product of a constant force and the time it acts?",
+      "acceptedAnswers": [
+        "impulse"
+      ],
+      "hint": "It equals the change in momentum.",
+      "explanation": "Impulse J = FΔt."
+    },
+    {
+      "id": "phys_117",
+      "type": "short_answer",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "A constant 20 N force acts for 0.5 s. Find its impulse in N·s.",
+      "acceptedAnswers": [
+        "10",
+        "10 Ns",
+        "10 N s",
+        "10 N·s"
+      ],
+      "hint": "Multiply force by time.",
+      "explanation": "20 × 0.5 = 10 N·s."
+    },
+    {
+      "id": "phys_118",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "A 2 kg ball moving at 3 m/s reverses to 3 m/s in the opposite direction. What is the magnitude of its momentum change?",
+      "options": [
+        "0 kg·m/s",
+        "6 kg·m/s",
+        "12 kg·m/s",
+        "3 kg·m/s"
+      ],
+      "answerIndex": 2,
+      "hint": "Subtract signed momenta.",
+      "explanation": "From +6 to −6, the change is −12 kg·m/s."
+    },
+    {
+      "id": "phys_119",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "Why does an airbag reduce the average force needed to stop a passenger?",
+      "options": [
+        "It decreases stopping time",
+        "It increases stopping time",
+        "It makes the passenger massless",
+        "It increases the momentum change"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare impulse for the same momentum change.",
+      "explanation": "A longer stopping time means a smaller average force for the same impulse."
+    },
+    {
+      "id": "phys_120",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "A ball's momentum changes by 8 kg·m/s in 0.2 s. What is the average net force magnitude?",
+      "options": [
+        "8 N",
+        "1.6 N",
+        "80 N",
+        "40 N"
+      ],
+      "answerIndex": 3,
+      "hint": "Divide momentum change by elapsed time.",
+      "explanation": "8/0.2 = 40 N."
+    },
+    {
+      "id": "phys_121",
+      "type": "short_answer",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "What quantity stays constant for a system with zero net external force?",
+      "acceptedAnswers": [
+        "total momentum",
+        "momentum",
+        "net momentum"
+      ],
+      "hint": "Internal forces come in opposite pairs.",
+      "explanation": "Internal impulses cancel, so total momentum is conserved."
+    },
+    {
+      "id": "phys_122",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "Two skaters initially at rest push apart. One gains 30 kg·m/s east. What momentum does the other gain?",
+      "options": [
+        "60 kg·m/s west",
+        "30 kg·m/s west",
+        "0 kg·m/s",
+        "30 kg·m/s east"
+      ],
+      "answerIndex": 1,
+      "hint": "Initial total momentum is zero.",
+      "explanation": "Their final momenta must sum to zero."
+    },
+    {
+      "id": "phys_123",
+      "type": "short_answer",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "An astronaut floating at rest throws a tool east. Which way does the astronaut move?",
+      "acceptedAnswers": [
+        "west",
+        "opposite",
+        "opposite direction"
+      ],
+      "hint": "Total momentum initially equals zero.",
+      "explanation": "The astronaut gains momentum opposite to the tool."
+    },
+    {
+      "id": "phys_124",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "An isolated system breaks into pieces. What is true about their vector sum of momenta?",
+      "options": [
+        "It is always zero",
+        "It equals the original total momentum",
+        "It always doubles",
+        "It equals the largest piece's momentum"
+      ],
+      "answerIndex": 1,
+      "hint": "Internal forces cannot change the total.",
+      "explanation": "The individual momenta redistribute while the total is conserved."
+    },
+    {
+      "id": "phys_125",
+      "type": "multiple_choice",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "If the momentum of a cart changes at a constant rate, what is constant?",
+      "options": [
+        "Its velocity",
+        "Its kinetic energy",
+        "Its net force",
+        "Its position"
+      ],
+      "answerIndex": 2,
+      "hint": "Newton's momentum form of the second law.",
+      "explanation": "Net force equals rate of change of momentum."
+    },
+    {
+      "id": "phys_126",
+      "type": "short_answer",
+      "chapter": "Chapter 8: Momentum and Impulse",
+      "question": "A stationary 4 kg cart has momentum magnitude of what in kg·m/s?",
+      "acceptedAnswers": [
+        "0",
+        "zero",
+        "0 kg·m/s"
+      ],
+      "hint": "Use the cart's velocity.",
+      "explanation": "p = 4 × 0 = 0."
+    },
+    {
+      "id": "phys_10",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "A roller coaster car reaches the highest point of its track. Assuming its mass stays constant, which type of energy must be at its maximum relative to the rest of the track?",
+      "options": [
+        "Gravitational Potential Energy",
+        "Kinetic Energy",
+        "Thermal Friction Energy",
+        "Electrical Current Energy"
+      ],
+      "answerIndex": 0,
+      "hint": "Energy of position vs. energy of motion.",
+      "explanation": "At the top of the track, the coaster has maximum Gravitational Potential Energy (PE = mgh). As it plunges down, this converts into Kinetic Energy (motion energy, 1/2 mv²)!"
+    },
+    {
+      "id": "phys_127",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "A 10 N force moves an object 4 m in the same direction. How much work does it do?",
+      "options": [
+        "2.5 J",
+        "40 J",
+        "0 J",
+        "14 J"
+      ],
+      "answerIndex": 1,
+      "hint": "Multiply force by displacement.",
+      "explanation": "W = 10 × 4 = 40 J."
+    },
+    {
+      "id": "phys_128",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Energy",
+      "question": "What is the SI unit of work and energy?",
+      "acceptedAnswers": [
+        "joule",
+        "joules",
+        "J"
+      ],
+      "hint": "One newton-meter of work has this name.",
+      "explanation": "The joule is the unit of energy and work."
+    },
+    {
+      "id": "phys_129",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "A waiter carries a tray horizontally at constant height. How much work does the upward support force do on the tray?",
+      "options": [
+        "Positive work",
+        "It depends only on the tray's mass",
+        "Negative work",
+        "Zero"
+      ],
+      "answerIndex": 3,
+      "hint": "The force is perpendicular to displacement.",
+      "explanation": "Only the component along displacement does work."
+    },
+    {
+      "id": "phys_130",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "A person holds a heavy box motionless. How much mechanical work is done on the box by their support force?",
+      "options": [
+        "Equal to its mass in joules",
+        "0 J",
+        "It increases each second",
+        "Equal to its weight in joules"
+      ],
+      "answerIndex": 1,
+      "hint": "The box does not move.",
+      "explanation": "Mechanical work requires displacement."
+    },
+    {
+      "id": "phys_131",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "A 2 kg ball moves at 5 m/s. What is its kinetic energy?",
+      "options": [
+        "50 J",
+        "10 J",
+        "5 J",
+        "25 J"
+      ],
+      "answerIndex": 3,
+      "hint": "Use ½mv².",
+      "explanation": "½ × 2 × 25 = 25 J."
+    },
+    {
+      "id": "phys_132",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "If an object's speed doubles while mass stays fixed, what happens to its kinetic energy?",
+      "options": [
+        "Halves",
+        "Stays constant",
+        "Doubles",
+        "Quadruples"
+      ],
+      "answerIndex": 3,
+      "hint": "Kinetic energy depends on speed squared.",
+      "explanation": "(2v)² = 4v²."
+    },
+    {
+      "id": "phys_133",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Energy",
+      "question": "A 3 kg box is lifted 2 m. Using g = 10 m/s², how much gravitational potential energy is gained in joules?",
+      "acceptedAnswers": [
+        "60",
+        "60 J",
+        "60 joules"
+      ],
+      "hint": "Use mgh.",
+      "explanation": "3 × 10 × 2 = 60 J."
+    },
+    {
+      "id": "phys_134",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Energy",
+      "question": "What kind of energy is stored by a stretched spring?",
+      "acceptedAnswers": [
+        "elastic potential energy",
+        "potential energy",
+        "elastic energy"
+      ],
+      "hint": "It can do work when released.",
+      "explanation": "Deformation stores elastic potential energy."
+    },
+    {
+      "id": "phys_135",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "A ball is dropped with 50 J of gravitational potential energy and zero kinetic energy. Ignoring drag, what is its kinetic energy just before reaching the zero-height reference?",
+      "options": [
+        "0 J",
+        "50 J",
+        "25 J",
+        "100 J"
+      ],
+      "answerIndex": 1,
+      "hint": "Mechanical energy is conserved.",
+      "explanation": "All 50 J of initial potential energy becomes kinetic energy."
+    },
+    {
+      "id": "phys_136",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "Friction stops a sliding puck. Into what form is most of its kinetic energy converted?",
+      "options": [
+        "Electric charge",
+        "Thermal energy",
+        "Momentum",
+        "Gravitational potential energy"
+      ],
+      "answerIndex": 1,
+      "hint": "The contacting surfaces warm up.",
+      "explanation": "Friction transfers organized motion energy into microscopic thermal energy."
+    },
+    {
+      "id": "phys_137",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Energy",
+      "question": "What principle states that total energy in an isolated system does not change?",
+      "acceptedAnswers": [
+        "conservation of energy",
+        "energy conservation",
+        "law of conservation of energy"
+      ],
+      "hint": "Energy can change form.",
+      "explanation": "Total energy is conserved even when mechanical energy decreases."
+    },
+    {
+      "id": "phys_138",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "A force of 6 N acts opposite to an object's 3 m displacement. How much work does it do?",
+      "options": [
+        "−18 J",
+        "0 J",
+        "2 J",
+        "18 J"
+      ],
+      "answerIndex": 0,
+      "hint": "Opposite directions give a negative sign.",
+      "explanation": "W = −6 × 3 = −18 J."
+    },
+    {
+      "id": "phys_139",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Energy",
+      "question": "What form of energy in food powers muscles?",
+      "acceptedAnswers": [
+        "chemical energy",
+        "chemical potential energy"
+      ],
+      "hint": "It is stored in molecular arrangements.",
+      "explanation": "Metabolism converts chemical energy into work and heat."
+    },
+    {
+      "id": "phys_140",
+      "type": "short_answer",
+      "chapter": "Chapter 9: Energy",
+      "question": "A 1 kg ball and a 4 kg ball have the same speed. How many times as much kinetic energy does the heavier ball have?",
+      "acceptedAnswers": [
+        "4",
+        "4 times",
+        "four",
+        "four times"
+      ],
+      "hint": "Hold speed fixed in ½mv².",
+      "explanation": "Kinetic energy is proportional to mass when speed is fixed."
+    },
+    {
+      "id": "phys_141",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "In an elastic collision of an isolated system, which quantities are conserved?",
+      "options": [
+        "Momentum only",
+        "Kinetic energy only",
+        "Neither",
+        "Momentum and kinetic energy"
+      ],
+      "answerIndex": 3,
+      "hint": "Elastic means no net loss of kinetic energy.",
+      "explanation": "Both total momentum and total kinetic energy are conserved."
+    },
+    {
+      "id": "phys_142",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Collisions",
+      "question": "Two carts collide and stick together. What type of collision is this?",
+      "acceptedAnswers": [
+        "perfectly inelastic",
+        "totally inelastic",
+        "completely inelastic",
+        "inelastic"
+      ],
+      "hint": "They share one final velocity.",
+      "explanation": "Sticking together defines a perfectly inelastic collision."
+    },
+    {
+      "id": "phys_143",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "A 2 kg cart traveling at 6 m/s sticks to a stationary 4 kg cart. Find their final speed.",
+      "options": [
+        "2 m/s",
+        "3 m/s",
+        "12 m/s",
+        "6 m/s"
+      ],
+      "answerIndex": 0,
+      "hint": "Conserve total momentum.",
+      "explanation": "Initial p = 12; final mass = 6 kg, so v = 2 m/s."
+    },
+    {
+      "id": "phys_144",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "Two equal carts move toward each other at equal speeds and stick. What is their final speed?",
+      "options": [
+        "Half their initial speed",
+        "0 m/s",
+        "Their initial speed",
+        "Twice their initial speed"
+      ],
+      "answerIndex": 1,
+      "hint": "Their momenta have opposite signs.",
+      "explanation": "The total initial momentum is zero."
+    },
+    {
+      "id": "phys_145",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "In an inelastic collision, what happens to the lost kinetic energy?",
+      "options": [
+        "It vanishes without transfer",
+        "It becomes other energy forms",
+        "It becomes extra momentum",
+        "It is destroyed"
+      ],
+      "answerIndex": 1,
+      "hint": "Energy conservation still applies.",
+      "explanation": "Deformation, heat and sound can receive the kinetic energy."
+    },
+    {
+      "id": "phys_146",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Collisions",
+      "question": "A ball bounces back to its original drop height with negligible air resistance. What kind of collision with the floor is approximated?",
+      "acceptedAnswers": [
+        "elastic",
+        "perfectly elastic",
+        "totally elastic"
+      ],
+      "hint": "Its mechanical energy is recovered.",
+      "explanation": "An ideal elastic bounce restores the initial kinetic energy magnitude."
+    },
+    {
+      "id": "phys_147",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "A ball dropped from 4 m bounces to 1 m. What fraction of its pre-impact kinetic energy remains immediately after the bounce (ignore drag)?",
+      "options": [
+        "1/4",
+        "3/4",
+        "1/2",
+        "1/16"
+      ],
+      "answerIndex": 0,
+      "hint": "Compare the heights using mgh.",
+      "explanation": "The ratio of bounce energy to drop energy is 1/4."
+    },
+    {
+      "id": "phys_148",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "A moving cart collides elastically head-on with an identical stationary cart. What happens in the ideal one-dimensional case?",
+      "options": [
+        "Both move at half the first speed",
+        "The first reverses and the second stays still",
+        "Both stop",
+        "The first stops and the second takes its speed"
+      ],
+      "answerIndex": 3,
+      "hint": "Conserve kinetic energy and momentum.",
+      "explanation": "Equal masses exchange velocities in a one-dimensional elastic collision."
+    },
+    {
+      "id": "phys_149",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "A 1 kg cart at 8 m/s sticks to a stationary 1 kg cart. What is the final kinetic energy?",
+      "options": [
+        "8 J",
+        "64 J",
+        "16 J",
+        "32 J"
+      ],
+      "answerIndex": 2,
+      "hint": "Find the shared final velocity first.",
+      "explanation": "Final v = 4 m/s; KE = ½ × 2 × 4² = 16 J."
+    },
+    {
+      "id": "phys_150",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "For the same 1 kg cart at 8 m/s sticking to a stationary 1 kg cart, how much kinetic energy is converted into other forms?",
+      "options": [
+        "0 J",
+        "8 J",
+        "32 J",
+        "16 J"
+      ],
+      "answerIndex": 3,
+      "hint": "Subtract final kinetic energy from initial kinetic energy.",
+      "explanation": "Initial KE = 32 J, final KE = 16 J, so 16 J is converted."
+    },
+    {
+      "id": "phys_151",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "A 2 kg ball moving east at 3 m/s rebounds west at 3 m/s. What is the change in its momentum?",
+      "options": [
+        "12 kg·m/s west",
+        "6 kg·m/s west",
+        "0 kg·m/s",
+        "12 kg·m/s east"
+      ],
+      "answerIndex": 0,
+      "hint": "Use final minus initial momentum.",
+      "explanation": "−6 − 6 = −12 kg·m/s."
+    },
+    {
+      "id": "phys_152",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "In a collision between a heavy truck and a light car, which experiences the greater collision-force magnitude?",
+      "options": [
+        "Car",
+        "Neither; magnitudes are equal",
+        "Whichever moves faster",
+        "Truck"
+      ],
+      "answerIndex": 1,
+      "hint": "Newton's third law still holds.",
+      "explanation": "Each vehicle exerts an equal and opposite force on the other."
+    },
+    {
+      "id": "phys_153",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Collisions",
+      "question": "What quantity is conserved in an isolated collision even if the objects crumple?",
+      "acceptedAnswers": [
+        "total momentum",
+        "momentum"
+      ],
+      "hint": "External impulses are absent.",
+      "explanation": "Internal forces redistribute momentum without changing the total."
+    },
+    {
+      "id": "phys_154",
+      "type": "multiple_choice",
+      "chapter": "Chapter 10: Collisions",
+      "question": "A 3 kg cart moves east at 2 m/s. A 1 kg cart moves west at 2 m/s. They stick. What is their final velocity?",
+      "options": [
+        "1 m/s west",
+        "2 m/s east",
+        "1 m/s east",
+        "0 m/s"
+      ],
+      "answerIndex": 2,
+      "hint": "Add signed momenta then divide by total mass.",
+      "explanation": "(6 − 2)/4 = 1 m/s east."
+    },
+    {
+      "id": "phys_155",
+      "type": "short_answer",
+      "chapter": "Chapter 10: Collisions",
+      "question": "Two balls each have 10 J of kinetic energy before an elastic collision. What is their combined kinetic energy afterward in joules?",
+      "acceptedAnswers": [
+        "20",
+        "20 J",
+        "20 joules"
+      ],
+      "hint": "Elastic collisions preserve kinetic energy.",
+      "explanation": "Total KE remains 10 + 10 = 20 J."
+    },
+    {
+      "id": "phys_156",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Rotation",
+      "question": "What is the rotational counterpart of force?",
+      "acceptedAnswers": [
+        "torque",
+        "moment of force"
+      ],
+      "hint": "It describes the tendency to turn an object.",
+      "explanation": "Torque measures the turning effect of a force about an axis."
+    },
+    {
+      "id": "phys_157",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "Where should you push a door to open it most easily with the same force?",
+      "options": [
+        "At the center of a hinge",
+        "Right at the hinges",
+        "At any point equally",
+        "Far from the hinges"
+      ],
+      "answerIndex": 3,
+      "hint": "Think about the lever arm.",
+      "explanation": "A longer perpendicular lever arm produces more torque."
+    },
+    {
+      "id": "phys_158",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "A 10 N force acts perpendicular to a wrench 0.3 m from its pivot. Find the torque.",
+      "options": [
+        "3 N·m",
+        "30 N·m",
+        "0.3 N·m",
+        "10.3 N·m"
+      ],
+      "answerIndex": 0,
+      "hint": "Multiply force by perpendicular lever arm.",
+      "explanation": "τ = 10 × 0.3 = 3 N·m."
+    },
+    {
+      "id": "phys_159",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "If a force points directly toward a pivot, what torque does it exert about that pivot?",
+      "options": [
+        "Zero",
+        "Maximum torque",
+        "Torque equal to its weight",
+        "Twice its magnitude"
+      ],
+      "answerIndex": 0,
+      "hint": "Its line of action passes through the pivot.",
+      "explanation": "The perpendicular lever arm is zero."
+    },
+    {
+      "id": "phys_160",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Rotation",
+      "question": "What is the rotational counterpart of mass?",
+      "acceptedAnswers": [
+        "moment of inertia",
+        "rotational inertia"
+      ],
+      "hint": "It depends on how mass is distributed.",
+      "explanation": "Rotational inertia measures resistance to changing angular motion."
+    },
+    {
+      "id": "phys_161",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "Two equal masses are attached to a light rod. Moving them farther from its rotation axis does what to rotational inertia?",
+      "options": [
+        "Makes it zero",
+        "Decreases it",
+        "Leaves it unchanged",
+        "Increases it"
+      ],
+      "answerIndex": 3,
+      "hint": "Mass farther from the axis is harder to spin up.",
+      "explanation": "Moment of inertia increases with squared distance from the axis."
+    },
+    {
+      "id": "phys_162",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "Why does a spinning figure skater turn faster when pulling in their arms?",
+      "options": [
+        "Gravity disappears",
+        "They gain angular momentum from nowhere",
+        "Rotational inertia decreases while angular momentum is conserved",
+        "Their mass increases"
+      ],
+      "answerIndex": 2,
+      "hint": "No significant external torque acts.",
+      "explanation": "L = Iω, so smaller I gives larger ω."
+    },
+    {
+      "id": "phys_163",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "What is angular velocity a measure of?",
+      "options": [
+        "Total mass",
+        "Rate of rotation",
+        "Linear distance traveled",
+        "Torque alone"
+      ],
+      "answerIndex": 1,
+      "hint": "Think of turns per second.",
+      "explanation": "Angular velocity measures how rapidly angle changes."
+    },
+    {
+      "id": "phys_164",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Rotation",
+      "question": "A wheel makes 12 revolutions in 3 s. What is its rotation rate in revolutions per second?",
+      "acceptedAnswers": [
+        "4",
+        "4 rev/s",
+        "4 revolutions per second"
+      ],
+      "hint": "Divide turns by seconds.",
+      "explanation": "12/3 = 4 revolutions per second."
+    },
+    {
+      "id": "phys_165",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Rotation",
+      "question": "What quantity stays constant when net external torque is zero?",
+      "acceptedAnswers": [
+        "angular momentum",
+        "total angular momentum"
+      ],
+      "hint": "It is the rotational counterpart of linear momentum.",
+      "explanation": "Angular momentum is conserved without external torque."
+    },
+    {
+      "id": "phys_166",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "A balanced seesaw has a 30 N load 2 m from the pivot. Where should a 60 N load be placed on the opposite side?",
+      "options": [
+        "1 m from the pivot",
+        "2 m",
+        "0.5 m",
+        "4 m"
+      ],
+      "answerIndex": 0,
+      "hint": "Balance the two torques.",
+      "explanation": "30 × 2 = 60 × 1 N·m."
+    },
+    {
+      "id": "phys_167",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "Two points on a rigid rotating disk have the same angular speed. Which has greater linear speed?",
+      "options": [
+        "Both have zero speed",
+        "The point nearer the center",
+        "The point farther from the center",
+        "Both have equal linear speed"
+      ],
+      "answerIndex": 2,
+      "hint": "Each turn covers a longer circle at larger radius.",
+      "explanation": "Linear speed equals radius times angular speed."
+    },
+    {
+      "id": "phys_168",
+      "type": "short_answer",
+      "chapter": "Chapter 11: Rotation",
+      "question": "What is the name for the point where the object's weight can be treated as acting in a uniform gravitational field?",
+      "acceptedAnswers": [
+        "center of gravity",
+        "centre of gravity",
+        "center of mass",
+        "centre of mass"
+      ],
+      "hint": "It is the balance point.",
+      "explanation": "In uniform gravity the center of gravity coincides with the center of mass."
+    },
+    {
+      "id": "phys_169",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "A spinning wheel has angular momentum 6 kg·m²/s and rotational inertia 2 kg·m². What is its angular speed?",
+      "options": [
+        "8 rad/s",
+        "12 rad/s",
+        "4 rad/s",
+        "3 rad/s"
+      ],
+      "answerIndex": 3,
+      "hint": "Use L = Iω.",
+      "explanation": "ω = 6/2 = 3 rad/s."
+    },
+    {
+      "id": "phys_170",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Rotation",
+      "question": "If a rotating body's moment of inertia doubles at constant angular momentum, what happens to its angular speed?",
+      "options": [
+        "It halves",
+        "It remains unchanged",
+        "It quadruples",
+        "It doubles"
+      ],
+      "answerIndex": 0,
+      "hint": "The product Iω stays constant.",
+      "explanation": "Doubling I requires halving ω."
+    },
+    {
+      "id": "phys_11",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Charge",
+      "question": "In an atom, the positively charged particles in the nucleus are protons, while the negatively charged particles found around the nucleus are _______.",
+      "acceptedAnswers": [
+        "electrons",
+        "electron"
+      ],
+      "hint": "Electricity gets its name from this subatomic particle!",
+      "explanation": "Electrons carry negative electric charge (-e). When electrons flow through a conductive wire, they create an electric current!"
+    },
+    {
+      "id": "phys_12",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "Coulomb's Law describes the electrostatic force between two charges. What happens to the force if two positive charges are brought twice as close together?",
+      "options": [
+        "The repulsive force becomes 4 times stronger",
+        "The force is cut in half",
+        "The charges suddenly attract each other",
+        "The force does not change"
+      ],
+      "answerIndex": 0,
+      "hint": "Coulomb's Law is an inverse-square law: F is proportional to 1 / (distance squared).",
+      "explanation": "Like gravity, electrostatic force obeys an inverse-square law: F = k * (q1 * q2) / r². Halving the distance r increases the repulsive force by a factor of 2² = 4!"
+    },
+    {
+      "id": "phys_171",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "What happens when two negatively charged objects are brought close together?",
+      "options": [
+        "They attract",
+        "They lose all charge",
+        "They exert no force",
+        "They repel"
+      ],
+      "answerIndex": 3,
+      "hint": "Like charges interact the same way as two positives.",
+      "explanation": "Like electric charges repel."
+    },
+    {
+      "id": "phys_172",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "What happens when a positive charge approaches a negative charge?",
+      "options": [
+        "They repel",
+        "They exert no force",
+        "Both become positive",
+        "They attract"
+      ],
+      "answerIndex": 3,
+      "hint": "Compare unlike charges.",
+      "explanation": "Opposite electric charges attract."
+    },
+    {
+      "id": "phys_173",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Charge",
+      "question": "Which particle in an atomic nucleus has no net electric charge?",
+      "acceptedAnswers": [
+        "neutron",
+        "neutrons"
+      ],
+      "hint": "Compare the three common atomic particles.",
+      "explanation": "Neutrons are electrically neutral."
+    },
+    {
+      "id": "phys_174",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "A neutral atom loses one electron. What is its net charge now?",
+      "options": [
+        "It depends on its neutron count",
+        "Zero",
+        "Positive",
+        "Negative"
+      ],
+      "answerIndex": 2,
+      "hint": "An electron carries negative charge.",
+      "explanation": "Removing negative charge leaves excess positive charge."
+    },
+    {
+      "id": "phys_175",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "Why can a charged comb attract neutral bits of paper?",
+      "options": [
+        "It makes gravity stronger",
+        "It adds neutrons to the paper",
+        "It destroys the paper's positive charges",
+        "It polarizes the paper"
+      ],
+      "answerIndex": 3,
+      "hint": "Charges in the paper can shift slightly.",
+      "explanation": "The nearer opposite charge is attracted more strongly than the farther like charge is repelled."
+    },
+    {
+      "id": "phys_176",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Charge",
+      "question": "A rubber rod becomes negatively charged when rubbed with fur. What moved onto the rod?",
+      "acceptedAnswers": [
+        "electrons",
+        "electron"
+      ],
+      "hint": "The mobile negatively charged particles.",
+      "explanation": "Electrons transfer from fur to rubber, leaving the fur positive."
+    },
+    {
+      "id": "phys_177",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "Which material readily allows electric charge to move through it?",
+      "options": [
+        "Copper",
+        "Dry plastic",
+        "Rubber",
+        "Glass"
+      ],
+      "answerIndex": 0,
+      "hint": "Metals contain mobile electrons.",
+      "explanation": "Copper is an electrical conductor."
+    },
+    {
+      "id": "phys_178",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Charge",
+      "question": "What is the term for a material through which charge does not move easily?",
+      "acceptedAnswers": [
+        "insulator",
+        "electrical insulator"
+      ],
+      "hint": "Rubber and glass are examples.",
+      "explanation": "An insulator restricts charge movement."
+    },
+    {
+      "id": "phys_179",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Charge",
+      "question": "What is the SI unit of electric charge?",
+      "acceptedAnswers": [
+        "coulomb",
+        "coulombs",
+        "C"
+      ],
+      "hint": "It is named after the scientist who measured electric forces.",
+      "explanation": "Charge is measured in coulombs."
+    },
+    {
+      "id": "phys_180",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "If one of two point charges doubles while separation stays fixed, what happens to the electric force magnitude?",
+      "options": [
+        "Doubles",
+        "Halves",
+        "Unchanged",
+        "Quadruples"
+      ],
+      "answerIndex": 0,
+      "hint": "The force depends on the product of charges.",
+      "explanation": "Coulomb's law is linear in each charge separately."
+    },
+    {
+      "id": "phys_181",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "Two initially neutral objects exchange electrons. One gains −3 units of charge. What charge does the other acquire?",
+      "options": [
+        "+3 units",
+        "+6 units",
+        "−3 units",
+        "0 units"
+      ],
+      "answerIndex": 0,
+      "hint": "Total charge remains zero.",
+      "explanation": "The electron donor loses the same amount of negative charge."
+    },
+    {
+      "id": "phys_182",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Charge",
+      "question": "An electron and its positively charged antimatter partner have what combined net charge?",
+      "options": [
+        "Zero",
+        "One negative elementary charge",
+        "One positive elementary charge",
+        "Twice the electron charge"
+      ],
+      "answerIndex": 0,
+      "hint": "They carry equal and opposite charges.",
+      "explanation": "The electron and positron charges cancel algebraically."
+    },
+    {
+      "id": "phys_183",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Charge",
+      "question": "In an electrophorus, touching a conducting plate with a finger provides a connection to what charge reservoir?",
+      "acceptedAnswers": [
+        "ground",
+        "earth",
+        "electrical ground",
+        "the ground"
+      ],
+      "hint": "The body can exchange charge with its surroundings.",
+      "explanation": "Grounding allows charge to flow to or from the plate."
+    },
+    {
+      "id": "phys_184",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "What describes the electric force per unit positive test charge at a point?",
+      "acceptedAnswers": [
+        "electric field",
+        "electric field strength",
+        "electric field intensity"
+      ],
+      "hint": "Divide force by charge.",
+      "explanation": "E = F/q for a positive test charge."
+    },
+    {
+      "id": "phys_185",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "A positive test charge feels a force to the east. Which way is the electric field?",
+      "options": [
+        "East",
+        "It has no direction",
+        "North",
+        "West"
+      ],
+      "answerIndex": 0,
+      "hint": "Field direction is defined using a positive charge.",
+      "explanation": "The field points along the force on a positive test charge."
+    },
+    {
+      "id": "phys_186",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "An electron is placed in an electric field pointing north. Which direction is its electric force?",
+      "options": [
+        "Zero",
+        "South",
+        "North",
+        "East"
+      ],
+      "answerIndex": 1,
+      "hint": "The electron has negative charge.",
+      "explanation": "F = qE, so negative q reverses the force direction."
+    },
+    {
+      "id": "phys_187",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "Which way do electric field lines point near an isolated positive point charge?",
+      "options": [
+        "Radially inward",
+        "Radially outward",
+        "Along parallel horizontal lines",
+        "In circles"
+      ],
+      "answerIndex": 1,
+      "hint": "Imagine a positive test charge.",
+      "explanation": "A positive source repels the positive test charge."
+    },
+    {
+      "id": "phys_188",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "Where do electric field lines terminate for a pair of opposite point charges?",
+      "options": [
+        "On the positive charge",
+        "On the negative charge",
+        "On neither charge",
+        "At the midpoint only"
+      ],
+      "answerIndex": 1,
+      "hint": "The arrows indicate force on a positive test charge.",
+      "explanation": "Lines run from positive toward negative charge."
+    },
+    {
+      "id": "phys_189",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "A 2 C positive test charge feels a 6 N force. Find the field magnitude.",
+      "options": [
+        "8 N/C",
+        "12 N/C",
+        "0.33 N/C",
+        "3 N/C"
+      ],
+      "answerIndex": 3,
+      "hint": "Divide force by charge.",
+      "explanation": "E = 6/2 = 3 N/C."
+    },
+    {
+      "id": "phys_190",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "A +3 C charge is placed in a 4 N/C electric field. Find the force magnitude in newtons.",
+      "acceptedAnswers": [
+        "12",
+        "12 N",
+        "12 newtons"
+      ],
+      "hint": "Use F = qE.",
+      "explanation": "F = 3 × 4 = 12 N."
+    },
+    {
+      "id": "phys_191",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "How does the field of a point charge change when distance from it doubles?",
+      "options": [
+        "Falls to one-half",
+        "Quadruples",
+        "Falls to one-quarter",
+        "Doubles"
+      ],
+      "answerIndex": 2,
+      "hint": "Use the inverse-square relationship.",
+      "explanation": "E is proportional to 1/r²."
+    },
+    {
+      "id": "phys_192",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "What is electric potential a measure of?",
+      "options": [
+        "Energy per unit time",
+        "Potential energy per unit charge",
+        "Charge per second",
+        "Force per unit mass"
+      ],
+      "answerIndex": 1,
+      "hint": "Its units are joules per coulomb.",
+      "explanation": "V = U/q defines potential relative to a reference."
+    },
+    {
+      "id": "phys_193",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "What is the unit of electric potential?",
+      "acceptedAnswers": [
+        "volt",
+        "volts",
+        "V"
+      ],
+      "hint": "One joule per coulomb.",
+      "explanation": "The volt is the SI unit of electric potential."
+    },
+    {
+      "id": "phys_194",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "A +2 C charge gains 10 J of potential energy. What potential increase did it experience?",
+      "options": [
+        "12 V",
+        "5 V",
+        "20 V",
+        "0.2 V"
+      ],
+      "answerIndex": 1,
+      "hint": "Divide energy by charge.",
+      "explanation": "ΔV = 10/2 = 5 V."
+    },
+    {
+      "id": "phys_195",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "Moving a positive test charge closer to a fixed positive charge requires what kind of work by an external agent if moved slowly?",
+      "options": [
+        "Work independent of distance",
+        "Negative work",
+        "Zero work",
+        "Positive work"
+      ],
+      "answerIndex": 3,
+      "hint": "You push against repulsion.",
+      "explanation": "Work against the repulsive force increases potential energy."
+    },
+    {
+      "id": "phys_196",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "On an electric field diagram, closer-spaced lines generally indicate what?",
+      "options": [
+        "A weaker electric field",
+        "A stronger electric field",
+        "Zero field",
+        "Negative voltage only"
+      ],
+      "answerIndex": 1,
+      "hint": "Line density represents magnitude.",
+      "explanation": "Greater field-line density indicates stronger field in a conventional diagram."
+    },
+    {
+      "id": "phys_197",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "At the midpoint between two equal positive point charges, what is the net electric field?",
+      "options": [
+        "Toward the left charge",
+        "Zero",
+        "Twice the field of either charge",
+        "Toward the right charge"
+      ],
+      "answerIndex": 1,
+      "hint": "Add the two field vectors.",
+      "explanation": "Equal fields point in opposite directions and cancel."
+    },
+    {
+      "id": "phys_198",
+      "type": "short_answer",
+      "chapter": "Chapter 13: Electric Fields",
+      "question": "A 4 C charge crosses a potential difference of 3 V. What is the magnitude of its potential-energy change in joules?",
+      "acceptedAnswers": [
+        "12",
+        "12 J",
+        "12 joules"
+      ],
+      "hint": "Multiply charge by potential difference.",
+      "explanation": "Magnitude = 4 × 3 = 12 J."
+    },
+    {
+      "id": "phys_199",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "What basic structure makes up a capacitor?",
+      "options": [
+        "One magnet with two poles",
+        "One conductor directly connected to itself",
+        "Two conductors separated by an insulator",
+        "Two resistors joined by a wire"
+      ],
+      "answerIndex": 2,
+      "hint": "Picture two metal plates with a gap.",
+      "explanation": "A capacitor separates and stores opposite charges on conductors."
+    },
+    {
+      "id": "phys_200",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "What happens to the net charges of the two plates of an initially neutral capacitor during charging?",
+      "options": [
+        "Both remain individually neutral",
+        "They become equal and opposite",
+        "Both become positive",
+        "Both become negative"
+      ],
+      "answerIndex": 1,
+      "hint": "A battery transfers charge between plates.",
+      "explanation": "One plate gains charge and the other loses an equal amount."
+    },
+    {
+      "id": "phys_201",
+      "type": "short_answer",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "What quantity is defined by Q/V for a capacitor?",
+      "acceptedAnswers": [
+        "capacitance"
+      ],
+      "hint": "It describes charge storage per volt.",
+      "explanation": "Capacitance C = Q/V."
+    },
+    {
+      "id": "phys_202",
+      "type": "short_answer",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "What is the SI unit of capacitance?",
+      "acceptedAnswers": [
+        "farad",
+        "farads",
+        "F"
+      ],
+      "hint": "Named after Michael Faraday.",
+      "explanation": "One farad equals one coulomb per volt."
+    },
+    {
+      "id": "phys_203",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "A 2 F capacitor is charged to 3 V. Find the magnitude of charge on either plate.",
+      "options": [
+        "0.67 C",
+        "5 C",
+        "1.5 C",
+        "6 C"
+      ],
+      "answerIndex": 3,
+      "hint": "Use Q = CV.",
+      "explanation": "Q = 2 × 3 = 6 C."
+    },
+    {
+      "id": "phys_204",
+      "type": "short_answer",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "A capacitor holds 12 C at 4 V. What is its capacitance in farads?",
+      "acceptedAnswers": [
+        "3",
+        "3 F",
+        "3 farads"
+      ],
+      "hint": "Divide Q by V.",
+      "explanation": "C = 12/4 = 3 F."
+    },
+    {
+      "id": "phys_205",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "At fixed capacitance, what happens to stored charge if voltage doubles?",
+      "options": [
+        "Halves",
+        "Stays fixed",
+        "Quadruples",
+        "Doubles"
+      ],
+      "answerIndex": 3,
+      "hint": "Charge is proportional to voltage.",
+      "explanation": "Q = CV."
+    },
+    {
+      "id": "phys_206",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "For parallel plates with fixed separation and insulator, what happens to capacitance if plate area doubles?",
+      "options": [
+        "Doubles",
+        "Halves",
+        "Quadruples",
+        "Unchanged"
+      ],
+      "answerIndex": 0,
+      "hint": "More facing area can hold more charge at a given voltage.",
+      "explanation": "Capacitance is proportional to plate area."
+    },
+    {
+      "id": "phys_207",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "For parallel plates with fixed area and insulator, what happens to capacitance if separation doubles?",
+      "options": [
+        "Doubles",
+        "Halves",
+        "Quadruples",
+        "Unchanged"
+      ],
+      "answerIndex": 1,
+      "hint": "Greater separation weakens the ability to store charge at fixed voltage.",
+      "explanation": "Capacitance is inversely proportional to separation."
+    },
+    {
+      "id": "phys_208",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "An ideal charged capacitor is disconnected from a battery with no discharge path. What happens to its stored charge?",
+      "options": [
+        "It doubles",
+        "It remains stored",
+        "Both plates gain more charge",
+        "It immediately becomes zero"
+      ],
+      "answerIndex": 1,
+      "hint": "No closed conducting path exists.",
+      "explanation": "Charge cannot leave the isolated ideal plates."
+    },
+    {
+      "id": "phys_209",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "Why does a camera flash use a capacitor?",
+      "options": [
+        "It makes the battery magnetic",
+        "It creates charge from nothing",
+        "It stores energy slowly and releases it rapidly",
+        "It eliminates all current"
+      ],
+      "answerIndex": 2,
+      "hint": "Compare charging time with flash duration.",
+      "explanation": "A charged capacitor can deliver a brief burst of electrical energy."
+    },
+    {
+      "id": "phys_210",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "What exists between oppositely charged capacitor plates?",
+      "options": [
+        "A steady conduction current through the ideal insulator",
+        "An electric field",
+        "A vacuum with no field",
+        "A permanent gravitational shield"
+      ],
+      "answerIndex": 1,
+      "hint": "Opposite charges attract across the gap.",
+      "explanation": "An electric field extends between the plates."
+    },
+    {
+      "id": "phys_211",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "Which way is an electron accelerated between oppositely charged parallel plates?",
+      "options": [
+        "Toward the negative plate",
+        "It has no acceleration",
+        "Toward the positive plate",
+        "Parallel to the plates"
+      ],
+      "answerIndex": 2,
+      "hint": "An electron is negatively charged.",
+      "explanation": "The positive plate attracts the electron."
+    },
+    {
+      "id": "phys_212",
+      "type": "short_answer",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "What energy unit corresponds to the kinetic energy gained by an electron accelerated through 1 V?",
+      "acceptedAnswers": [
+        "electron volt",
+        "electronvolt",
+        "eV",
+        "electron-volt"
+      ],
+      "hint": "Its name combines a particle and a potential unit.",
+      "explanation": "One electronvolt is the magnitude of elementary charge times one volt."
+    },
+    {
+      "id": "phys_213",
+      "type": "multiple_choice",
+      "chapter": "Chapter 14: Capacitors",
+      "question": "An electron accelerates from rest through a potential difference of 10 V. How much kinetic energy does it gain?",
+      "options": [
+        "0.1 eV",
+        "100 eV",
+        "10 eV",
+        "1 eV"
+      ],
+      "answerIndex": 2,
+      "hint": "Each volt gives an electron one electronvolt of energy.",
+      "explanation": "The energy gain magnitude is 10 eV."
+    },
+    {
+      "id": "phys_13",
+      "type": "short_answer",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "In Ohm's Law (V = I * R), the letter 'R' stands for _______.",
+      "acceptedAnswers": [
+        "resistance",
+        "electrical resistance"
+      ],
+      "hint": "It measures how much a material opposes the flow of electric current, measured in Ohms (Ω).",
+      "explanation": "R stands for Resistance, measured in Ohms (Ω). A thin wire or poor conductor has high resistance, restricting current flow."
+    },
+    {
+      "id": "phys_214",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "Who invented the early electric battery that gives the volt its name?",
+      "options": [
+        "Alessandro Volta",
+        "Charles Coulomb",
+        "James Maxwell",
+        "Michael Faraday"
+      ],
+      "answerIndex": 0,
+      "hint": "His surname resembles the unit of voltage.",
+      "explanation": "Volta developed the voltaic pile."
+    },
+    {
+      "id": "phys_215",
+      "type": "short_answer",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "What kind of energy does a chemical battery convert into electrical energy?",
+      "acceptedAnswers": [
+        "chemical energy",
+        "chemical potential energy"
+      ],
+      "hint": "Think of reactions between its materials.",
+      "explanation": "Chemical reactions maintain the potential difference."
+    },
+    {
+      "id": "phys_216",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "Four identical 1.5 V cells are connected in series aiding each other. What is their total voltage?",
+      "options": [
+        "6 V",
+        "0.375 V",
+        "1.5 V",
+        "4 V"
+      ],
+      "answerIndex": 0,
+      "hint": "Add the cell voltages.",
+      "explanation": "4 × 1.5 = 6 V."
+    },
+    {
+      "id": "phys_217",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "What is electric current a measure of?",
+      "options": [
+        "Energy stored per charge",
+        "Resistance per unit length",
+        "Charge flowing per unit time",
+        "Force per charge"
+      ],
+      "answerIndex": 2,
+      "hint": "Count coulombs per second.",
+      "explanation": "I = ΔQ/Δt."
+    },
+    {
+      "id": "phys_218",
+      "type": "short_answer",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "What is the SI unit of electric current?",
+      "acceptedAnswers": [
+        "ampere",
+        "amperes",
+        "amp",
+        "amps",
+        "A"
+      ],
+      "hint": "One coulomb per second.",
+      "explanation": "The ampere measures charge flow rate."
+    },
+    {
+      "id": "phys_219",
+      "type": "short_answer",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "A wire carries 12 C of charge in 3 s. Find the average current in amperes.",
+      "acceptedAnswers": [
+        "4",
+        "4 A",
+        "4 amps",
+        "4 amperes"
+      ],
+      "hint": "Divide charge by time.",
+      "explanation": "I = 12/3 = 4 A."
+    },
+    {
+      "id": "phys_220",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "Outside a battery, conventional current in a metal circuit flows in which direction?",
+      "options": [
+        "From positive to negative terminal",
+        "Always upward",
+        "From both terminals toward the midpoint",
+        "From negative to positive terminal"
+      ],
+      "answerIndex": 0,
+      "hint": "Conventional current follows positive charge motion.",
+      "explanation": "Electrons drift in the opposite direction to conventional current."
+    },
+    {
+      "id": "phys_221",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "A 6 Ω resistor has 12 V across it. Find the current.",
+      "options": [
+        "2 A",
+        "6 A",
+        "72 A",
+        "0.5 A"
+      ],
+      "answerIndex": 0,
+      "hint": "Use I = V/R.",
+      "explanation": "I = 12/6 = 2 A."
+    },
+    {
+      "id": "phys_222",
+      "type": "short_answer",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "A resistor carries 3 A at 9 V. Find its resistance in ohms.",
+      "acceptedAnswers": [
+        "3",
+        "3 ohms",
+        "3 Ω"
+      ],
+      "hint": "Use R = V/I.",
+      "explanation": "R = 9/3 = 3 Ω."
+    },
+    {
+      "id": "phys_223",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "Two wires of the same material and cross section have different lengths. Which has higher resistance?",
+      "options": [
+        "Neither has resistance",
+        "The shorter wire",
+        "Both always have equal resistance",
+        "The longer wire"
+      ],
+      "answerIndex": 3,
+      "hint": "Charge encounters resistance along the length.",
+      "explanation": "Resistance increases with length at fixed cross section and resistivity."
+    },
+    {
+      "id": "phys_224",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "Two wires of equal length and material differ in thickness. Which has lower resistance?",
+      "options": [
+        "Both have equal resistance",
+        "The thinner wire",
+        "The thicker wire",
+        "The one with less mass regardless of thickness"
+      ],
+      "answerIndex": 2,
+      "hint": "More area provides more paths for current.",
+      "explanation": "Resistance decreases with increasing cross-sectional area."
+    },
+    {
+      "id": "phys_225",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "A resistor draws 2 A at 6 V. Find the electrical power.",
+      "options": [
+        "12 W",
+        "4 W",
+        "3 W",
+        "8 W"
+      ],
+      "answerIndex": 0,
+      "hint": "Use P = VI.",
+      "explanation": "P = 6 × 2 = 12 W."
+    },
+    {
+      "id": "phys_226",
+      "type": "short_answer",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "What is the term for a material with zero electrical resistance below its critical temperature?",
+      "acceptedAnswers": [
+        "superconductor",
+        "superconducting material"
+      ],
+      "hint": "Some metals show this at low temperatures.",
+      "explanation": "A superconductor can carry current without resistive energy loss."
+    },
+    {
+      "id": "phys_227",
+      "type": "multiple_choice",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "A 3 Ω resistor carries 2 A. How much power is dissipated as heat?",
+      "options": [
+        "1.5 W",
+        "12 W",
+        "18 W",
+        "6 W"
+      ],
+      "answerIndex": 1,
+      "hint": "Use P = I²R.",
+      "explanation": "2² × 3 = 12 W."
+    },
+    {
+      "id": "phys_228",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Three resistors of 2 Ω, 3 Ω and 5 Ω are connected in series. What is their equivalent resistance?",
+      "options": [
+        "10 Ω",
+        "3.33 Ω",
+        "1 Ω",
+        "30 Ω"
+      ],
+      "answerIndex": 0,
+      "hint": "Series resistances add.",
+      "explanation": "2 + 3 + 5 = 10 Ω."
+    },
+    {
+      "id": "phys_229",
+      "type": "short_answer",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Which quantity is identical through every component of a simple series circuit?",
+      "acceptedAnswers": [
+        "current",
+        "electric current"
+      ],
+      "hint": "There is only one path for charge.",
+      "explanation": "The same current passes through each component in series."
+    },
+    {
+      "id": "phys_230",
+      "type": "short_answer",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Which quantity is identical across ideal parallel branches connected to the same two nodes?",
+      "acceptedAnswers": [
+        "voltage",
+        "potential difference",
+        "voltage drop"
+      ],
+      "hint": "Each branch connects to the same two electrical points.",
+      "explanation": "All parallel branches share the same potential difference."
+    },
+    {
+      "id": "phys_231",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "A 12 V battery powers two identical series resistors. What voltage is across each?",
+      "options": [
+        "24 V",
+        "6 V",
+        "12 V",
+        "3 V"
+      ],
+      "answerIndex": 1,
+      "hint": "Equal resistors divide voltage equally.",
+      "explanation": "The two drops must sum to 12 V."
+    },
+    {
+      "id": "phys_232",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "A 12 V battery powers two identical parallel resistors. What voltage is across each?",
+      "options": [
+        "6 V",
+        "24 V",
+        "0 V",
+        "12 V"
+      ],
+      "answerIndex": 3,
+      "hint": "Each resistor connects to both battery terminals.",
+      "explanation": "Each branch receives the full battery voltage."
+    },
+    {
+      "id": "phys_233",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Two 6 Ω resistors are connected in parallel. Find equivalent resistance.",
+      "options": [
+        "3 Ω",
+        "12 Ω",
+        "6 Ω",
+        "36 Ω"
+      ],
+      "answerIndex": 0,
+      "hint": "Two equal paths share the current.",
+      "explanation": "1/R = 1/6 + 1/6, giving R = 3 Ω."
+    },
+    {
+      "id": "phys_234",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Two 4 Ω resistors in series are connected to 16 V. Find total current.",
+      "options": [
+        "4 A",
+        "8 A",
+        "2 A",
+        "1 A"
+      ],
+      "answerIndex": 2,
+      "hint": "First add resistances.",
+      "explanation": "R = 8 Ω, so I = 16/8 = 2 A."
+    },
+    {
+      "id": "phys_235",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Two 4 Ω resistors in parallel are connected to 16 V. Find total current.",
+      "options": [
+        "4 A",
+        "8 A",
+        "2 A",
+        "16 A"
+      ],
+      "answerIndex": 1,
+      "hint": "Find each branch current and add.",
+      "explanation": "Each branch draws 4 A, totaling 8 A."
+    },
+    {
+      "id": "phys_236",
+      "type": "short_answer",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "A junction receives 7 A; one outgoing branch carries 3 A. How much current leaves through the other branch in amperes?",
+      "acceptedAnswers": [
+        "4",
+        "4 A",
+        "4 amperes",
+        "4 amps"
+      ],
+      "hint": "Charge does not pile up at a steady junction.",
+      "explanation": "7 − 3 = 4 A."
+    },
+    {
+      "id": "phys_237",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Which conservation principle underlies the junction rule for currents?",
+      "options": [
+        "Conservation of charge",
+        "Conservation of speed",
+        "Conservation of resistance",
+        "Conservation of angular momentum"
+      ],
+      "answerIndex": 0,
+      "hint": "Current counts charge flow.",
+      "explanation": "Charge entering equals charge leaving at a steady junction."
+    },
+    {
+      "id": "phys_238",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "In a closed loop, voltage drops across series resistors sum to what (with one ideal battery)?",
+      "options": [
+        "The total current",
+        "Zero if drops are counted as positive magnitudes",
+        "The largest resistance",
+        "The battery voltage"
+      ],
+      "answerIndex": 3,
+      "hint": "Energy per charge is conserved around a loop.",
+      "explanation": "The battery's voltage rise balances the total resistor drops."
+    },
+    {
+      "id": "phys_239",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Why are ordinary household lights wired in parallel?",
+      "options": [
+        "Each receives a different fraction of the voltage",
+        "All must share one current path",
+        "Each receives full supply voltage independently",
+        "All switch off whenever one bulb is removed"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about turning one light off.",
+      "explanation": "Parallel branches operate independently at the supply voltage."
+    },
+    {
+      "id": "phys_240",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Two ideal lamps in series are lit. One filament breaks. What happens to the other?",
+      "options": [
+        "It goes out",
+        "It remains equally bright",
+        "It becomes twice as bright",
+        "Its resistance becomes zero"
+      ],
+      "answerIndex": 0,
+      "hint": "A break opens the only current path.",
+      "explanation": "No current flows through either lamp."
+    },
+    {
+      "id": "phys_241",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Two resistors in parallel are 2 Ω and 8 Ω. Which carries more current?",
+      "options": [
+        "Neither carries current",
+        "The 2 Ω resistor",
+        "They carry equal current",
+        "The 8 Ω resistor"
+      ],
+      "answerIndex": 1,
+      "hint": "Both have the same voltage.",
+      "explanation": "I = V/R, so lower resistance carries more current."
+    },
+    {
+      "id": "phys_242",
+      "type": "multiple_choice",
+      "chapter": "Chapter 16: Series and Parallel",
+      "question": "Two fixed resistors in series are 2 Ω and 8 Ω. Which dissipates more power?",
+      "options": [
+        "Both dissipate equal power",
+        "Neither dissipates power",
+        "The 8 Ω resistor",
+        "The 2 Ω resistor"
+      ],
+      "answerIndex": 2,
+      "hint": "The same current passes through each.",
+      "explanation": "P = I²R, so the larger resistance dissipates more power."
+    },
+    {
+      "id": "phys_14",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "In 1820, Danish scientist Hans Christian Oersted demonstrated a connection between electricity and magnetism. What did he discover?",
+      "options": [
+        "An electric current running through a wire makes a nearby magnetic compass needle deflect",
+        "Magnets can produce sound waves in pure water",
+        "Iron is not attracted to magnetic rocks",
+        "Electricity travels only in circles"
+      ],
+      "answerIndex": 0,
+      "hint": "He found the first direct connection between electricity and magnetism!",
+      "explanation": "Oersted discovered electromagnetism: moving electric charges (currents) generate a magnetic field around the wire, which moves a compass needle!"
+    },
+    {
+      "id": "phys_243",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "What happens when north poles of two magnets approach each other?",
+      "options": [
+        "They lose both poles",
+        "They repel",
+        "They exert no force",
+        "They attract"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare like and unlike poles.",
+      "explanation": "Like magnetic poles repel."
+    },
+    {
+      "id": "phys_244",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "Outside a bar magnet, magnetic field lines point from which pole toward which pole?",
+      "options": [
+        "South to north",
+        "North to north",
+        "Neither pole",
+        "North to south"
+      ],
+      "answerIndex": 3,
+      "hint": "Follow the conventional compass direction.",
+      "explanation": "Outside a magnet, field lines emerge from north and enter south."
+    },
+    {
+      "id": "phys_245",
+      "type": "short_answer",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "What does a compass needle align with?",
+      "acceptedAnswers": [
+        "the local magnetic field",
+        "magnetic field",
+        "Earth's magnetic field"
+      ],
+      "hint": "It is a tiny pivoting magnet.",
+      "explanation": "The compass aligns with the local magnetic field."
+    },
+    {
+      "id": "phys_246",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "A stationary electric charge is placed in a magnetic field only. What magnetic force acts on it?",
+      "options": [
+        "A force opposite the field",
+        "A force perpendicular to the field regardless of motion",
+        "Zero",
+        "A force along the field"
+      ],
+      "answerIndex": 2,
+      "hint": "Magnetic force depends on charge velocity.",
+      "explanation": "A stationary charge has no magnetic force."
+    },
+    {
+      "id": "phys_247",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "A charged particle moves exactly parallel to a uniform magnetic field. What is the magnetic force?",
+      "options": [
+        "Zero",
+        "Maximum force",
+        "A force opposite its motion",
+        "A force along the field"
+      ],
+      "answerIndex": 0,
+      "hint": "Only motion across field lines contributes.",
+      "explanation": "The perpendicular velocity component is zero."
+    },
+    {
+      "id": "phys_248",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "A charged particle moves perpendicular to a magnetic field. The magnetic force points how relative to its motion?",
+      "options": [
+        "Opposite its velocity",
+        "Always along the field",
+        "Along its velocity",
+        "Perpendicular to its velocity"
+      ],
+      "answerIndex": 3,
+      "hint": "The force is sideways.",
+      "explanation": "Magnetic force is perpendicular to both velocity and magnetic field."
+    },
+    {
+      "id": "phys_249",
+      "type": "short_answer",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "In a uniform magnetic field, a charge initially moving perpendicular to the field follows what path if no other force acts?",
+      "acceptedAnswers": [
+        "circle",
+        "circular path",
+        "circular orbit",
+        "circular motion"
+      ],
+      "hint": "The force always points sideways to velocity.",
+      "explanation": "The magnetic force supplies centripetal acceleration."
+    },
+    {
+      "id": "phys_250",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "Can a static magnetic field alone change the speed of a charged particle?",
+      "options": [
+        "Yes, it always speeds it up",
+        "Yes, it always slows it down",
+        "No, it can change direction only",
+        "Only when the charge is stationary"
+      ],
+      "answerIndex": 2,
+      "hint": "The magnetic force is perpendicular to velocity.",
+      "explanation": "A perpendicular force does no work and cannot change kinetic energy."
+    },
+    {
+      "id": "phys_251",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "What is the shape of magnetic field lines around a long straight current-carrying wire?",
+      "options": [
+        "Concentric circles around the wire",
+        "Straight lines parallel to the wire",
+        "Radial lines outward",
+        "Ellipses with the wire at one focus"
+      ],
+      "answerIndex": 0,
+      "hint": "Use the curled fingers of the right hand.",
+      "explanation": "The wire produces circular magnetic fields."
+    },
+    {
+      "id": "phys_252",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "If current through a straight wire reverses, what happens to the direction of its magnetic field?",
+      "options": [
+        "Disappears permanently",
+        "Stays the same",
+        "Becomes radial",
+        "Reverses"
+      ],
+      "answerIndex": 3,
+      "hint": "Repeat the right-hand rule with reversed thumb.",
+      "explanation": "Reversing current reverses the circulation of its magnetic field."
+    },
+    {
+      "id": "phys_253",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "Two parallel wires carry currents in the same direction. How do they interact?",
+      "options": [
+        "Alternate between attraction and repulsion",
+        "Attract",
+        "Repel",
+        "No force"
+      ],
+      "answerIndex": 1,
+      "hint": "Each wire is in the other's magnetic field.",
+      "explanation": "Same-direction parallel currents attract."
+    },
+    {
+      "id": "phys_254",
+      "type": "short_answer",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "What is a long cylindrical coil of wire called?",
+      "acceptedAnswers": [
+        "solenoid",
+        "coil"
+      ],
+      "hint": "Many loops add their magnetic fields.",
+      "explanation": "A solenoid produces a magnetic field like a bar magnet when carrying current."
+    },
+    {
+      "id": "phys_255",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "What can be placed inside a current-carrying coil to strengthen its magnetic field?",
+      "options": [
+        "A rubber rod",
+        "An air bubble",
+        "A glass tube",
+        "An iron core"
+      ],
+      "answerIndex": 3,
+      "hint": "Choose a readily magnetized material.",
+      "explanation": "Iron magnetizes and concentrates the coil's field."
+    },
+    {
+      "id": "phys_256",
+      "type": "short_answer",
+      "chapter": "Chapter 17: Magnetic Fields",
+      "question": "What is a magnet produced by electric current in a coil commonly called?",
+      "acceptedAnswers": [
+        "electromagnet",
+        "electro-magnet"
+      ],
+      "hint": "Its field can be controlled by current.",
+      "explanation": "An electromagnet uses current to produce a magnetic field, often with an iron core."
+    },
+    {
+      "id": "phys_257",
+      "type": "short_answer",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "Which atomic particle provides much of the magnetism in iron through its magnetic moment?",
+      "acceptedAnswers": [
+        "electron",
+        "electrons"
+      ],
+      "hint": "Think of the particles outside the nucleus.",
+      "explanation": "Electron spin and orbital magnetic moments contribute to atomic magnetism."
+    },
+    {
+      "id": "phys_258",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "Why do many atoms have little net magnetic moment?",
+      "options": [
+        "Gravity eliminates their magnetism",
+        "They contain no electrons",
+        "Magnetic moments of paired electrons cancel",
+        "Their protons all leave"
+      ],
+      "answerIndex": 2,
+      "hint": "Opposite magnetic moments can sum to zero.",
+      "explanation": "Paired electron magnetic moments often cancel."
+    },
+    {
+      "id": "phys_259",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "Which set contains familiar ferromagnetic metals?",
+      "options": [
+        "Copper, silver and gold",
+        "Aluminum, tin and zinc",
+        "Iron, nickel and cobalt",
+        "Lead, mercury and sodium"
+      ],
+      "answerIndex": 2,
+      "hint": "These metals can retain strong magnetization.",
+      "explanation": "Iron, nickel and cobalt are common ferromagnetic elements."
+    },
+    {
+      "id": "phys_260",
+      "type": "short_answer",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "What are microscopic regions of a ferromagnet with aligned atomic magnetic moments called?",
+      "acceptedAnswers": [
+        "domains",
+        "magnetic domains",
+        "magnetic domain"
+      ],
+      "hint": "Each region acts like a tiny magnet.",
+      "explanation": "A magnetic domain contains many aligned atomic magnetic moments."
+    },
+    {
+      "id": "phys_261",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "Why can an ordinary iron object have little external magnetic field even though it contains magnetic domains?",
+      "options": [
+        "It contains only one domain pointing north",
+        "Its domains point in different directions",
+        "All electrons have been removed",
+        "It has no atoms"
+      ],
+      "answerIndex": 1,
+      "hint": "Add magnetic moments as vectors.",
+      "explanation": "Different domain orientations largely cancel macroscopically."
+    },
+    {
+      "id": "phys_262",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "What happens to many domains when iron is placed in a strong external magnetic field?",
+      "options": [
+        "They disappear entirely",
+        "They align randomly regardless of field",
+        "They tend to align with the field",
+        "They become electrically neutral for the first time"
+      ],
+      "answerIndex": 2,
+      "hint": "The external field favors one orientation.",
+      "explanation": "Domain growth and reorientation produce magnetization."
+    },
+    {
+      "id": "phys_263",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "What type of magnetic material tends to retain its magnetization after an external field is removed?",
+      "options": [
+        "Magnetically soft material",
+        "Magnetically hard material",
+        "An electrical insulator of any kind",
+        "A nonmagnetic metal"
+      ],
+      "answerIndex": 1,
+      "hint": "Think of a permanent magnet.",
+      "explanation": "Hard magnetic materials resist changes in their magnetization."
+    },
+    {
+      "id": "phys_264",
+      "type": "short_answer",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "What type of material is pure iron often described as magnetically?",
+      "acceptedAnswers": [
+        "soft",
+        "magnetically soft",
+        "soft magnetic"
+      ],
+      "hint": "It magnetizes and demagnetizes relatively easily.",
+      "explanation": "Pure iron is a soft magnetic material."
+    },
+    {
+      "id": "phys_265",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "Why is soft iron useful as a core for a switchable electromagnet?",
+      "options": [
+        "It blocks all magnetic fields",
+        "It always retains a strong field after switch-off",
+        "It never responds to a coil",
+        "It magnetizes readily and loses much magnetization when current stops"
+      ],
+      "answerIndex": 3,
+      "hint": "A switchable magnet should respond to the current.",
+      "explanation": "Soft magnetic materials are easy to magnetize and demagnetize."
+    },
+    {
+      "id": "phys_266",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "What would you normally obtain by cutting a bar magnet into two pieces?",
+      "options": [
+        "Two smaller magnets, each with north and south poles",
+        "One isolated north pole and one isolated south pole",
+        "Two isolated north poles",
+        "Two pieces with no magnetic moments"
+      ],
+      "answerIndex": 0,
+      "hint": "Magnetic domains are distributed through the material.",
+      "explanation": "Each piece normally has both poles; cutting does not isolate a magnetic monopole."
+    },
+    {
+      "id": "phys_267",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "Which material is more suitable for making a lasting compass needle?",
+      "options": [
+        "Glass",
+        "Unmagnetized copper",
+        "Magnetically soft iron with no remanence",
+        "Magnetically hard alloy"
+      ],
+      "answerIndex": 3,
+      "hint": "The needle should retain magnetization.",
+      "explanation": "A hard magnetic alloy retains its field after magnetizing."
+    },
+    {
+      "id": "phys_268",
+      "type": "short_answer",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "What is the name of the iron-containing magnet alloy whose name combines aluminum, nickel and cobalt?",
+      "acceptedAnswers": [
+        "Alnico",
+        "alnico"
+      ],
+      "hint": "The name uses the element names.",
+      "explanation": "Alnico alloys are examples of hard magnetic materials."
+    },
+    {
+      "id": "phys_269",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "In a magnetized piece of iron, what is different compared with an unmagnetized piece of the same iron?",
+      "options": [
+        "More domain moments are aligned",
+        "All electrons have become positive",
+        "Its mass has doubled",
+        "There are more protons in each nucleus"
+      ],
+      "answerIndex": 0,
+      "hint": "Magnetization rearranges orientation, not atomic composition.",
+      "explanation": "Alignment creates a nonzero net magnetic moment."
+    },
+    {
+      "id": "phys_270",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "What does the term electron spin describe in modern physics?",
+      "options": [
+        "An electric current in an external wire",
+        "An intrinsic quantum property associated with magnetic moment",
+        "A tiny solid ball literally rotating on its surface",
+        "The electron's path around the nucleus only"
+      ],
+      "answerIndex": 1,
+      "hint": "It is distinct from orbital motion.",
+      "explanation": "Electron spin is intrinsic angular momentum, not literal classical spinning."
+    },
+    {
+      "id": "phys_271",
+      "type": "multiple_choice",
+      "chapter": "Chapter 18: Permanent Magnets",
+      "question": "If a permanent magnet has no electric current through an external wire, what produces its field?",
+      "options": [
+        "A continuous loss of electric charge",
+        "Aligned microscopic magnetic moments",
+        "Gravity from its mass alone",
+        "A hidden battery inside every atom"
+      ],
+      "answerIndex": 1,
+      "hint": "Consider the electrons and domains inside.",
+      "explanation": "Aligned atomic magnetic moments generate the permanent field."
+    },
+    {
+      "id": "phys_272",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "Which scientist demonstrated electromagnetic induction using magnets and coils?",
+      "options": [
+        "Alessandro Volta",
+        "Michael Faraday",
+        "Johannes Kepler",
+        "Isaac Newton"
+      ],
+      "answerIndex": 1,
+      "hint": "His surname also names the capacitance unit.",
+      "explanation": "Faraday discovered that changing magnetic conditions induce emf."
+    },
+    {
+      "id": "phys_273",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "What happens to a galvanometer connected to a wire loop when a magnet is pushed into the loop?",
+      "options": [
+        "Its needle permanently locks",
+        "Its needle deflects",
+        "It always stays at zero",
+        "It measures only the magnet's weight"
+      ],
+      "answerIndex": 1,
+      "hint": "Magnetic flux through the loop changes.",
+      "explanation": "A changing magnetic flux induces an emf and a current in the closed loop."
+    },
+    {
+      "id": "phys_274",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "A magnet is held stationary inside a stationary wire loop. After transients, what induced current flows?",
+      "options": [
+        "Zero",
+        "A steadily increasing current",
+        "A current that doubles every second",
+        "A steady maximum current"
+      ],
+      "answerIndex": 0,
+      "hint": "The magnetic flux is constant.",
+      "explanation": "Induction requires a change in magnetic flux."
+    },
+    {
+      "id": "phys_275",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "If the magnet is pulled out of the loop instead of pushed in, what happens to the induced current direction?",
+      "options": [
+        "It always becomes zero",
+        "It remains the same",
+        "It becomes independent of motion",
+        "It reverses"
+      ],
+      "answerIndex": 3,
+      "hint": "The change of flux reverses.",
+      "explanation": "Faraday's law and Lenz's law give the opposite induced emf."
+    },
+    {
+      "id": "phys_276",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "If a magnet is moved faster through the same coil along the same path, what generally happens to induced emf magnitude?",
+      "options": [
+        "It stays zero",
+        "It decreases",
+        "It increases",
+        "It depends only on coil resistance"
+      ],
+      "answerIndex": 2,
+      "hint": "Rate of flux change matters.",
+      "explanation": "A faster flux change produces a larger emf."
+    },
+    {
+      "id": "phys_277",
+      "type": "short_answer",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "What is the name for the process in which changing magnetic flux produces an emf?",
+      "acceptedAnswers": [
+        "electromagnetic induction",
+        "induction",
+        "Faraday induction"
+      ],
+      "hint": "It is the inverse connection to currents creating magnetic fields.",
+      "explanation": "Electromagnetic induction produces voltage from changing magnetic flux."
+    },
+    {
+      "id": "phys_278",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "A nearby coil is connected to a battery by a switch. When the switch is first closed, what happens in a second isolated closed coil?",
+      "options": [
+        "A permanent direct current appears",
+        "A brief current is induced",
+        "Nothing can happen without metal contact",
+        "Its resistance becomes zero"
+      ],
+      "answerIndex": 1,
+      "hint": "The first coil's field is building up.",
+      "explanation": "Changing current produces changing flux through the second coil."
+    },
+    {
+      "id": "phys_279",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "After current in the first coil becomes constant, what induced emf remains in a stationary second coil?",
+      "options": [
+        "A constant maximum emf",
+        "An alternating emf",
+        "Zero",
+        "A steadily rising emf"
+      ],
+      "answerIndex": 2,
+      "hint": "The flux through it is now constant.",
+      "explanation": "Only changing flux induces emf."
+    },
+    {
+      "id": "phys_280",
+      "type": "short_answer",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "What device detects a small current in Faraday's experiment?",
+      "acceptedAnswers": [
+        "galvanometer",
+        "current meter",
+        "ammeter"
+      ],
+      "hint": "Its needle moves when current flows.",
+      "explanation": "A galvanometer is a sensitive current detector."
+    },
+    {
+      "id": "phys_281",
+      "type": "short_answer",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "What law states that an induced current's magnetic effect opposes the change producing it?",
+      "acceptedAnswers": [
+        "Lenz's law",
+        "Lenz law",
+        "law of Lenz"
+      ],
+      "hint": "Think about conservation of energy.",
+      "explanation": "Lenz's law determines the polarity of the induced emf."
+    },
+    {
+      "id": "phys_282",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "Why does a magnet moved into a closed conducting coil experience resistance to its motion?",
+      "options": [
+        "The coil's gravity suddenly increases",
+        "The coil has no magnetic field",
+        "The induced current produces a field opposing the flux change",
+        "The magnet loses all charge"
+      ],
+      "answerIndex": 2,
+      "hint": "Apply Lenz's law.",
+      "explanation": "The opposing magnetic effect requires external mechanical work."
+    },
+    {
+      "id": "phys_283",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "Where does a generator obtain the energy it converts into electrical energy?",
+      "options": [
+        "Mechanical work driving the generator",
+        "A loss of all mass in the coil",
+        "The magnet's fixed charge alone",
+        "Creation of energy inside the coil"
+      ],
+      "answerIndex": 0,
+      "hint": "Someone or something must turn it.",
+      "explanation": "Mechanical input supplies electrical output and losses."
+    },
+    {
+      "id": "phys_284",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "A wire loop moves toward a stationary magnet. Can induction occur without moving the magnet itself?",
+      "options": [
+        "No, only a moving magnet can induce emf",
+        "Yes, but only if the loop has no electrons",
+        "Yes, if flux through the loop changes",
+        "No, unless the magnet is hot"
+      ],
+      "answerIndex": 2,
+      "hint": "Relative motion can alter flux.",
+      "explanation": "Motion of either object can change the magnetic flux."
+    },
+    {
+      "id": "phys_285",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "If a coil has twice as many turns and each turn experiences the same changing flux, what happens to induced emf magnitude?",
+      "options": [
+        "Quadruples",
+        "Unchanged",
+        "Halves",
+        "Doubles"
+      ],
+      "answerIndex": 3,
+      "hint": "Each turn contributes to total emf.",
+      "explanation": "Faraday's law gives emf magnitude N times the flux-change rate per turn."
+    },
+    {
+      "id": "phys_286",
+      "type": "multiple_choice",
+      "chapter": "Chapter 19: Faraday Induction",
+      "question": "What is the magnitude of induced emf for one loop whose magnetic flux changes by 6 Wb in 2 s at a constant rate?",
+      "options": [
+        "8 V",
+        "0.33 V",
+        "12 V",
+        "3 V"
+      ],
+      "answerIndex": 3,
+      "hint": "Divide flux change by time.",
+      "explanation": "Magnitude = 6/2 = 3 V."
+    },
+    {
+      "id": "phys_287",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "Two observers move uniformly relative to one another in deep space. Can either establish absolute rest using only local physical experiments?",
+      "options": [
+        "Yes, the heavier one can",
+        "Yes, the one carrying a magnet can",
+        "No",
+        "Yes, the faster one can"
+      ],
+      "answerIndex": 2,
+      "hint": "Motion is relative to a reference frame.",
+      "explanation": "Special relativity has no preferred inertial rest frame."
+    },
+    {
+      "id": "phys_288",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "In Faraday's induction experiment, one observer sees a moving wire and another sees a moving magnet. Must they agree on the measurable induction outcome?",
+      "options": [
+        "No, the wire loses its charge in one frame",
+        "Yes, after accounting for their frames",
+        "Only if both are stationary",
+        "No, only one can see current"
+      ],
+      "answerIndex": 1,
+      "hint": "The same experiment is described in different frames.",
+      "explanation": "Electric and magnetic descriptions can differ while predicting consistent physical outcomes."
+    },
+    {
+      "id": "phys_289",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "What can differ between observers moving relative to each other when describing electromagnetic interactions?",
+      "options": [
+        "The existence of the interaction",
+        "The elementary charge of an electron",
+        "The electric and magnetic field components",
+        "The conservation of electric charge"
+      ],
+      "answerIndex": 2,
+      "hint": "Consider a stationary charge in one frame and a moving charge in another.",
+      "explanation": "Electric and magnetic fields transform between inertial frames."
+    },
+    {
+      "id": "phys_290",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "A charge at rest in one observer's frame appears as what to an observer moving past it?",
+      "options": [
+        "A neutral particle",
+        "A massless particle",
+        "A moving charge",
+        "A stationary charge in every frame"
+      ],
+      "answerIndex": 2,
+      "hint": "Velocity depends on reference frame.",
+      "explanation": "Relative motion changes measured velocity, not charge."
+    },
+    {
+      "id": "phys_291",
+      "type": "short_answer",
+      "chapter": "Chapter 20: Relativity",
+      "question": "What is the name for the relativistic effect in which a moving clock is measured to tick more slowly?",
+      "acceptedAnswers": [
+        "time dilation",
+        "relativistic time dilation"
+      ],
+      "hint": "It concerns the interval between ticks.",
+      "explanation": "In an inertial observer's frame, a moving clock ticks more slowly than an identical clock at rest there."
+    },
+    {
+      "id": "phys_292",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "A clock moving past an observer records 1 s while the observer's frame records 2 s between the same ticks. What is the time dilation factor?",
+      "options": [
+        "4",
+        "2",
+        "0.5",
+        "1"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare the frame interval with the clock's own interval.",
+      "explanation": "The factor is 2/1 = 2."
+    },
+    {
+      "id": "phys_293",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "According to special relativity, how does an observer moving alongside their own clock experience its ticking?",
+      "options": [
+        "Always twice as fast",
+        "It stops completely",
+        "Normally",
+        "Always half as fast"
+      ],
+      "answerIndex": 2,
+      "hint": "The clock is at rest relative to that observer.",
+      "explanation": "A clock measures its own proper time normally."
+    },
+    {
+      "id": "phys_294",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "Who developed special relativity to reconcile mechanics and electromagnetism?",
+      "options": [
+        "Albert Einstein",
+        "Isaac Newton",
+        "Michael Faraday",
+        "Johannes Kepler"
+      ],
+      "answerIndex": 0,
+      "hint": "The theory was introduced in 1905.",
+      "explanation": "Einstein formulated special relativity in 1905."
+    },
+    {
+      "id": "phys_295",
+      "type": "short_answer",
+      "chapter": "Chapter 20: Relativity",
+      "question": "What speed has the same value for all inertial observers in vacuum?",
+      "acceptedAnswers": [
+        "speed of light",
+        "light speed",
+        "c",
+        "the speed of light"
+      ],
+      "hint": "It is approximately 300,000 km/s.",
+      "explanation": "The vacuum speed of light is invariant in special relativity."
+    },
+    {
+      "id": "phys_296",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "As relative speed becomes very small compared with light speed, what happens to relativistic corrections?",
+      "options": [
+        "They remain exactly the same at all speeds",
+        "They reverse gravity",
+        "They become infinitely large",
+        "They become very small"
+      ],
+      "answerIndex": 3,
+      "hint": "Everyday mechanics is a low-speed approximation.",
+      "explanation": "Newtonian physics accurately approximates many low-speed situations."
+    },
+    {
+      "id": "phys_297",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "Two like charges are stationary side by side in their own frame. What interaction do they have there?",
+      "options": [
+        "Electric attraction",
+        "Electric repulsion",
+        "Magnetic attraction only",
+        "No force"
+      ],
+      "answerIndex": 1,
+      "hint": "They have the same sign and no current in that frame.",
+      "explanation": "Like charges repel electrostatically in their rest frame."
+    },
+    {
+      "id": "phys_298",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "To an observer seeing those same charges move side by side in the same direction, what additional interaction appears?",
+      "options": [
+        "Magnetic repulsion only",
+        "A change of each charge's sign",
+        "A loss of all electric force",
+        "Magnetic attraction"
+      ],
+      "answerIndex": 3,
+      "hint": "Same-direction moving charges act like parallel currents.",
+      "explanation": "The moving charges produce magnetic fields that contribute an attractive force."
+    },
+    {
+      "id": "phys_299",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "Which older theory is inconsistent with Maxwell's electromagnetic equations at high relative speeds without modification?",
+      "options": [
+        "Faraday induction",
+        "Coulomb's observation that unlike charges attract",
+        "Newtonian mechanics",
+        "The theory of electric charge conservation"
+      ],
+      "answerIndex": 2,
+      "hint": "Think of absolute time and classical velocity addition.",
+      "explanation": "Special relativity modifies classical concepts of space and time."
+    },
+    {
+      "id": "phys_300",
+      "type": "multiple_choice",
+      "chapter": "Chapter 20: Relativity",
+      "question": "Two inertial observers disagree about a measured time interval. Does this necessarily mean either clock is broken?",
+      "options": [
+        "No, because clocks never measure anything",
+        "Yes, all time intervals must always match",
+        "Yes, time dilation is a defect of mechanical clocks",
+        "No, relativity can predict different intervals"
+      ],
+      "answerIndex": 3,
+      "hint": "Time intervals depend on the observer's frame.",
+      "explanation": "Different frame measurements are consistent with relativity."
+    },
+    {
+      "id": "phys_301",
+      "type": "short_answer",
+      "chapter": "Chapter 20: Relativity",
+      "question": "Which concept connects electric and magnetic descriptions when observers move relative to each other?",
+      "acceptedAnswers": [
+        "special relativity",
+        "relativity",
+        "relativity theory",
+        "theory of relativity"
+      ],
+      "hint": "It changes our understanding of space and time.",
+      "explanation": "Special relativity unifies the frame-dependent electric and magnetic components."
+    },
+    {
+      "id": "phys_302",
+      "type": "short_answer",
+      "chapter": "Chapter 21: Inductors",
+      "question": "What physical component is commonly made by winding wire into a coil to oppose current changes?",
+      "acceptedAnswers": [
+        "inductor",
+        "coil"
+      ],
+      "hint": "It is the component labeled L.",
+      "explanation": "An inductor stores energy in a magnetic field and opposes changes in current."
+    },
+    {
+      "id": "phys_303",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "What material can be inserted in an inductor to increase its inductance?",
+      "options": [
+        "Iron",
+        "Wood",
+        "Glass",
+        "Rubber"
+      ],
+      "answerIndex": 0,
+      "hint": "A magnetic core enhances the field.",
+      "explanation": "An iron core increases magnetic flux linkage for a given current."
+    },
+    {
+      "id": "phys_304",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "When current through an inductor rises, what happens to its magnetic field?",
+      "options": [
+        "It always vanishes",
+        "It reverses without a current reversal",
+        "It grows stronger",
+        "It stays fixed"
+      ],
+      "answerIndex": 2,
+      "hint": "Current in a coil produces a magnetic field.",
+      "explanation": "Increasing current increases the field for a linear inductor."
+    },
+    {
+      "id": "phys_305",
+      "type": "short_answer",
+      "chapter": "Chapter 21: Inductors",
+      "question": "What is the term for an emf induced in a coil by a change in its own current?",
+      "acceptedAnswers": [
+        "self-induction",
+        "self induction"
+      ],
+      "hint": "The same coil produces and experiences the changing field.",
+      "explanation": "Self-induction creates an emf opposing the change in the coil's own current."
+    },
+    {
+      "id": "phys_306",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "When current starts increasing in an inductor, what does its induced emf do?",
+      "options": [
+        "Opposes the increase",
+        "Does nothing until current is constant",
+        "Helps current increase without limit",
+        "Always reverses the battery polarity permanently"
+      ],
+      "answerIndex": 0,
+      "hint": "Apply Lenz's law.",
+      "explanation": "The induced emf opposes the change in current."
+    },
+    {
+      "id": "phys_307",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "When current through an inductor begins decreasing, its induced emf tends to do what?",
+      "options": [
+        "Maintain current in its original direction",
+        "Increase resistance permanently",
+        "Erase the magnetic field instantly",
+        "Make the current decrease even faster"
+      ],
+      "answerIndex": 0,
+      "hint": "The induced effect opposes change, not necessarily current.",
+      "explanation": "The collapsing field drives current in the original direction."
+    },
+    {
+      "id": "phys_308",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "When direct current through an ideal inductor has become constant, what is its self-induced emf?",
+      "options": [
+        "An infinitely increasing voltage",
+        "Zero",
+        "A periodic voltage",
+        "A constant maximum voltage"
+      ],
+      "answerIndex": 1,
+      "hint": "The current is no longer changing.",
+      "explanation": "Self-induced emf depends on rate of change of current."
+    },
+    {
+      "id": "phys_309",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "What type of energy is stored by a current-carrying inductor?",
+      "options": [
+        "Energy in separated electric charge only",
+        "Nuclear energy",
+        "Gravitational potential energy only",
+        "Energy in its magnetic field"
+      ],
+      "answerIndex": 3,
+      "hint": "Compare with a capacitor's electric field.",
+      "explanation": "The inductor stores magnetic field energy."
+    },
+    {
+      "id": "phys_310",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "If current in a coil changes more rapidly, what happens to the self-induced emf magnitude for fixed inductance?",
+      "options": [
+        "Stays constant",
+        "Decreases",
+        "Increases",
+        "Becomes zero"
+      ],
+      "answerIndex": 2,
+      "hint": "The rate of current change matters.",
+      "explanation": "Magnitude is L times the magnitude of the current-change rate."
+    },
+    {
+      "id": "phys_311",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "In the car ignition-coil example, why does the secondary winding have many more turns than the primary?",
+      "options": [
+        "To make the wire an insulator",
+        "To induce a larger voltage when magnetic flux changes",
+        "To eliminate induction",
+        "To reduce voltage to zero"
+      ],
+      "answerIndex": 1,
+      "hint": "Each turn contributes induced emf.",
+      "explanation": "More linked turns produce greater induced voltage."
+    },
+    {
+      "id": "phys_312",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "Why can a sudden interruption of current in an inductor produce a large voltage?",
+      "options": [
+        "The field becomes permanently constant",
+        "The wire gains unlimited resistance",
+        "The magnetic field collapses rapidly",
+        "The inductor creates new electric charge"
+      ],
+      "answerIndex": 2,
+      "hint": "A rapid current change creates a strong induced emf.",
+      "explanation": "Rapid flux change can generate a large opposing voltage."
+    },
+    {
+      "id": "phys_313",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "What symbol is commonly used for inductance?",
+      "options": [
+        "Q",
+        "L",
+        "C",
+        "R"
+      ],
+      "answerIndex": 1,
+      "hint": "It differs from resistance and capacitance.",
+      "explanation": "L denotes inductance in circuit equations."
+    },
+    {
+      "id": "phys_314",
+      "type": "short_answer",
+      "chapter": "Chapter 21: Inductors",
+      "question": "What unit measures inductance?",
+      "acceptedAnswers": [
+        "henry",
+        "henries",
+        "H"
+      ],
+      "hint": "It is a named SI electrical unit.",
+      "explanation": "One henry produces one volt of emf for a current change of one ampere per second."
+    },
+    {
+      "id": "phys_315",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "A 2 H inductor experiences a current increase of 3 A/s. What is the magnitude of induced emf?",
+      "options": [
+        "6 V",
+        "0 V",
+        "1.5 V",
+        "5 V"
+      ],
+      "answerIndex": 0,
+      "hint": "Multiply inductance by the current-change rate.",
+      "explanation": "Magnitude = L × rate = 2 × 3 = 6 V."
+    },
+    {
+      "id": "phys_316",
+      "type": "multiple_choice",
+      "chapter": "Chapter 21: Inductors",
+      "question": "A 2 H and a 4 H inductor experience the same nonzero rate of change of current. Which produces the greater self-induced emf magnitude?",
+      "options": [
+        "Neither induces an emf",
+        "The 4 H inductor",
+        "The 2 H inductor",
+        "Both induce the same emf"
+      ],
+      "answerIndex": 1,
+      "hint": "Compare L while keeping the current-change rate fixed.",
+      "explanation": "The magnitude of self-induced emf is L times the magnitude of the current-change rate, so the 4 H inductor produces twice the emf."
+    },
+    {
+      "id": "phys_317",
+      "type": "short_answer",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "What does DC stand for?",
+      "acceptedAnswers": [
+        "direct current"
+      ],
+      "hint": "Charge flows in one direction.",
+      "explanation": "Direct current maintains one direction of charge flow."
+    },
+    {
+      "id": "phys_318",
+      "type": "short_answer",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "What does AC stand for?",
+      "acceptedAnswers": [
+        "alternating current"
+      ],
+      "hint": "The current repeatedly changes direction.",
+      "explanation": "Alternating current periodically reverses direction."
+    },
+    {
+      "id": "phys_319",
+      "type": "short_answer",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "An AC supply has frequency 60 Hz. How many complete cycles occur in one second?",
+      "acceptedAnswers": [
+        "60",
+        "60 cycles",
+        "sixty"
+      ],
+      "hint": "Hertz means cycles per second.",
+      "explanation": "A frequency of 60 Hz means 60 full cycles each second."
+    },
+    {
+      "id": "phys_320",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "How can a simple generator produce alternating voltage?",
+      "options": [
+        "Rotate a coil in a magnetic field",
+        "Hold a coil motionless in a steady field",
+        "Keep the magnetic flux constant",
+        "Connect two permanent magnets without motion"
+      ],
+      "answerIndex": 0,
+      "hint": "The flux through a rotating coil changes periodically.",
+      "explanation": "Induction produces alternating emf as the coil turns."
+    },
+    {
+      "id": "phys_321",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "After charging is complete, what steady DC current flows through an ideal capacitor's insulating gap?",
+      "options": [
+        "Zero",
+        "A steadily rising current",
+        "Maximum current",
+        "A reversing current"
+      ],
+      "answerIndex": 0,
+      "hint": "The gap is insulating.",
+      "explanation": "An ideal capacitor blocks steady conduction current across its dielectric."
+    },
+    {
+      "id": "phys_322",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "How does an ideal inductor behave toward steady DC after transients?",
+      "options": [
+        "It blocks all steady current",
+        "It behaves as an open capacitor",
+        "It allows steady current without an induced voltage drop",
+        "It keeps generating alternating current"
+      ],
+      "answerIndex": 2,
+      "hint": "There is no current change.",
+      "explanation": "With constant current, self-induced emf is zero."
+    },
+    {
+      "id": "phys_323",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "At higher AC frequency, how does an ideal inductor's opposition to current change?",
+      "options": [
+        "Decreases",
+        "Increases",
+        "Remains zero",
+        "Becomes identical to DC behavior"
+      ],
+      "answerIndex": 1,
+      "hint": "Faster oscillations mean faster current changes.",
+      "explanation": "Inductive reactance grows with frequency."
+    },
+    {
+      "id": "phys_324",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "At higher AC frequency, how does an ideal capacitor's opposition to current change?",
+      "options": [
+        "Becomes the same as an inductor",
+        "Increases",
+        "Stays infinite",
+        "Decreases"
+      ],
+      "answerIndex": 3,
+      "hint": "It can charge and discharge more frequently.",
+      "explanation": "Capacitive reactance decreases as frequency increases."
+    },
+    {
+      "id": "phys_325",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "In the mass-and-spring analogy, which electrical component corresponds to inertia?",
+      "options": [
+        "Switch",
+        "Capacitor",
+        "Inductor",
+        "Battery"
+      ],
+      "answerIndex": 2,
+      "hint": "It opposes changes in current.",
+      "explanation": "An inductor resists current changes much as mass resists velocity changes."
+    },
+    {
+      "id": "phys_326",
+      "type": "short_answer",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "What is the preferred oscillation frequency of an ideal LC circuit called?",
+      "acceptedAnswers": [
+        "resonant frequency",
+        "resonance frequency",
+        "natural frequency"
+      ],
+      "hint": "A spring-mass system has an analogous quantity.",
+      "explanation": "Energy oscillates between capacitor and inductor at the natural frequency."
+    },
+    {
+      "id": "phys_327",
+      "type": "short_answer",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "What device uses two coils to change an AC voltage?",
+      "acceptedAnswers": [
+        "transformer"
+      ],
+      "hint": "Its windings share changing magnetic flux.",
+      "explanation": "A transformer uses mutual induction between primary and secondary windings."
+    },
+    {
+      "id": "phys_328",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "An ideal transformer has 100 primary turns and 200 secondary turns. Input is 12 V AC. What is the output voltage?",
+      "options": [
+        "48 V",
+        "24 V",
+        "6 V",
+        "12 V"
+      ],
+      "answerIndex": 1,
+      "hint": "Voltage ratio equals turns ratio.",
+      "explanation": "Vs = 12 × 200/100 = 24 V."
+    },
+    {
+      "id": "phys_329",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "An ideal transformer has 600 primary turns and 100 secondary turns. Input is 120 V AC. What is the output voltage?",
+      "options": [
+        "720 V",
+        "20 V",
+        "12 V",
+        "60 V"
+      ],
+      "answerIndex": 1,
+      "hint": "Multiply by the secondary-to-primary turns ratio.",
+      "explanation": "120 × 100/600 = 20 V."
+    },
+    {
+      "id": "phys_330",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "Why does a conventional transformer not sustain output voltage from a constant DC input?",
+      "options": [
+        "DC has infinite frequency",
+        "A steady current creates no changing magnetic flux",
+        "DC carries no charge",
+        "Its core has no magnetic field at all"
+      ],
+      "answerIndex": 1,
+      "hint": "Induction requires change.",
+      "explanation": "Once the switching transient ends, constant flux induces no secondary emf."
+    },
+    {
+      "id": "phys_331",
+      "type": "multiple_choice",
+      "chapter": "Chapter 22: AC and DC",
+      "question": "Why is high voltage useful for transmitting a fixed amount of electrical power over long wires?",
+      "options": [
+        "It requires higher current for the same power",
+        "It permits lower current and less resistive heating",
+        "It makes wire resistance infinite",
+        "It eliminates energy conservation"
+      ],
+      "answerIndex": 1,
+      "hint": "Use P = VI and wire loss = I²R.",
+      "explanation": "Higher voltage allows lower current, reducing resistive losses."
+    },
+    {
+      "id": "phys_15",
+      "type": "short_answer",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "In Maxwell’s theory, electromagnetic waves in a vacuum travel at the speed of _______.",
+      "acceptedAnswers": [
+        "light",
+        "the speed of light"
+      ],
+      "hint": "About 300,000 kilometers per second (186,000 miles per second)!",
+      "explanation": "Maxwell’s equations predict electromagnetic waves moving at the speed of light in vacuum, about 300,000 km/s. Visible light, radio waves, microwaves and X-rays all belong to the electromagnetic spectrum."
+    },
+    {
+      "id": "phys_332",
+      "type": "short_answer",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "How many equations make up Maxwell's classical electromagnetic field equations?",
+      "acceptedAnswers": [
+        "4",
+        "four",
+        "4 equations"
+      ],
+      "hint": "They summarize the classical electric and magnetic field laws.",
+      "explanation": "There are four Maxwell equations."
+    },
+    {
+      "id": "phys_333",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Why are electric and magnetic fields called vector fields?",
+      "options": [
+        "They contain no measurable quantities",
+        "Their directions are always identical",
+        "Each point has a magnitude and a direction",
+        "Each field has only one number for the whole universe"
+      ],
+      "answerIndex": 2,
+      "hint": "Think of arrows distributed through space.",
+      "explanation": "A vector field assigns a vector to each point."
+    },
+    {
+      "id": "phys_334",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "What law describes electric field lines diverging from positive charge and converging on negative charge?",
+      "options": [
+        "Ohm's law",
+        "Gauss's law for electricity",
+        "Newton's first law",
+        "Faraday's law"
+      ],
+      "answerIndex": 1,
+      "hint": "It relates electric flux to enclosed charge.",
+      "explanation": "Gauss's law relates electric flux to the charge it encloses."
+    },
+    {
+      "id": "phys_335",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "What does Gauss's law for magnetism say about magnetic field lines?",
+      "options": [
+        "They cannot form closed loops",
+        "They have no isolated sources or sinks",
+        "They always start at isolated positive charges",
+        "They stop at every north pole"
+      ],
+      "answerIndex": 1,
+      "hint": "Ordinary magnets have both poles.",
+      "explanation": "The net magnetic flux through a closed surface is zero in classical electromagnetism."
+    },
+    {
+      "id": "phys_336",
+      "type": "short_answer",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Which law describes electric fields produced by changing magnetic fields?",
+      "acceptedAnswers": [
+        "Faraday's law",
+        "Faraday law",
+        "law of induction",
+        "Faraday's law of induction"
+      ],
+      "hint": "Think of electromagnetic induction.",
+      "explanation": "Changing magnetic flux produces a circulating electric field."
+    },
+    {
+      "id": "phys_337",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Which can produce a magnetic field according to Maxwell's corrected Ampère law?",
+      "options": [
+        "Only static electric charge",
+        "Only stationary permanent magnets",
+        "Only changing mass",
+        "Electric current or a changing electric field"
+      ],
+      "answerIndex": 3,
+      "hint": "Maxwell added a term to account for changing electric fields.",
+      "explanation": "Both conduction current and changing electric fields contribute to magnetic field circulation."
+    },
+    {
+      "id": "phys_338",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Why can there be a magnetic field between the plates of a charging capacitor even with no conduction across the gap?",
+      "options": [
+        "The electric field between the plates changes",
+        "Gravity produces the entire field",
+        "The capacitor has zero voltage",
+        "Electrons travel freely through every insulator"
+      ],
+      "answerIndex": 0,
+      "hint": "Recall Maxwell's additional term.",
+      "explanation": "The changing electric field contributes to the magnetic field."
+    },
+    {
+      "id": "phys_339",
+      "type": "short_answer",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "What kind of waves can be produced by accelerating electric charges?",
+      "acceptedAnswers": [
+        "electromagnetic waves",
+        "electromagnetic radiation",
+        "EM waves"
+      ],
+      "hint": "The fields can propagate through space.",
+      "explanation": "Accelerating charges can generate electromagnetic radiation."
+    },
+    {
+      "id": "phys_340",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Can electromagnetic waves travel through a vacuum?",
+      "options": [
+        "No, they require air",
+        "No, they require water",
+        "Only if a wire is present",
+        "Yes"
+      ],
+      "answerIndex": 3,
+      "hint": "Light reaches Earth from the Sun through space.",
+      "explanation": "Electromagnetic fields propagate without a material medium."
+    },
+    {
+      "id": "phys_341",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Which scientist experimentally produced and detected radio waves after Maxwell predicted electromagnetic waves?",
+      "options": [
+        "Heinrich Hertz",
+        "Johannes Kepler",
+        "Alessandro Volta",
+        "Charles Coulomb"
+      ],
+      "answerIndex": 0,
+      "hint": "The unit of frequency bears his name.",
+      "explanation": "Hertz demonstrated electromagnetic waves experimentally."
+    },
+    {
+      "id": "phys_342",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Which of these is NOT an electromagnetic wave?",
+      "options": [
+        "Sound in air",
+        "Visible light",
+        "X-rays",
+        "Radio waves"
+      ],
+      "answerIndex": 0,
+      "hint": "One requires mechanical vibrations of matter.",
+      "explanation": "Sound is a mechanical wave, unlike electromagnetic radiation."
+    },
+    {
+      "id": "phys_343",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Which has a longer wavelength in vacuum: radio waves or visible light?",
+      "options": [
+        "Both have identical wavelength",
+        "Neither has a wavelength",
+        "Radio waves",
+        "Visible light"
+      ],
+      "answerIndex": 2,
+      "hint": "Radio waves typically have lower frequency.",
+      "explanation": "At the same wave speed, lower frequency means longer wavelength."
+    },
+    {
+      "id": "phys_344",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "Which travels faster in vacuum: X-rays or radio waves?",
+      "options": [
+        "X-rays",
+        "Neither; both travel at the same speed",
+        "Radio waves",
+        "It depends on their brightness"
+      ],
+      "answerIndex": 1,
+      "hint": "They belong to the same electromagnetic spectrum.",
+      "explanation": "All electromagnetic waves travel at c in vacuum."
+    },
+    {
+      "id": "phys_345",
+      "type": "multiple_choice",
+      "chapter": "Chapter 23: Maxwell’s Equations and Light",
+      "question": "What fields oscillate in an electromagnetic wave?",
+      "options": [
+        "Pressure and density only",
+        "Only a static electric field",
+        "Gravitational and nuclear fields",
+        "Electric and magnetic fields"
+      ],
+      "answerIndex": 3,
+      "hint": "Its name identifies the two fields.",
+      "explanation": "An electromagnetic wave consists of coupled varying electric and magnetic fields."
+    },
+    {
+      "id": "phys_346",
+      "type": "short_answer",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "What does QED stand for?",
+      "acceptedAnswers": [
+        "quantum electrodynamics"
+      ],
+      "hint": "It combines quantum theory with electromagnetism.",
+      "explanation": "Quantum electrodynamics is the quantum field theory of electromagnetic interactions."
+    },
+    {
+      "id": "phys_347",
+      "type": "short_answer",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "What particle is associated with electromagnetic radiation?",
+      "acceptedAnswers": [
+        "photon",
+        "photons"
+      ],
+      "hint": "Light comes in quanta.",
+      "explanation": "Photons are the quanta of the electromagnetic field."
+    },
+    {
+      "id": "phys_348",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "In the book's introductory QED picture, what mediates the electromagnetic interaction between charged particles?",
+      "options": [
+        "Exchange of virtual photons",
+        "Exchange of gravitons",
+        "Exchange of sound waves",
+        "Exchange of neutrons"
+      ],
+      "answerIndex": 0,
+      "hint": "The electromagnetic field has its own quantum description.",
+      "explanation": "Virtual photon exchange is a way to represent electromagnetic interactions in perturbative QED."
+    },
+    {
+      "id": "phys_349",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "What distinguishes an ordinary detected photon from a virtual photon in QED calculations?",
+      "options": [
+        "A virtual photon always has exactly zero energy",
+        "They are both directly detectable as isolated particles",
+        "A real photon always carries electric charge",
+        "A real photon can be detected as radiation; a virtual photon is an internal contribution to an interaction calculation"
+      ],
+      "answerIndex": 3,
+      "hint": "Virtual particles are not directly observed as free particles.",
+      "explanation": "Virtual photons are internal terms in a perturbative representation, unlike detectable radiation."
+    },
+    {
+      "id": "phys_350",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "Which classical theory is recovered as an approximation by QED in appropriate regimes?",
+      "options": [
+        "Classical sound propagation only",
+        "Newtonian gravity only",
+        "Classical chemical kinetics only",
+        "Classical electromagnetism"
+      ],
+      "answerIndex": 3,
+      "hint": "The quantum theory extends an existing field theory.",
+      "explanation": "QED reproduces classical electromagnetic behavior in suitable limits."
+    },
+    {
+      "id": "phys_351",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "Does quantum electrodynamics allow an isolated system to violate energy conservation during an interaction?",
+      "options": [
+        "Yes, for all brief interactions",
+        "Only when an electron is stationary",
+        "No",
+        "Yes, whenever a photon is virtual"
+      ],
+      "answerIndex": 2,
+      "hint": "The virtual-particle picture is not a literal energy loan.",
+      "explanation": "Energy conservation remains valid; the book's borrowing-energy analogy should not be interpreted literally."
+    },
+    {
+      "id": "phys_352",
+      "type": "short_answer",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "What principle limits the simultaneous precision of certain pairs of quantum observables?",
+      "acceptedAnswers": [
+        "uncertainty principle",
+        "Heisenberg uncertainty principle",
+        "Heisenberg's uncertainty principle"
+      ],
+      "hint": "It is a basic feature of quantum mechanics.",
+      "explanation": "Quantum uncertainty is fundamental, not merely poor measurement equipment."
+    },
+    {
+      "id": "phys_353",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "When a charged particle accelerates, what may it emit as real radiation?",
+      "options": [
+        "Sound waves in vacuum",
+        "Gravitons only",
+        "Photons",
+        "Neutrons only"
+      ],
+      "answerIndex": 2,
+      "hint": "Think about a radio antenna.",
+      "explanation": "Accelerating charge can emit electromagnetic radiation consisting of photons."
+    },
+    {
+      "id": "phys_354",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "What kind of radiation can be generated when fast electrons are abruptly slowed in matter?",
+      "options": [
+        "Only visible red light",
+        "Static magnetic fields alone",
+        "X-rays",
+        "Sound alone"
+      ],
+      "answerIndex": 2,
+      "hint": "Think of high-energy photons emitted during deceleration.",
+      "explanation": "Bremsstrahlung can produce X-rays from fast decelerating electrons."
+    },
+    {
+      "id": "phys_355",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "What does a radio antenna emit when electrons oscillate in it?",
+      "options": [
+        "A stream of positively charged photons",
+        "Radio-frequency electromagnetic radiation",
+        "Only a static electric field",
+        "A stream of neutrons"
+      ],
+      "answerIndex": 1,
+      "hint": "Moving charges create changing fields.",
+      "explanation": "Oscillating currents can radiate electromagnetic waves."
+    },
+    {
+      "id": "phys_356",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "Which observation is evidence that QED adds to classical electromagnetic theory?",
+      "options": [
+        "Precisely measured small corrections to the electron's magnetic moment",
+        "The disappearance of electric charge in a conductor",
+        "The absence of any electromagnetic waves",
+        "A demonstration that energy never transfers"
+      ],
+      "answerIndex": 0,
+      "hint": "Look for a subtle prediction classical theory cannot fully account for.",
+      "explanation": "Precision tests of the electron magnetic moment agree closely with QED predictions."
+    },
+    {
+      "id": "phys_357",
+      "type": "short_answer",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "What proposed quantum particle would mediate gravity in a perturbative quantum theory of gravity?",
+      "acceptedAnswers": [
+        "graviton",
+        "gravitons"
+      ],
+      "hint": "Its name is derived from the force it would carry.",
+      "explanation": "Gravitons are hypothetical; individual gravitons have not been directly detected."
+    },
+    {
+      "id": "phys_358",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "Which interaction binds quarks into protons and neutrons and underlies the nuclear force?",
+      "options": [
+        "Gravity",
+        "Strong interaction",
+        "Weak interaction",
+        "Electromagnetic interaction"
+      ],
+      "answerIndex": 1,
+      "hint": "It dominates at nuclear scales.",
+      "explanation": "The strong interaction binds quarks and its residual effects bind nucleons."
+    },
+    {
+      "id": "phys_359",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "Why are precision experiments important for comparing QED with classical electromagnetic theory?",
+      "options": [
+        "They make the two theories identical by definition",
+        "They directly detect every virtual photon",
+        "They eliminate all need for mathematics",
+        "They can resolve tiny differences in predictions"
+      ],
+      "answerIndex": 3,
+      "hint": "Many quantum corrections are very small.",
+      "explanation": "Measuring small effects allows researchers to test the distinctive predictions of QED."
+    },
+    {
+      "id": "phys_360",
+      "type": "multiple_choice",
+      "chapter": "Chapter 24: Quantum Electrodynamics",
+      "question": "Does a photon carry net electric charge?",
+      "options": [
+        "Yes, its charge changes with frequency",
+        "No, it is electrically neutral",
+        "Yes, −e",
+        "Yes, +e"
+      ],
+      "answerIndex": 1,
+      "hint": "It mediates electromagnetic interactions without carrying electric charge.",
+      "explanation": "A photon is electrically neutral."
+    }
+  ]
+}

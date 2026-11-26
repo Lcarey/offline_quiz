@@ -1,0 +1,194 @@
+{
+  "id": "genetics",
+  "title": "The Cartoon Guide to Genetics",
+  "subtitle": "Peas, Chromosomes, DNA, and the Code of Life!",
+  "author": "Larry Gonick & Mark Wheelis",
+  "icon": "🧬",
+  "color": "#10B981",
+  "description": "Travel from Mendel's monastery garden of pea plants to Watson & Crick's Double Helix, mRNA translation, and gene editing!",
+  "questions": [
+    {
+      "id": "gen_01",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Mendel's Garden",
+      "question": "Which plant did Austrian monk Gregor Mendel famously cultivate and cross-breed in his monastery garden to discover the laws of inheritance?",
+      "options": [
+        "Garden pea plants (Pisum sativum)",
+        "Fruit fly apple trees",
+        "Red and white roses",
+        "Sweet corn kernels"
+      ],
+      "answerIndex": 0,
+      "hint": "They grow quickly, have clear traits like purple vs. white flowers, and can self-pollinate!",
+      "explanation": "Mendel worked with garden pea plants (Pisum sativum) between 1856 and 1863, carefully breeding thousands of plants to track traits like seed shape and plant height."
+    },
+    {
+      "id": "gen_02",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Dominance and Segregation",
+      "question": "When an organism carries two different versions (alleles) of a gene, the allele that masks or hides the other is called _______.",
+      "acceptedAnswers": ["dominant", "the dominant allele", "dominant allele"],
+      "hint": "The opposite of 'recessive'.",
+      "explanation": "A dominant allele expresses its phenotype even if only one copy is present (like tall T over short t). The hidden trait is called recessive!"
+    },
+    {
+      "id": "gen_03",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Dominance and Segregation",
+      "question": "When Mendel crossed purebred tall pea plants (TT) with purebred short pea plants (tt), all the offspring in the first generation (F1) were tall. What happened when he allowed these F1 plants to self-pollinate (F2 generation)?",
+      "options": [
+        "The short trait reappeared in a 3 tall to 1 short ratio",
+        "Every single offspring was medium height",
+        "All the offspring became short",
+        "Only purple flowers grew, with no short plants ever again"
+      ],
+      "answerIndex": 0,
+      "hint": "The famous Mendelian 3:1 ratio!",
+      "explanation": "In the F2 generation, 75% were tall (TT or Tt) and 25% were short (tt). The recessive trait wasn't destroyed; it was just hidden!"
+    },
+    {
+      "id": "gen_04",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Genetics Vocabulary",
+      "question": "Different versions or variations of the same gene (such as purple flower vs. white flower) are called _______.",
+      "acceptedAnswers": ["alleles", "allele"],
+      "hint": "Starts with 'A'. You inherit one of these from mom and one from dad.",
+      "explanation": "Alleles are alternative forms of a gene located at the same spot on a chromosome. For example, 'T' for tall and 't' for dwarf."
+    },
+    {
+      "id": "gen_05",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Genotype vs. Phenotype",
+      "question": "In genetics, what is the difference between a GENOTYPE and a PHENOTYPE?",
+      "options": [
+        "Genotype is the actual genetic code/alleles (like Bb), while phenotype is the visible physical appearance (like Brown eyes)",
+        "Genotype is for plants, phenotype is for animals",
+        "Phenotype is inherited from the father, genotype from the mother",
+        "Genotype changes with age, phenotype is permanent"
+      ],
+      "answerIndex": 0,
+      "hint": "'Pheno' relates to physical appearance; 'Geno' relates to the underlying genes.",
+      "explanation": "Genotype is the internal genetic combination of alleles (e.g. PP, Pp, or pp). Phenotype is the observable physical characteristic (e.g. purple or white flowers)."
+    },
+    {
+      "id": "gen_06",
+      "type": "short_answer",
+      "chapter": "Chapter 5: Cell Division",
+      "question": "The special type of cell division that reduces the chromosome count by half to produce sperm and egg cells (gametes) is called _______.",
+      "acceptedAnswers": ["meiosis", "reduction division"],
+      "hint": "Normal body cells duplicate by 'mitosis', but sex cells divide by '_______'.",
+      "explanation": "Meiosis produces haploid gametes (sperm and egg), each carrying exactly half of the parent's chromosomes so that fertilization restores the full diploid set."
+    },
+    {
+      "id": "gen_07",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Fruit Flies & Chromosomes",
+      "question": "Why did geneticist Thomas Hunt Morgan choose the tiny fruit fly (Drosophila melanogaster) for his lab experiments?",
+      "options": [
+        "They reproduce every 2 weeks, lay hundreds of eggs, and have only 4 pairs of chromosomes",
+        "Fruit flies have human-like teeth and hair",
+        "They can survive for 10 years without food",
+        "Their DNA is green under regular sunlight"
+      ],
+      "answerIndex": 0,
+      "hint": "Quick generation turnaround and easy storage in glass milk bottles!",
+      "explanation": "Morgan's 'Fly Room' at Columbia University thrived because fruit flies reproduce rapidly (new generation in 10-14 days), produce huge broods, and have simple chromosomes!"
+    },
+    {
+      "id": "gen_08",
+      "type": "short_answer",
+      "chapter": "Chapter 8: The Double Helix",
+      "question": "James Watson and Francis Crick, along with Rosalind Franklin, discovered that DNA is shaped like a twisted spiral ladder, known as a double _______.",
+      "acceptedAnswers": ["helix", "double helix"],
+      "hint": "A geometrical spiral or corkscrew shape.",
+      "explanation": "DNA has a double helix structure: two complementary strands winding around a central axis like a winding spiral staircase."
+    },
+    {
+      "id": "gen_09",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: The Four Bases",
+      "question": "According to the base-pairing rules discovered by Erwin Chargaff and Watson & Crick, which nucleotide base always pairs with Adenine (A) in DNA?",
+      "options": [
+        "Thymine (T)",
+        "Guanine (G)",
+        "Cytosine (C)",
+        "Uracil (U)"
+      ],
+      "answerIndex": 0,
+      "hint": "Remember: A pairs with T, and C pairs with G!",
+      "explanation": "In DNA, Adenine (A) always pairs with Thymine (T) via two hydrogen bonds, and Cytosine (C) always pairs with Guanine (G) via three hydrogen bonds."
+    },
+    {
+      "id": "gen_10",
+      "type": "short_answer",
+      "chapter": "Chapter 9: The Four Bases",
+      "question": "If one strand of a DNA molecule has the base sequence 'C-C-A-T-G', what is the complementary sequence on the other strand?",
+      "acceptedAnswers": ["GGTAC", "G-G-T-A-C", "g g t a c"],
+      "hint": "Pair C with G, and A with T!",
+      "explanation": "Because Cytosine (C) pairs with Guanine (G) and Adenine (A) pairs with Thymine (T), C-C-A-T-G pairs with G-G-T-A-C."
+    },
+    {
+      "id": "gen_11",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: Transcription and RNA",
+      "question": "When a cell needs to make a protein, what molecule copies the recipe from the DNA inside the nucleus and carries it out to the cytoplasm?",
+      "options": [
+        "Messenger RNA (mRNA)",
+        "Hemoglobin",
+        "Phospholipid membrane",
+        "Chlorophyll"
+      ],
+      "answerIndex": 0,
+      "hint": "It acts like a mobile working copy of the master blueprint.",
+      "explanation": "Messenger RNA (mRNA) is transcribed from the DNA master strand by RNA polymerase, carrying the genetic instructions out to the protein factories (ribosomes)."
+    },
+    {
+      "id": "gen_12",
+      "type": "short_answer",
+      "chapter": "Chapter 11: The Protein Factory",
+      "question": "Proteins are long chains built from 20 different chemical building blocks called _______ acids.",
+      "acceptedAnswers": ["amino", "amino acids"],
+      "hint": "The genetic code maps 3-letter RNA codons to specific _______ acids.",
+      "explanation": "Amino acids are the building blocks of proteins. The sequence of amino acids determines how the protein folds and functions."
+    },
+    {
+      "id": "gen_13",
+      "type": "multiple_choice",
+      "chapter": "Chapter 11: The Genetic Code",
+      "question": "In the genetic code, how many consecutive RNA base 'letters' make up a single codon that specifies one amino acid?",
+      "options": [
+        "3 bases (a triplet codon)",
+        "1 base",
+        "2 bases",
+        "10 bases"
+      ],
+      "answerIndex": 0,
+      "hint": "With 4 possible bases, triplets give 4 x 4 x 4 = 64 combinations, plenty for 20 amino acids!",
+      "explanation": "A codon is a sequence of 3 nucleotide bases (a triplet). For example, AUG codes for Methionine (and acts as the start signal!)."
+    },
+    {
+      "id": "gen_14",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Mutations",
+      "question": "A permanent change or accidental typo in the DNA sequence of a gene is called a _______.",
+      "acceptedAnswers": ["mutation", "genetic mutation"],
+      "hint": "Mutations can be caused by radiation, chemicals, or copying errors.",
+      "explanation": "A mutation is an alteration in the nucleotide sequence of DNA. While many mutations are harmless or harmful, some introduce beneficial variations essential for evolution!"
+    },
+    {
+      "id": "gen_15",
+      "type": "multiple_choice",
+      "chapter": "Chapter 13: Genetic Engineering",
+      "question": "In biotechnology and genetic engineering, what are 'Restriction Enzymes' used for?",
+      "options": [
+        "They act like molecular scissors that cut DNA at specific nucleotide sequences",
+        "They prevent bacteria from dividing",
+        "They dissolve cell walls so viruses can escape",
+        "They glue broken chromosomes together backwards"
+      ],
+      "answerIndex": 0,
+      "hint": "Enzymes like EcoRI cut DNA strands with sticky ends so new genes can be inserted!",
+      "explanation": "Restriction enzymes are bacterial 'molecular scissors' that recognize specific target sequences (like GAATTC) and cut the DNA, allowing scientists to splice in genes from other organisms."
+    }
+  ]
+}

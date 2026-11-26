@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "quizzes": [
+    {
+      "id": "physics",
+      "file": "quizzes/physics.json",
+      "title": "The Cartoon Guide to Physics",
+      "subtitle": "Motion, Forces, Gravity & Electricity",
+      "author": "Larry Gonick & Art Huffman",
+      "icon": "⚡",
+      "color": "#3B82F6",
+      "questionCount": 15,
+      "book": "The cartoon guide to physics by Huffman, Art Gonick, Larry"
+    },
+    {
+      "id": "genetics",
+      "file": "quizzes/genetics.json",
+      "title": "The Cartoon Guide to Genetics",
+      "subtitle": "Peas, DNA, Chromosomes & Molecular Biology",
+      "author": "Larry Gonick & Mark Wheelis",
+      "icon": "🧬",
+      "color": "#10B981",
+      "questionCount": 15,
+      "book": "The cartoon guide to genetics by Larry Gonick & Mark Wheelis"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OfflineQuizDefinition",
+  "description": "Schema for offline quiz app books and arbitrary source quizzes",
+  "type": "object",
+  "required": ["id", "title", "description", "questions"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "author": { "type": "string" },
+    "icon": { "type": "string" },
+    "color": { "type": "string" },
+    "description": { "type": "string" },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "question", "explanation"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["multiple_choice", "short_answer"] },
+          "question": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "answerIndex": { "type": "integer" },
+          "acceptedAnswers": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "hint": { "type": "string" },
+          "explanation": { "type": "string" },
+          "chapter": { "type": "string" }
+        }
+      }
+    }
+  }
+}

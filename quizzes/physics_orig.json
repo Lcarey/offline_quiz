@@ -1,0 +1,194 @@
+{
+  "id": "physics",
+  "title": "The Cartoon Guide to Physics",
+  "subtitle": "Motion, Forces, Gravity, and Electricity!",
+  "author": "Larry Gonick & Art Huffman",
+  "icon": "⚡",
+  "color": "#3B82F6",
+  "description": "Test your grasp of motion, Newton's laws, momentum, gravity, and electric circuits inspired by Larry Gonick's classic cartoon guide!",
+  "questions": [
+    {
+      "id": "phys_01",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1: Motion",
+      "question": "Galileo rolled bronze balls down smooth inclined planes to study falling motion. Why did he use ramps instead of just dropping the balls?",
+      "options": [
+        "To 'dilute' gravity and slow down the motion so he could measure it",
+        "Because gravity doesn't pull objects that are dropped vertically",
+        "To eliminate all friction completely",
+        "Because balls roll faster than they fall"
+      ],
+      "answerIndex": 0,
+      "hint": "In Galileo's time, there were no digital stopwatches—he timed things using water clocks or his pulse!",
+      "explanation": "Galileo cleverly used inclined ramps to 'dilute' gravity, slowing down the acceleration enough so he could accurately measure the time and distance using water clocks and musical rhythm."
+    },
+    {
+      "id": "phys_02",
+      "type": "short_answer",
+      "chapter": "Chapter 2: Apple and the Moon",
+      "question": "The property of an object that resists any change in its velocity or state of motion is called _______.",
+      "acceptedAnswers": ["inertia", "mass inertia"],
+      "hint": "Newton's First Law is often called the Law of _______.",
+      "explanation": "Inertia is an object's resistance to any change in its motion. The more mass an object has, the greater its inertia!"
+    },
+    {
+      "id": "phys_03",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2: Apple and the Moon",
+      "question": "Newton's First Law states that an object moving at constant speed in a straight line will keep moving forever unless what acts upon it?",
+      "options": [
+        "A net external force",
+        "Continuous engine thrust",
+        "Extra mass",
+        "The pull of the center of the universe"
+      ],
+      "answerIndex": 0,
+      "hint": "Think about why a hockey puck on frictionless ice keeps sliding.",
+      "explanation": "Newton's First Law: An object at rest stays at rest, and an object in uniform motion stays in motion, unless acted upon by a net external force (like friction or gravity)."
+    },
+    {
+      "id": "phys_04",
+      "type": "short_answer",
+      "chapter": "Chapter 3: Newton's Second Law",
+      "question": "According to Newton's famous Second Law of Motion, Force equals mass multiplied by _______.",
+      "acceptedAnswers": ["acceleration", "accel"],
+      "hint": "F = m * a. What does the 'a' stand for?",
+      "explanation": "Force = mass × acceleration (F = ma). A larger force produces greater acceleration, while greater mass resists acceleration."
+    },
+    {
+      "id": "phys_05",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3: Newton's Second Law",
+      "question": "What is the key difference between your MASS and your WEIGHT?",
+      "options": [
+        "Mass is the amount of matter (measured in kg), while weight is the gravitational force pulling on that mass (measured in Newtons)",
+        "Mass changes when you go to the Moon, but weight stays exactly the same",
+        "Mass is measured with a spring scale, weight is measured by counting atoms",
+        "There is no difference—mass and weight are identical in physics"
+      ],
+      "answerIndex": 0,
+      "hint": "On the Moon, where gravity is 1/6th of Earth's, which one changes?",
+      "explanation": "Mass is an intrinsic property of the body (measured in kilograms) that never changes regardless of location. Weight is the gravitational force acting on that mass (W = mg), which would be 6 times less on the Moon!"
+    },
+    {
+      "id": "phys_06",
+      "type": "multiple_choice",
+      "chapter": "Chapter 4: Projectile Motion",
+      "question": "A hunter aims a dart gun directly at a cheeky cartoon monkey hanging from a tree branch. The instant the dart leaves the barrel, the monkey drops straight down. What happens?",
+      "options": [
+        "The dart hits the monkey anyway, because gravity pulls dart and monkey downward at the exact same rate!",
+        "The dart flies harmlessly over the falling monkey's head",
+        "The monkey lands safely before the dart reaches the tree",
+        "The dart curves upward away from the monkey"
+      ],
+      "answerIndex": 0,
+      "hint": "Both the falling monkey and the fired dart accelerate downward with the exact same 'g' (9.8 m/s²).",
+      "explanation": "Because gravity accelerates both the monkey and the projectile downward at the identical rate g from the straight aim line, the dart drops below the line of sight by the exact distance the monkey falls, hitting the monkey!"
+    },
+    {
+      "id": "phys_07",
+      "type": "short_answer",
+      "chapter": "Chapter 6: Newton's Third Law",
+      "question": "Newton's Third Law states: 'For every action, there is an equal and _______ reaction.'",
+      "acceptedAnswers": ["opposite", "opposing"],
+      "hint": "If you push a wall, the wall pushes back in which direction?",
+      "explanation": "Action and reaction are always equal in magnitude and opposite in direction. Forces always come in matched pairs!"
+    },
+    {
+      "id": "phys_08",
+      "type": "multiple_choice",
+      "chapter": "Chapter 6: Newton's Third Law",
+      "question": "How does a rocket propel itself forward in the vacuum of deep space where there is no air to push against?",
+      "options": [
+        "The rocket engine pushes exhaust gases backward, so by Newton's Third Law, the exhaust gases push the rocket forward",
+        "It pulls on invisible cosmic magnetic lines",
+        "It bounces radio waves off distant stars",
+        "Rockets actually cannot accelerate in the vacuum of space"
+      ],
+      "answerIndex": 0,
+      "hint": "Newton's Third Law applies directly between the rocket and its own high-speed exhaust gas.",
+      "explanation": "Rockets do not push against the surrounding air! The rocket exerts a force pushing high-velocity exhaust gas backward; the reaction force of the gas pushes the rocket forward."
+    },
+    {
+      "id": "phys_09",
+      "type": "short_answer",
+      "chapter": "Chapter 8: Momentum",
+      "question": "Momentum is defined as the product of an object's mass and its _______.",
+      "acceptedAnswers": ["velocity", "speed"],
+      "hint": "p = m * v. A heavy freight train has huge momentum even at low speed!",
+      "explanation": "Momentum (p) = mass × velocity. In any closed system with no outside forces, total momentum is always conserved!"
+    },
+    {
+      "id": "phys_10",
+      "type": "multiple_choice",
+      "chapter": "Chapter 9: Energy",
+      "question": "A roller coaster car is pulled to the very peak of the highest hill. At this peak point, what type of energy is at its maximum?",
+      "options": [
+        "Gravitational Potential Energy",
+        "Kinetic Energy",
+        "Thermal Friction Energy",
+        "Electrical Current Energy"
+      ],
+      "answerIndex": 0,
+      "hint": "Energy of position vs. energy of motion.",
+      "explanation": "At the top of the track, the coaster has maximum Gravitational Potential Energy (PE = mgh). As it plunges down, this converts into Kinetic Energy (motion energy, 1/2 mv²)!"
+    },
+    {
+      "id": "phys_11",
+      "type": "short_answer",
+      "chapter": "Chapter 12: Electric Charge",
+      "question": "In an atom, the positively charged particles in the nucleus are protons, while the tiny negatively charged particles orbiting the nucleus are _______.",
+      "acceptedAnswers": ["electrons", "electron"],
+      "hint": "Electricity gets its name from this subatomic particle!",
+      "explanation": "Electrons carry negative electric charge (-e). When electrons flow through a conductive wire, they create an electric current!"
+    },
+    {
+      "id": "phys_12",
+      "type": "multiple_choice",
+      "chapter": "Chapter 12: Electric Charge",
+      "question": "Coulomb's Law describes the electrostatic force between two charges. What happens to the force if two positive charges are brought twice as close together?",
+      "options": [
+        "The repulsive force becomes 4 times stronger",
+        "The force is cut in half",
+        "The charges suddenly attract each other",
+        "The force does not change"
+      ],
+      "answerIndex": 0,
+      "hint": "Coulomb's Law is an inverse-square law: F is proportional to 1 / (distance squared).",
+      "explanation": "Like gravity, electrostatic force obeys an inverse-square law: F = k * (q1 * q2) / r². Halving the distance r increases the repulsive force by a factor of 2² = 4!"
+    },
+    {
+      "id": "phys_13",
+      "type": "short_answer",
+      "chapter": "Chapter 15: Electric Currents",
+      "question": "In Ohm's Law (V = I * R), the letter 'R' stands for _______.",
+      "acceptedAnswers": ["resistance", "resistor", "electrical resistance"],
+      "hint": "It measures how much a material opposes the flow of electric current, measured in Ohms (Ω).",
+      "explanation": "R stands for Resistance, measured in Ohms (Ω). A thin wire or poor conductor has high resistance, restricting current flow."
+    },
+    {
+      "id": "phys_14",
+      "type": "multiple_choice",
+      "chapter": "Chapter 17: Magnetism",
+      "question": "In 1820, Danish scientist Hans Christian Oersted made a shocking accidental discovery during a lecture. What did he discover?",
+      "options": [
+        "An electric current running through a wire makes a nearby magnetic compass needle deflect",
+        "Magnets can produce sound waves in pure water",
+        "Iron is not attracted to magnetic rocks",
+        "Electricity travels only in circles"
+      ],
+      "answerIndex": 0,
+      "hint": "He found the first direct connection between electricity and magnetism!",
+      "explanation": "Oersted discovered electromagnetism: moving electric charges (currents) generate a magnetic field around the wire, which moves a compass needle!"
+    },
+    {
+      "id": "phys_15",
+      "type": "short_answer",
+      "chapter": "Chapter 23: Maxwell & Light",
+      "question": "James Clerk Maxwell showed that oscillating electric and magnetic fields travel through space at the speed of _______.",
+      "acceptedAnswers": ["light", "the speed of light"],
+      "hint": "About 300,000 kilometers per second (186,000 miles per second)!",
+      "explanation": "Maxwell discovered that light is an electromagnetic wave! Radio waves, microwaves, visible light, and X-rays are all electromagnetic waves traveling at c = 300,000 km/s."
+    }
+  ]
+}
