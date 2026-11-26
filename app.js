@@ -197,11 +197,18 @@
   // ================= 4. STRING NORMALIZATION FOR SHORT ANSWER =================
   function normalizeAnswer(str) {
     if (!str) return '';
+    const superMap = {
+      '⁰': '^0', '¹': '^1', '²': '^2', '³': '^3', '⁴': '^4',
+      '⁵': '^5', '⁶': '^6', '⁷': '^7', '⁸': '^8', '⁹': '^9', '⁻': '^-'
+    };
     let s = str.trim().toLowerCase();
+    // Normalize unicode minus and superscripts (e.g. m/s² -> m/s^2)
+    s = s.replace(/[−–]/g, '-');
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, ch => superMap[ch] || ch);
     // Remove leading articles like 'the', 'a', 'an'
     s = s.replace(/^(the|a|an)\s+/, '');
-    // Remove punctuation and extra whitespace
-    s = s.replace(/[^\w\s]/g, '');
+    // Preserve letters, digits, whitespace, '-', and '^'
+    s = s.replace(/[^\w\s^-]/g, ' ');
     return s.replace(/\s+/g, ' ').trim();
   }
 

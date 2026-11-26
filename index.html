@@ -139,9 +139,14 @@
 
           <!-- Hint Trigger -->
           <div class="hint-container">
-            <button id="hintToggleBtn" class="hint-btn">
-              <span>💡</span> Need a hint?
-            </button>
+            <div class="hint-actions">
+              <button id="hintToggleBtn" class="hint-btn">
+                <span>💡</span> Need a hint?
+              </button>
+              <button id="chatgptExplainBtn" class="chatgpt-inline-btn" type="button">
+                <span>🤖</span> Have ChatGPT explain this problem more fully
+              </button>
+            </div>
             <div id="hintContent" class="hint-content hidden">
               <p id="hintText"></p>
             </div>
@@ -166,7 +171,7 @@
                 Submit
               </button>
             </div>
-            <p class="input-help">Spelling tip: Don't worry about capitalization or extra words like 'a' or 'the'.</p>
+            <p class="input-help">Tip: Capitalization and extra words like 'a' or 'the' don't matter. Use ^ for powers (e.g. m/s^2).</p>
           </div>
 
           <!-- Feedback & Explanation Card (Appears after answering) -->
@@ -177,9 +182,6 @@
             </div>
             <p class="feedback-explanation" id="feedbackExplanation"></p>
             <div class="feedback-actions">
-              <button id="chatgptExplainBtn" class="btn btn-secondary chatgpt-btn" type="button">
-                🤖 Have ChatGPT explain this problem more fully
-              </button>
               <button id="nextQuestionBtn" class="btn btn-primary btn-lg">
                 Next Question →
               </button>
