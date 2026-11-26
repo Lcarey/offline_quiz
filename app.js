@@ -292,7 +292,22 @@
     fileDropzone: document.getElementById('fileDropzone'),
     quizFileInput: document.getElementById('quizFileInput'),
     pasteJsonInput: document.getElementById('pasteJsonInput'),
-    importPasteBtn: document.getElementById('importPasteBtn')
+    importPasteBtn: document.getElementById('importPasteBtn'),
+
+    // Bug Report Modal
+    reportBugBtn: document.getElementById('reportBugBtn'),
+    bugReportModal: document.getElementById('bugReportModal'),
+    closeBugModalBtn: document.getElementById('closeBugModalBtn'),
+    cancelBugModalBtn: document.getElementById('cancelBugModalBtn'),
+    bugQuestionPreview: document.getElementById('bugQuestionPreview'),
+    bugProblemInput: document.getElementById('bugProblemInput'),
+    bugSolutionInput: document.getElementById('bugSolutionInput'),
+    ghTokenInput: document.getElementById('ghTokenInput'),
+    saveGhTokenBtn: document.getElementById('saveGhTokenBtn'),
+    ghTokenStatus: document.getElementById('ghTokenStatus'),
+    submitBugReportBtn: document.getElementById('submitBugReportBtn'),
+    pendingReportsBtn: document.getElementById('pendingReportsBtn'),
+    pendingReportsCount: document.getElementById('pendingReportsCount')
   };
 
   // ================= 6. NAVIGATION & VIEWS =================
@@ -896,6 +911,259 @@
     // First user gesture to initialize Web Audio
     document.addEventListener('touchstart', initAudio, { once: true });
     document.addEventListener('click', initAudio, { once: true });
+
+    // Bug Report Modal & Offline Queue
+    if (DOM.reportBugBtn) {
+      DOM.reportBugBtn.addEventListener('click', () => {
+        Sound.click();
+        openBugReportModal();
+      });
+    }
+    if (DOM.closeBugModalBtn) {
+      DOM.closeBugModalBtn.addEventListener('click', () => DOM.bugReportModal.classList.add('hidden'));
+    }
+    if (DOM.cancelBugModalBtn) {
+      DOM.cancelBugModalBtn.addEventListener('click', () => DOM.bugReportModal.classList.add('hidden'));
+    }
+    if (DOM.saveGhTokenBtn) {
+      DOM.saveGhTokenBtn.addEventListener('click', saveGhToken);
+    }
+    if (DOM.submitBugReportBtn) {
+      DOM.submitBugReportBtn.addEventListener('click', submitBugReport);
+    }
+    if (DOM.pendingReportsBtn) {
+      DOM.pendingReportsBtn.addEventListener('click', syncPendingBugReports);
+    }
+    window.addEventListener('online', () => {
+      updatePendingReportsUI();
+      if (getGhToken() && getBugQueue().length > 0) {
+        syncPendingBugReports();
+      }
+    });
+  }
+
+  // ================= 11.5 BUG REPORT -> GITHUB ISSUE =================
+  const GITHUB_REPO = 'Lcarey/offline_quiz';
+
+  function getGhToken() {
+    return localStorage.getItem('sciquiz_gh_token') || '';
+  }
+
+  function getBugQueue() {
+    try {
+      return JSON.parse(localStorage.getItem('sciquiz_bug_queue') || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function setBugQueue(queue) {
+    localStorage.setItem('sciquiz_bug_queue', JSON.stringify(queue));
+    updatePendingReportsUI();
+  }
+
+  function updatePendingReportsUI() {
+    if (!DOM.pendingReportsBtn || !DOM.pendingReportsCount) return;
+    const count = getBugQueue().length;
+    DOM.pendingReportsCount.textContent = count;
+    if (count > 0) {
+      DOM.pendingReportsBtn.classList.remove('hidden');
+    } else {
+      DOM.pendingReportsBtn.classList.add('hidden');
+    }
+  }
+
+  function updateTokenStatusUI() {
+    if (!DOM.ghTokenStatus) return;
+    const hasToken = Boolean(getGhToken());
+    DOM.ghTokenStatus.textContent = hasToken
+      ? '✅ Token saved on this device (issues will be created directly via GitHub API).'
+      : 'No token saved (will open a pre-filled GitHub Issue page when online).';
+  }
+
+  function saveGhToken() {
+    const val = (DOM.ghTokenInput.value || '').trim();
+    if (val) {
+      localStorage.setItem('sciquiz_gh_token', val);
+      DOM.ghTokenInput.value = '';
+    } else {
+      localStorage.removeItem('sciquiz_gh_token');
+    }
+    updateTokenStatusUI();
+  }
+
+  function openBugReportModal() {
+    if (!STATE.currentQuiz) return;
+    const q = STATE.currentQuiz.questions[STATE.currentQuestionIndex];
+    if (!q) return;
+
+    DOM.bugQuestionPreview.innerHTML = '';
+    const metaLine = document.createElement('div');
+    const strongMeta = document.createElement('strong');
+    strongMeta.textContent = `${STATE.currentQuiz.title || STATE.currentQuiz.id} — ${q.chapter || 'General'} (${q.id || `Q${STATE.currentQuestionIndex + 1}`})`;
+    metaLine.appendChild(strongMeta);
+
+    const qLine = document.createElement('div');
+    qLine.style.marginTop = '4px';
+    qLine.textContent = q.question;
+
+    DOM.bugQuestionPreview.appendChild(metaLine);
+    DOM.bugQuestionPreview.appendChild(qLine);
+
+    DOM.bugProblemInput.value = '';
+    DOM.bugSolutionInput.value = '';
+    updateTokenStatusUI();
+    DOM.bugReportModal.classList.remove('hidden');
+    setTimeout(() => DOM.bugProblemInput.focus(), 100);
+  }
+
+  function buildBugIssuePayload(problemText, solutionText) {
+    const quiz = STATE.currentQuiz;
+    const q = quiz.questions[STATE.currentQuestionIndex];
+    const bookId = (quiz.id || 'unknown').split('::')[0];
+    const qId = q.id || `index_${STATE.currentQuestionIndex}`;
+    const shortQ = (q.question || '').slice(0, 60).replace(/\s+/g, ' ').trim();
+
+    const title = `[Quiz Bug] ${bookId}/${qId}: ${shortQ}${q.question && q.question.length > 60 ? '...' : ''}`;
+
+    let answerDetails = '';
+    if (q.type === 'multiple_choice' && Array.isArray(q.options)) {
+      const opts = q.options.map((opt, idx) => `- [${idx === q.answerIndex ? 'x' : ' '}] (${idx}) ${opt}`).join('\n');
+      answerDetails = `**Options (answerIndex: ${q.answerIndex}):**\n${opts}`;
+    } else {
+      answerDetails = `**Accepted Answers:** ${JSON.stringify(q.acceptedAnswers || [])}`;
+    }
+
+    const body = [
+      '## Quiz Question Context',
+      `- **Book / Quiz ID:** \`${bookId}\` (${quiz.title || ''})`,
+      `- **Chapter:** ${q.chapter || 'N/A'}`,
+      `- **Question ID:** \`${qId}\` (Question ${STATE.currentQuestionIndex + 1} of ${quiz.questions.length})`,
+      `- **Type:** \`${q.type}\``,
+      '',
+      `**Question:**`,
+      `> ${q.question}`,
+      '',
+      answerDetails,
+      '',
+      q.hint ? `**Hint:** ${q.hint}` : '',
+      q.explanation ? `**Explanation:** ${q.explanation}` : '',
+      '',
+      '---',
+      '',
+      '## What is the problem?',
+      problemText,
+      '',
+      '## Suggested solution',
+      solutionText || '_No suggested solution provided._'
+    ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
+
+    return { title, body, labels: ['bug'] };
+  }
+
+  async function postIssueToGitHub(payload, token) {
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/issues`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.message || `GitHub API returned ${res.status}`);
+    }
+    return await res.json();
+  }
+
+  function openPrefilledGitHubIssue(payload) {
+    const url = `https://github.com/${GITHUB_REPO}/issues/new?title=${encodeURIComponent(payload.title)}&body=${encodeURIComponent(payload.body)}&labels=bug`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  async function submitBugReport() {
+    const problemText = (DOM.bugProblemInput.value || '').trim();
+    const solutionText = (DOM.bugSolutionInput.value || '').trim();
+    if (!problemText) {
+      alert('Please describe what the problem is before submitting.');
+      DOM.bugProblemInput.focus();
+      return;
+    }
+
+    const payload = buildBugIssuePayload(problemText, solutionText);
+    const token = getGhToken();
+
+    if (!navigator.onLine) {
+      const queue = getBugQueue();
+      queue.push(payload);
+      setBugQueue(queue);
+      DOM.bugReportModal.classList.add('hidden');
+      alert('You are currently offline. Bug report saved locally—tap "Sync Bug Reports" on the home screen when back online!');
+      return;
+    }
+
+    if (token) {
+      DOM.submitBugReportBtn.disabled = true;
+      DOM.submitBugReportBtn.textContent = 'Creating Issue...';
+      try {
+        const issue = await postIssueToGitHub(payload, token);
+        DOM.bugReportModal.classList.add('hidden');
+        alert(`GitHub Issue #${issue.number} created!`);
+      } catch (err) {
+        if (!navigator.onLine || err.name === 'TypeError') {
+          const queue = getBugQueue();
+          queue.push(payload);
+          setBugQueue(queue);
+          DOM.bugReportModal.classList.add('hidden');
+          alert('Could not reach GitHub. Bug report queued locally to sync when back online.');
+        } else {
+          alert(`GitHub API error: ${err.message}`);
+        }
+      } finally {
+        DOM.submitBugReportBtn.disabled = false;
+        DOM.submitBugReportBtn.textContent = 'Create GitHub Issue';
+      }
+    } else {
+      openPrefilledGitHubIssue(payload);
+      DOM.bugReportModal.classList.add('hidden');
+    }
+  }
+
+  async function syncPendingBugReports() {
+    const queue = getBugQueue();
+    if (queue.length === 0) return;
+    if (!navigator.onLine) {
+      alert('Still offline—connect to Wi-Fi to sync pending bug reports.');
+      return;
+    }
+
+    const token = getGhToken();
+    if (!token) {
+      const nextReport = queue.shift();
+      setBugQueue(queue);
+      openPrefilledGitHubIssue(nextReport);
+      return;
+    }
+
+    const remaining = [];
+    let createdCount = 0;
+    for (const payload of queue) {
+      try {
+        await postIssueToGitHub(payload, token);
+        createdCount++;
+      } catch (err) {
+        remaining.push(payload);
+      }
+    }
+    setBugQueue(remaining);
+    if (createdCount > 0) {
+      alert(`Synced ${createdCount} bug report(s) to GitHub!`);
+    }
+    if (remaining.length > 0) {
+      alert(`${remaining.length} report(s) could not be synced yet.`);
+    }
   }
 
   // ================= 12. SERVICE WORKER REGISTRATION =================
@@ -941,6 +1209,7 @@
   function init() {
     Confetti.init();
     setupEvents();
+    updatePendingReportsUI();
     loadQuizzes();
     registerServiceWorker();
   }

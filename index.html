@@ -69,6 +69,9 @@
           <button id="openImportModalBtn" class="btn btn-secondary">
             <span>➕</span> Add or Import New Quiz
           </button>
+          <button id="pendingReportsBtn" class="btn btn-secondary hidden">
+            <span>🚩</span> Sync Bug Reports (<span id="pendingReportsCount">0</span>)
+          </button>
         </div>
       </section>
 
@@ -125,6 +128,9 @@
           <div class="question-meta">
             <span class="badge" id="chapterBadge">Chapter 1</span>
             <span class="badge badge-subtle" id="qTypeBadge">Multiple Choice</span>
+            <button id="reportBugBtn" class="report-bug-btn" type="button" title="Report a problem with this question or answer">
+              🚩 Report Bug
+            </button>
           </div>
 
           <h2 class="question-text" id="questionText">
@@ -334,6 +340,45 @@
   ]
 }</code></pre>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: REPORT BUG ================= -->
+  <div id="bugReportModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2>🚩 Report Question / Answer Bug</h2>
+        <button class="modal-close-btn" id="closeBugModalBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="bugQuestionPreview" class="bug-question-preview"></div>
+
+        <div class="form-group">
+          <label for="bugProblemInput" class="form-label">What is the problem?</label>
+          <textarea id="bugProblemInput" class="code-textarea bug-textarea" placeholder="Describe what is wrong with the question, options, or answer..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="bugSolutionInput" class="form-label">Suggested solution</label>
+          <textarea id="bugSolutionInput" class="code-textarea bug-textarea" placeholder="What should the corrected question, answer, or explanation be?"></textarea>
+        </div>
+
+        <details class="bug-token-details">
+          <summary>⚙️ Direct GitHub Auto-Submit (Optional)</summary>
+          <p class="input-help">
+            Save a fine-grained GitHub token (with <strong>Issues: Read &amp; write</strong> on <code>Lcarey/offline_quiz</code>) in this device's localStorage to create issues in one tap without opening GitHub. Without a token, submitting opens a pre-filled GitHub Issue page (or queues it if offline).
+          </p>
+          <div class="input-row" style="margin-top: 8px;">
+            <input type="password" id="ghTokenInput" class="bug-token-input" placeholder="github_pat_... (stored only on this device)" autocomplete="off" />
+            <button id="saveGhTokenBtn" class="btn btn-sm btn-secondary" type="button">Save Token</button>
+          </div>
+          <p id="ghTokenStatus" class="input-help"></p>
+        </details>
+      </div>
+      <div class="modal-footer" style="gap: 10px;">
+        <button class="btn btn-outline" id="cancelBugModalBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="submitBugReportBtn" type="button">Create GitHub Issue</button>
       </div>
     </div>
   </div>
