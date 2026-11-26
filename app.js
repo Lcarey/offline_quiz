@@ -260,6 +260,7 @@
     feedbackIcon: document.getElementById('feedbackIcon'),
     feedbackTitle: document.getElementById('feedbackTitle'),
     feedbackExplanation: document.getElementById('feedbackExplanation'),
+    chatgptExplainBtn: document.getElementById('chatgptExplainBtn'),
     nextQuestionBtn: document.getElementById('nextQuestionBtn'),
 
     // Results View elements
@@ -831,8 +832,14 @@
       }
     });
 
-    // Next button
+    // Next button & ChatGPT Explain button
     DOM.nextQuestionBtn.addEventListener('click', nextQuestion);
+    if (DOM.chatgptExplainBtn) {
+      DOM.chatgptExplainBtn.addEventListener('click', () => {
+        Sound.click();
+        openChatGPTExplanation();
+      });
+    }
 
     // Results Actions
     DOM.retryQuizBtn.addEventListener('click', () => {
@@ -1164,6 +1171,44 @@
     if (remaining.length > 0) {
       alert(`${remaining.length} report(s) could not be synced yet.`);
     }
+  }
+
+  function openChatGPTExplanation() {
+    if (!STATE.currentQuiz) return;
+    const q = STATE.currentQuiz.questions[STATE.currentQuestionIndex];
+    if (!q) return;
+
+    if (!navigator.onLine) {
+      alert('You are currently offline—connect to Wi-Fi to open ChatGPT.');
+      return;
+    }
+
+    const lines = [
+      `I'm studying "${STATE.currentQuiz.title || STATE.currentQuiz.id}"${q.chapter ? ` (${q.chapter})` : ''}.`,
+      `Please explain this science question and its answer clearly and thoroughly, including why the answer is right and any helpful intuition or examples:`,
+      '',
+      `Question: ${q.question}`
+    ];
+
+    if (q.type === 'multiple_choice' && Array.isArray(q.options)) {
+      lines.push('Options:');
+      q.options.forEach((opt, idx) => {
+        lines.push(`- ${opt}`);
+      });
+      if (typeof q.answerIndex === 'number' && q.options[q.answerIndex]) {
+        lines.push(`Correct Answer: ${q.options[q.answerIndex]}`);
+      }
+    } else if (Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length > 0) {
+      lines.push(`Correct Answer: ${q.acceptedAnswers[0]}`);
+    }
+
+    if (q.explanation) {
+      lines.push(`Brief Explanation: ${q.explanation}`);
+    }
+
+    const prompt = lines.join('\n');
+    const url = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+    window.open(url, '_blank', 'noopener');
   }
 
   // ================= 12. SERVICE WORKER REGISTRATION =================

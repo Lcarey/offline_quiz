@@ -36,7 +36,13 @@
   -webkit-user-select: none;
 }
 
-input, textarea {
+input, textarea,
+.question-text,
+.option-text,
+.feedback-explanation,
+.hint-content,
+.mistake-item,
+.bug-question-preview {
   user-select: text;
   -webkit-user-select: text;
 }
@@ -802,7 +808,15 @@ body {
 
 .feedback-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chatgpt-btn {
+  font-size: 0.92rem;
+  padding: 12px 18px;
 }
 
 /* ================= VIEW 3: RESULTS ================= */
