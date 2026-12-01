@@ -9,8 +9,34 @@
       "author": "Larry Gonick & Art Huffman",
       "icon": "⚡",
       "color": "#3B82F6",
-      "questionCount": 15,
-      "book": "The cartoon guide to physics by Huffman, Art Gonick, Larry"
+      "questionCount": 360,
+      "book": "The cartoon guide to physics by Huffman, Art Gonick, Larry",
+      "chapters": [
+        "Chapter 1: Motion",
+        "Chapter 2: The Apple and the Moon",
+        "Chapter 3: Projectiles",
+        "Chapter 4: Satellite Motion and Weightlessness",
+        "Chapter 5: Other Orbits",
+        "Chapter 6: Newton’s Third Law",
+        "Chapter 7: More About Forces",
+        "Chapter 8: Momentum and Impulse",
+        "Chapter 9: Energy",
+        "Chapter 10: Collisions",
+        "Chapter 11: Rotation",
+        "Chapter 12: Charge",
+        "Chapter 13: Electric Fields",
+        "Chapter 14: Capacitors",
+        "Chapter 15: Electric Currents",
+        "Chapter 16: Series and Parallel",
+        "Chapter 17: Magnetic Fields",
+        "Chapter 18: Permanent Magnets",
+        "Chapter 19: Faraday Induction",
+        "Chapter 20: Relativity",
+        "Chapter 21: Inductors",
+        "Chapter 22: AC and DC",
+        "Chapter 23: Maxwell’s Equations and Light",
+        "Chapter 24: Quantum Electrodynamics"
+      ]
     },
     {
       "id": "genetics",
@@ -20,8 +46,23 @@
       "author": "Larry Gonick & Mark Wheelis",
       "icon": "🧬",
       "color": "#10B981",
-      "questionCount": 15,
-      "book": "The cartoon guide to genetics by Larry Gonick & Mark Wheelis"
+      "questionCount": 195,
+      "book": "The cartoon guide to genetics by Larry Gonick & Mark Wheelis",
+      "chapters": [
+        "Chapter 1: Early Ideas About Heredity",
+        "Chapter 2: Mendel's Garden and Selective Breeding",
+        "Chapter 3: Dominance, Segregation and Independent Assortment",
+        "Chapter 4: Cells, Chromosomes and Mitosis",
+        "Chapter 5: Meiosis and Chromosome Inheritance",
+        "Chapter 6: Linkage, Crossing Over and Sex-Linked Inheritance",
+        "Chapter 7: Cell Chemistry, Enzymes and the Discovery of DNA",
+        "Chapter 8: DNA and the Double Helix",
+        "Chapter 9: Base Pairing and DNA Replication",
+        "Chapter 10: Transcription, RNA and the Genetic Code",
+        "Chapter 11: Translation and Gene Expression",
+        "Chapter 12: Mutations and Gene Regulation",
+        "Chapter 13: Genetic Engineering and Its Implications"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # SciQuiz — Offline iPad PWA & Quiz Framework
 
-A 100% offline-ready Progressive Web App (PWA) quiz application designed specifically for iPadOS, built for children and students to learn from science books and arbitrary study materials without needing Apple TestFlight, App Store approvals, or an internet connection.
+SciQuiz is hosted on GitHub Pages. Open it once online to download the two science books, then use it on the same device offline. [Open SciQuiz](https://lcarey.github.io/offline_quiz/)
 
 ---
 
@@ -22,15 +22,18 @@ offline_quiz/
 ├── index.html                 # Main PWA application
 ├── style.css                  # iPad-optimized touch UI & responsive design
 ├── app.js                     # Quiz engine, offline Web Audio, canvas confetti, local storage
+├── quiz-rules.js              # Browser grading and import validation
+├── diagrams/                 # Offline quiz illustrations
 ├── manifest.json              # PWA manifest (display: standalone, theme colors, icons)
 ├── sw.js                      # Service Worker caching all assets for offline execution
-├── serve.py                   # Local Wi-Fi launcher showing your iPad installation link
+├── serve.py                   # Development server for local previews
 ├── icons/
 │   ├── icon-192.png           # PWA icon (192x192)
 │   ├── icon-512.png           # PWA icon (512x512)
 │   └── apple-touch-icon.png   # iOS home screen icon (180x180)
 ├── quizzes/
 │   ├── index.json             # Quiz registry catalog
+│   ├── units.json             # Shared units for browser and CLI grading
 │   ├── schema.json            # JSON schema definition for all quizzes
 │   ├── physics.json           # Comprehensive quiz: The Cartoon Guide to Physics
 │   └── genetics.json          # Comprehensive quiz: The Cartoon Guide to Genetics
@@ -46,32 +49,11 @@ offline_quiz/
 
 ## 🚀 How to Install on your Son's iPad (Step-by-Step)
 
-### Step 1: Start the Local Server on your Mac
-In your terminal, run:
-```bash
-python3 serve.py
-```
-This prints the exact local IP URL, for example:
-```
-👉  http://192.168.1.45:8080/
-```
+1. Open [SciQuiz on GitHub Pages](https://lcarey.github.io/offline_quiz/) in iPad Safari while connected to the internet.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Open the Home Screen app while online and wait for **Offline Ready**. Turn on Airplane Mode and open either book to check the installation.
 
-### Step 2: Open Safari on the iPad
-1. Connect the iPad to the **same home Wi-Fi network** as your Mac.
-2. Open **Safari** on the iPad.
-3. Type the URL printed by `serve.py` (e.g., `http://192.168.1.45:8080/`).
-
-### Step 3: Add to Home Screen
-1. In Safari, tap the **Share** button (the square with an arrow pointing upward ⬆️).
-2. Scroll down and tap **"Add to Home Screen"**.
-3. Tap **"Add"** in the top-right corner.
-
-### Step 4: Done! Test 100% Offline
-- You will now see the colorful **SciQuiz** icon on your son's iPad home screen.
-- Tap it to launch: it opens full-screen like a native app.
-- Turn on **Airplane Mode** on the iPad: the app, questions, hints, audio chimes, scoring, and confetti work completely offline!
-
-> **Alternative Free Hosting**: If you don't want to run a local server each time you install on a new device, you can drag and drop this folder to [Cloudflare Pages](https://pages.cloudflare.com/) or [GitHub Pages](https://pages.github.com/) to get a permanent `https://your-name.github.io/offline_quiz` link.
+For local development, run `python3 serve.py` and open `http://localhost:8080/` on the same computer. A plain HTTP LAN address provides an online preview. Use the hosted HTTPS link for iPad installation.
 
 ---
 
@@ -80,7 +62,7 @@ This prints the exact local IP URL, for example:
 Two comprehensive, age-appropriate quizzes are pre-loaded in the app, directly based on the books in `books/`:
 
 ### 1. *The Cartoon Guide to Physics* (by Larry Gonick & Art Huffman)
-- **15 Questions** (8 Multiple Choice, 7 Fill-in-the-Blank)
+- **360 questions across 24 chapters** (260 multiple choice and 100 short answer)
 - **Topics**:
   - Galileo's inclined planes and "diluting gravity"
   - Inertia and Newton's First Law
@@ -97,7 +79,7 @@ Two comprehensive, age-appropriate quizzes are pre-loaded in the app, directly b
   - Maxwell's electromagnetic wave theory of light
 
 ### 2. *The Cartoon Guide to Genetics* (by Larry Gonick & Mark Wheelis)
-- **15 Questions** (8 Multiple Choice, 7 Fill-in-the-Blank)
+- **195 questions across 13 chapters** (121 multiple choice and 74 short answer)
 - **Topics**:
   - Gregor Mendel's monastery garden and pea plants (*Pisum sativum*)
   - Dominant vs. Recessive traits
@@ -119,15 +101,14 @@ Two comprehensive, age-appropriate quizzes are pre-loaded in the app, directly b
 ## 🛠️ The Quiz Framework: Adding Quizzes from Any Book
 
 The framework supports two core question types:
-1. `multiple_choice`: 4 options, `answerIndex` (0 to 3), hint, and explanation.
-2. `short_answer`: Fill-in-the-blank question with `acceptedAnswers` array, hint, and explanation.
+1. `multiple_choice` uses at least two choices and a zero-based `answerIndex`.
+2. `short_answer` uses a nonempty `acceptedAnswers` list. Every question has a unique string `id`, a prompt, and an offline `explanation`. Use a hint to suggest a reasoning step before revealing the solution.
 
-### Intelligent Matching
-The engine uses fuzzy normalization on student responses:
-- **Case-insensitive**: `Inertia` == `inertia`
-- **Article removal**: `the speed of light` == `speed of light` == `light`
-- **Punctuation removal**: `G-G-T-A-C` == `GGTAC`
-- **Trimmed spacing**: handles accidental trailing spaces from iPad on-screen keyboards.
+### Grading and illustrations
+
+Word answers use case-insensitive matching and ignore leading articles. Add `"matchMode": "caseSensitive"` when capitalization conveys meaning, such as `aa` in a pea cross. Use `"matchMode": "quantity"` for signed measurements and case-sensitive unit symbols. Decimal forms and superscript powers are normalized. The shared `quizzes/units.json` table converts compatible units. For example, `6 m/s`, `600 cm/s`, and `21.6 km/h` all match a key of `6 m/s`. List additional accepted spellings in `acceptedAnswers`. Include a bare number when the prompt supplies the unit and you want to accept it.
+
+Set `diagram` to `electric-field` or `pea-cross` to show a bundled illustration with a text description. To respond to a particular misconception, attach a `followUps` array to a multiple-choice question. Each entry specifies the zero-based wrong `choice`, targeted `feedback`, and the `questionId` of another multiple-choice item in the same book. An optional `reflection` asks the learner to explain their reasoning before uncovering the worked answer. Follow-ups are unscored. See `phys_29` and `gen_52` for examples.
 
 ---
 
@@ -162,9 +143,10 @@ Convert and register it into the app in one command:
 python3 tools/quiz_creator.py convert my_notes.md --register
 ```
 
-Validate all quizzes:
+Validate all quizzes and run the browser/CLI grading regression checks:
 ```bash
 python3 tools/quiz_creator.py validate-all
+node --test tests/quiz-rules.test.cjs
 ```
 
 Test a quiz interactively in the terminal:
@@ -216,7 +198,7 @@ Create a file `quizzes/my_quiz.json`:
   ]
 }
 ```
-Register it by adding an entry to `quizzes/index.json`.
+Register the book in `quizzes/index.json`, run `python3 tools/quiz_creator.py refresh-catalog`, and add its JSON path to the service worker precache so the book opens offline on first use.
 
 ---
 
@@ -224,6 +206,8 @@ Register it by adding an entry to `quizzes/index.json`.
 - **Big Touch Targets**: Designed for thumbs and fingers on 10.2", 10.9", 11", and 12.9" iPads.
 - **Immediate Feedback**: Instant visual confirmation and friendly explanations after every answer.
 - **Streak Counter**: Animated flame badge encourages streaks of correct answers.
-- **Review Missed Questions**: At the end of every quiz, students can review any questions they missed along with the correct answers and book references.
+- **Review Missed Questions**: After a quiz, compare your answers with the explanations and practice up to five missed questions. Misses are due again after one day. Later Quick Mix rounds prioritize up to three due items. Correct answers on due reviews move to three days, then seven days, then leave the review list.
 - **Audio Toggle**: Easy mute/unmute button in the top bar.
 - **Best Scores Saved**: Keeps track of highest score and completion date for every quiz.
+
+Quiz progress is saved on this device. Use **Save & exit** or the home button, then choose **Continue** to restore the order, position, typed answer, and feedback. Each book card shows completed and mastered chapters. A chapter is mastered at 80% or higher. Review rounds and optional follow-ups do not change chapter best scores.

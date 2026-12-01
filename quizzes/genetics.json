@@ -456,8 +456,15 @@
         "Only purple flowers grew, with no short plants ever again"
       ],
       "answerIndex": 0,
-      "hint": "The famous Mendelian 3:1 ratio!",
-      "explanation": "In the F2 generation, 75% were tall (TT or Tt) and 25% were short (tt). The recessive trait wasn't destroyed; it was just hidden!"
+      "hint": "Each tall F1 plant carries T and t. List the pairings its offspring could inherit. Which pairings would look tall?",
+      "explanation": "In the F2 generation, 75% were tall (TT or Tt) and 25% were short (tt). The recessive trait wasn't destroyed; it was just hidden!",
+      "followUps": [
+        {
+          "choice": 1,
+          "feedback": "A dominant trait can hide a recessive allele. The two alleles stay separate when the plant makes pollen or eggs. Try predicting which genotypes look alike.",
+          "questionId": "gen_48"
+        }
+      ]
     },
     {
       "id": "gen_04",
@@ -495,7 +502,8 @@
         "aa"
       ],
       "hint": "A true-breeding plant has two matching alleles.",
-      "explanation": "A short plant must carry two recessive a alleles in this simple model."
+      "explanation": "A short plant must carry two recessive a alleles in this simple model.",
+      "matchMode": "caseSensitive"
     },
     {
       "id": "gen_46",
@@ -540,7 +548,7 @@
       "id": "gen_49",
       "type": "multiple_choice",
       "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
-      "question": "An Aa pea self-fertilizes. What is the expected genotype ratio?",
+      "question": "Read the Punnett square for two Aa parents. Counting the four offspring boxes, what genotype ratio do you predict?",
       "options": [
         "1 AA : 1 Aa",
         "2 AA : 1 Aa : 1 aa",
@@ -549,7 +557,8 @@
       ],
       "answerIndex": 2,
       "hint": "List the four combinations of pollen and egg alleles.",
-      "explanation": "The four equally likely combinations are AA, Aa, aA and aa."
+      "explanation": "The four equally likely combinations are AA, Aa, aA and aa.",
+      "diagram": "pea-cross"
     },
     {
       "id": "gen_50",
@@ -585,7 +594,7 @@
       "id": "gen_52",
       "type": "multiple_choice",
       "chapter": "Chapter 3: Dominance, Segregation and Independent Assortment",
-      "question": "Among the tall offspring of an Aa × Aa cross, what fraction is expected to be true-breeding tall?",
+      "question": "Use the Punnett square. Among the tall offspring only, what fraction would be true-breeding tall?",
       "options": [
         "1/3",
         "3/4",
@@ -594,7 +603,15 @@
       ],
       "answerIndex": 0,
       "hint": "Exclude the short offspring before calculating the fraction.",
-      "explanation": "Among the three tall outcomes, only AA is true-breeding."
+      "explanation": "Among the three tall outcomes, only AA is true-breeding.",
+      "diagram": "pea-cross",
+      "followUps": [
+        {
+          "choice": 2,
+          "feedback": "One box out of four is AA. This question asks about the tall offspring only. First identify which genotypes belong in that group.",
+          "questionId": "gen_48"
+        }
+      ]
     },
     {
       "id": "gen_53",

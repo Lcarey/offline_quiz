@@ -46,7 +46,8 @@
         "6 m/s"
       ],
       "hint": "Distance divided by time.",
-      "explanation": "6 m/s = 120 m / 20 s."
+      "explanation": "6 m/s = 120 m / 20 s.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_18",
@@ -117,7 +118,8 @@
         "−4 m/s²"
       ],
       "hint": "Take forward as positive.",
-      "explanation": "a = (4 − 12)/2 = −4 m/s²."
+      "explanation": "a = (4 − 12)/2 = −4 m/s².",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_23",
@@ -176,7 +178,8 @@
         "nine times"
       ],
       "hint": "Distance is proportional to time squared.",
-      "explanation": "3² = 9."
+      "explanation": "3² = 9.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_27",
@@ -203,7 +206,8 @@
         "30 m/s"
       ],
       "hint": "Start at zero speed.",
-      "explanation": "v = gt = 30 m/s."
+      "explanation": "v = gt = 30 m/s.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_29",
@@ -217,8 +221,16 @@
         "Horizontal"
       ],
       "answerIndex": 2,
-      "hint": "Gravity has not switched off.",
-      "explanation": "Velocity is briefly zero, but acceleration is still downward."
+      "hint": "Compare the ball just before the top with the ball just after. What changes during that interval?",
+      "explanation": "Velocity is briefly zero, but acceleration is still downward.",
+      "followUps": [
+        {
+          "choice": 0,
+          "feedback": "A ball can stop for an instant while its velocity is changing. Compare the vertical velocity at that same instant.",
+          "questionId": "phys_47",
+          "reflection": "At the top of the toss, which quantity does gravity continue to change each second?"
+        }
+      ]
     },
     {
       "id": "phys_02",
@@ -300,7 +312,8 @@
         "12 newtons"
       ],
       "hint": "Multiply mass by acceleration.",
-      "explanation": "F = 4 × 3 = 12 N."
+      "explanation": "F = 4 × 3 = 12 N.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_32",
@@ -503,7 +516,8 @@
         "20 meters"
       ],
       "hint": "Use ½gt².",
-      "explanation": "½ × 10 × 2² = 20 m."
+      "explanation": "½ × 10 × 2² = 20 m.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_45",
@@ -517,7 +531,7 @@
         "Doubles"
       ],
       "answerIndex": 0,
-      "hint": "The starting vertical velocity is unchanged.",
+      "hint": "Compare the vertical motion of the two objects at the instant they are released.",
       "explanation": "Flight time is governed by vertical motion."
     },
     {
@@ -546,7 +560,7 @@
       ],
       "answerIndex": 3,
       "hint": "The ball changes from rising to falling.",
-      "explanation": "The vertical component passes through zero."
+      "explanation": "The vertical velocity passes through zero as the ball turns. Gravity changes that velocity downward by about 9.8 m/s each second."
     },
     {
       "id": "phys_48",
@@ -619,7 +633,8 @@
         "3 seconds"
       ],
       "hint": "Divide horizontal distance by horizontal speed.",
-      "explanation": "t = 15/5 = 3 s."
+      "explanation": "t = 15/5 = 3 s.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_53",
@@ -1377,7 +1392,8 @@
         "50 newtons"
       ],
       "hint": "Tension balances weight.",
-      "explanation": "T = mg = 50 N."
+      "explanation": "T = mg = 50 N.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_103",
@@ -1563,7 +1579,8 @@
         "−10 kg·m/s"
       ],
       "hint": "-5 m/s is its velocity.",
-      "explanation": "p = 2 × (−5) = −10 kg·m/s."
+      "explanation": "p = 2 × (−5) = −10 kg·m/s.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_115",
@@ -1603,7 +1620,8 @@
         "10 N·s"
       ],
       "hint": "Multiply force by time.",
-      "explanation": "20 × 0.5 = 10 N·s."
+      "explanation": "20 × 0.5 = 10 N·s.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_118",
@@ -1732,7 +1750,8 @@
         "0 kg·m/s"
       ],
       "hint": "Use the cart's velocity.",
-      "explanation": "p = 4 × 0 = 0."
+      "explanation": "p = 4 × 0 = 0.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_10",
@@ -1775,7 +1794,8 @@
         "J"
       ],
       "hint": "One newton-meter of work has this name.",
-      "explanation": "The joule is the unit of energy and work."
+      "explanation": "The joule is the unit of energy and work.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_129",
@@ -1848,7 +1868,8 @@
         "60 joules"
       ],
       "hint": "Use mgh.",
-      "explanation": "3 × 10 × 2 = 60 J."
+      "explanation": "3 × 10 × 2 = 60 J.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_134",
@@ -1945,7 +1966,8 @@
         "four times"
       ],
       "hint": "Hold speed fixed in ½mv².",
-      "explanation": "Kinetic energy is proportional to mass when speed is fixed."
+      "explanation": "Kinetic energy is proportional to mass when speed is fixed.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_141",
@@ -2162,7 +2184,8 @@
         "20 joules"
       ],
       "hint": "Elastic collisions preserve kinetic energy.",
-      "explanation": "Total KE remains 10 + 10 = 20 J."
+      "explanation": "Total KE remains 10 + 10 = 20 J.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_156",
@@ -2289,7 +2312,8 @@
         "4 revolutions per second"
       ],
       "hint": "Divide turns by seconds.",
-      "explanation": "12/3 = 4 revolutions per second."
+      "explanation": "12/3 = 4 revolutions per second.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_165",
@@ -2526,7 +2550,8 @@
         "C"
       ],
       "hint": "It is named after the scientist who measured electric forces.",
-      "explanation": "Charge is measured in coulombs."
+      "explanation": "Charge is measured in coulombs.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_180",
@@ -2686,7 +2711,8 @@
         "12 newtons"
       ],
       "hint": "Use F = qE.",
-      "explanation": "F = 3 × 4 = 12 N."
+      "explanation": "F = 3 × 4 = 12 N.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_191",
@@ -2729,7 +2755,8 @@
         "V"
       ],
       "hint": "One joule per coulomb.",
-      "explanation": "The volt is the SI unit of electric potential."
+      "explanation": "The volt is the SI unit of electric potential.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_194",
@@ -2765,16 +2792,17 @@
       "id": "phys_196",
       "type": "multiple_choice",
       "chapter": "Chapter 13: Electric Fields",
-      "question": "On an electric field diagram, closer-spaced lines generally indicate what?",
+      "question": "Compare regions A and B in the field-line diagram. Where is the electric field stronger, and what is your evidence?",
       "options": [
-        "A weaker electric field",
-        "A stronger electric field",
-        "Zero field",
-        "Negative voltage only"
+        "A, because the arrows are farther apart.",
+        "B, because more field lines cross the same width.",
+        "Both are equally strong because the arrows point right.",
+        "A, because fewer lines leave room for more force."
       ],
       "answerIndex": 1,
-      "hint": "Line density represents magnitude.",
-      "explanation": "Greater field-line density indicates stronger field in a conventional diagram."
+      "hint": "Imagine drawing the same vertical measuring stick through each region. What would you count?",
+      "explanation": "More field lines cross the same vertical distance in B. Line density represents field strength. The arrowheads show direction.",
+      "diagram": "electric-field"
     },
     {
       "id": "phys_197",
@@ -2802,7 +2830,8 @@
         "12 joules"
       ],
       "hint": "Multiply charge by potential difference.",
-      "explanation": "Magnitude = 4 × 3 = 12 J."
+      "explanation": "Magnitude = 4 × 3 = 12 J.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_199",
@@ -2856,7 +2885,8 @@
         "F"
       ],
       "hint": "Named after Michael Faraday.",
-      "explanation": "One farad equals one coulomb per volt."
+      "explanation": "One farad equals one coulomb per volt.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_203",
@@ -2884,7 +2914,8 @@
         "3 farads"
       ],
       "hint": "Divide Q by V.",
-      "explanation": "C = 12/4 = 3 F."
+      "explanation": "C = 12/4 = 3 F.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_205",
@@ -3003,7 +3034,8 @@
         "electron-volt"
       ],
       "hint": "Its name combines a particle and a potential unit.",
-      "explanation": "One electronvolt is the magnitude of elementary charge times one volt."
+      "explanation": "One electronvolt is the magnitude of elementary charge times one volt.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_213",
@@ -3102,7 +3134,8 @@
         "A"
       ],
       "hint": "One coulomb per second.",
-      "explanation": "The ampere measures charge flow rate."
+      "explanation": "The ampere measures charge flow rate.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_219",
@@ -3116,7 +3149,8 @@
         "4 amperes"
       ],
       "hint": "Divide charge by time.",
-      "explanation": "I = 12/3 = 4 A."
+      "explanation": "I = 12/3 = 4 A.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_220",
@@ -3159,7 +3193,8 @@
         "3 Ω"
       ],
       "hint": "Use R = V/I.",
-      "explanation": "R = 9/3 = 3 Ω."
+      "explanation": "R = 9/3 = 3 Ω.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_223",
@@ -3360,7 +3395,8 @@
         "4 amps"
       ],
       "hint": "Charge does not pile up at a steady junction.",
-      "explanation": "7 − 3 = 4 A."
+      "explanation": "7 − 3 = 4 A.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_237",
@@ -4231,7 +4267,8 @@
         "the speed of light"
       ],
       "hint": "It is approximately 300,000 km/s.",
-      "explanation": "The vacuum speed of light is invariant in special relativity."
+      "explanation": "The vacuum speed of light is invariant in special relativity.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_296",
@@ -4507,7 +4544,8 @@
         "H"
       ],
       "hint": "It is a named SI electrical unit.",
-      "explanation": "One henry produces one volt of emf for a current change of one ampere per second."
+      "explanation": "One henry produces one volt of emf for a current change of one ampere per second.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_315",
@@ -4572,7 +4610,8 @@
         "sixty"
       ],
       "hint": "Hertz means cycles per second.",
-      "explanation": "A frequency of 60 Hz means 60 full cycles each second."
+      "explanation": "A frequency of 60 Hz means 60 full cycles each second.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_320",
@@ -4771,7 +4810,8 @@
         "4 equations"
       ],
       "hint": "They summarize the classical electric and magnetic field laws.",
-      "explanation": "There are four Maxwell equations."
+      "explanation": "There are four Maxwell equations.",
+      "matchMode": "quantity"
     },
     {
       "id": "phys_333",
@@ -4932,7 +4972,7 @@
         "Visible light"
       ],
       "answerIndex": 2,
-      "hint": "Radio waves typically have lower frequency.",
+      "hint": "Use wave speed = frequency × wavelength. What must change when the wavelength gets longer?",
       "explanation": "At the same wave speed, lower frequency means longer wavelength."
     },
     {

@@ -1102,9 +1102,8 @@ body {
   display: block;
 }
 
-.file-input-hidden {
-  display: none;
-}
+.file-dropzone { display: block; }
+.file-dropzone:focus-within { outline: 3px solid #7dd3fc; }
 
 .code-textarea {
   width: 100%;
@@ -1220,3 +1219,24 @@ body {
     flex-direction: column;
   }
 }
+
+.header-left {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+}
+.chapter-card { font: inherit; text-align: left; color: inherit; }
+:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
+.resume-actions, .feedback-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.resume-actions:not(:empty) { margin: 12px 0 20px; }
+.quiz-card-footer { gap: 10px; flex-wrap: wrap; }
+.question-diagram { display: block; max-width: 100%; max-height: 220px; margin: 12px auto; border-radius: 10px; }
+.question-diagram.hidden { display: none; }
+.follow-up { padding: 16px 0; border-top: 1px solid var(--border-color); }
+.follow-up p { margin: 8px 0; }
+.feedback-explanation, .notice { white-space: pre-line; }
+.notice { padding: 12px; margin-bottom: 12px; color: #fde68a; }
+.guide-step a { color: #7dd3fc; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

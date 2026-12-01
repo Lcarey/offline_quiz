@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """
-Local Wi-Fi Server for iPad PWA Installation.
-
-Runs a local HTTP server with correct MIME types and shows the exact URL
-to type on your son's iPad Safari to install SciQuiz permanently offline.
+Development server for SciQuiz. The iPad installation is hosted on GitHub Pages.
 
 Usage:
   python3 serve.py [port]
@@ -85,23 +82,11 @@ def main():
     os.chdir(web_dir)
 
     ips = get_local_ips()
-    primary_ip = ips[0]
-
-    print("\n" + "="*65)
-    print("🚀 SciQuiz — Offline iPad PWA Server Running!")
-    print("="*65)
-    print(f"\n📡 Step 1: Make sure your son's iPad is on the SAME Wi-Fi network.")
-    print(f"🌐 Step 2: Open Safari on your son's iPad and go to:\n")
+    print("Install on iPad: https://lcarey.github.io/offline_quiz/")
+    print(f"Local development and offline testing: http://localhost:{port}/")
     for ip in ips:
-        print(f"      👉  http://{ip}:{port}/")
-    print(f"\n📲 Step 3: In Safari on the iPad:")
-    print(f"      1. Tap the Share button (square with arrow up ⬆️)")
-    print(f"      2. Scroll down and tap 'Add to Home Screen'")
-    print(f"      3. Tap 'Add' in the top-right corner")
-    print(f"\n✨ Step 4: SciQuiz is now installed!")
-    print(f"      You can turn ON Airplane mode on the iPad—it runs 100% offline.")
-    print("="*65)
-    print(f"Press Ctrl+C to stop the local server when done.\n")
+        print(f"LAN preview (online only): http://{ip}:{port}/")
+    print("Press Ctrl+C to stop.")
 
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(("", port), PWAHandler) as httpd:

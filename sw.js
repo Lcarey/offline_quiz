@@ -1,15 +1,19 @@
-const CACHE_NAME = 'sciquiz-cache-v1.3.0';
+const CACHE_NAME = 'sciquiz-cache-v1.4.0';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './quiz-rules.js',
+  './diagrams/electric-field.png',
+  './diagrams/pea-cross.png',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './quizzes/index.json',
+  './quizzes/units.json',
   './quizzes/physics.json',
   './quizzes/genetics.json',
   './quizzes/schema.json'
@@ -19,7 +23,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[ServiceWorker] Pre-caching offline assets');
-      return cache.addAll(PRECACHE_ASSETS);
+      return cache.addAll(PRECACHE_ASSETS.map(path => new Request(path, {cache: 'reload'})));
     }).then(() => self.skipWaiting())
   );
 });
@@ -29,7 +33,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((name) => {
-          if (name !== CACHE_NAME) {
+          if (name.startsWith('sciquiz-cache-') && name !== CACHE_NAME) {
             console.log('[ServiceWorker] Removing old cache:', name);
             return caches.delete(name);
           }

@@ -5,7 +5,7 @@
   <title>SciQuiz — Cartoon Science Offline Quiz</title>
   
   <!-- iPad and iOS PWA Meta Tags -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SciQuiz">
@@ -27,18 +27,18 @@
   <div id="appContainer">
     <!-- Top Global App Bar -->
     <header class="app-header">
-      <div class="header-left" id="headerHomeBtn" role="button" tabindex="0">
+      <button class="header-left" id="headerHomeBtn" aria-label="All books">
         <span class="logo-icon">🚀</span>
-        <div class="logo-text">
+        <span class="logo-text">
           <span class="logo-title">SciQuiz</span>
           <span class="logo-tag">Offline Explorer</span>
-        </div>
-      </div>
+        </span>
+      </button>
 
       <div class="header-right">
         <div class="status-pill" id="offlineStatusPill" title="Status of offline storage">
           <span class="status-dot"></span>
-          <span class="status-label">Offline Ready</span>
+          <span class="status-label">Preparing offline books</span>
         </div>
         <button id="soundToggleBtn" class="icon-btn" aria-label="Toggle Sound" title="Sound Effects">
           <span id="soundIcon">🔊</span>
@@ -51,6 +51,7 @@
 
     <!-- Main Dynamic View Container -->
     <main id="mainContent">
+      <p id="saveWarning" class="notice hidden" role="alert"></p>
 
       <!-- ================= VIEW 1: QUIZ HUB / SELECTION ================= -->
       <section id="viewHub" class="view-section active">
@@ -59,6 +60,7 @@
           <p class="hero-desc">Test your knowledge from Larry Gonick's classic Cartoon Guides! Works 100% offline anywhere on your iPad.</p>
         </div>
 
+        <div id="hubResume" class="resume-actions"></div>
         <!-- Quiz Cards Grid -->
         <div class="quiz-grid" id="quizGrid">
           <!-- Populated dynamically by app.js -->
@@ -82,7 +84,7 @@
             ← All Books
           </button>
           <button id="quickMixBtn" class="btn btn-sm btn-primary">
-            🎲 Quick Mix (15 Random)
+            Quick Mix
           </button>
         </div>
 
@@ -95,6 +97,7 @@
           </div>
         </div>
 
+        <div id="chapterResume" class="resume-actions"></div>
         <div class="chapters-grid" id="chaptersGrid">
           <!-- Populated dynamically by app.js -->
         </div>
@@ -105,7 +108,7 @@
         <!-- Quiz Header Info -->
         <div class="quiz-top-bar">
           <button id="quizBackBtn" class="btn btn-sm btn-outline">
-            ← Exit
+            ← Save & exit
           </button>
           
           <div class="progress-wrap">
@@ -133,18 +136,17 @@
             </button>
           </div>
 
-          <h2 class="question-text" id="questionText">
+          <h2 class="question-text" id="questionText" tabindex="-1">
             <!-- Question text injected here -->
           </h2>
+
+          <img id="questionDiagram" class="question-diagram hidden" alt="">
 
           <!-- Hint Trigger -->
           <div class="hint-container">
             <div class="hint-actions">
-              <button id="hintToggleBtn" class="hint-btn">
+              <button id="hintToggleBtn" class="hint-btn" aria-controls="hintContent" aria-expanded="false">
                 <span>💡</span> Need a hint?
-              </button>
-              <button id="chatgptExplainBtn" class="chatgpt-inline-btn" type="button">
-                <span>🤖</span> Have ChatGPT explain this problem more fully
               </button>
             </div>
             <div id="hintContent" class="hint-content hidden">
@@ -161,7 +163,7 @@
           <div class="short-answer-container hidden" id="shortAnswerContainer">
             <div class="input-row">
               <input type="text" id="shortAnswerInput" 
-                     placeholder="Type your answer here..." 
+                     aria-label="Your answer" aria-describedby="answerHelp" placeholder="Type your answer here..."
                      autocomplete="off" 
                      autocorrect="off" 
                      autocapitalize="off" 
@@ -171,9 +173,10 @@
                 Submit
               </button>
             </div>
-            <p class="input-help">Tip: Capitalization and extra words like 'a' or 'the' don't matter. Use ^ for powers (e.g. m/s^2).</p>
+            <p id="answerHelp" class="input-help"></p>
           </div>
 
+          <p id="answerAnnouncement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
           <!-- Feedback & Explanation Card (Appears after answering) -->
           <div class="feedback-card hidden" id="feedbackCard">
             <div class="feedback-header">
@@ -181,7 +184,9 @@
               <h3 class="feedback-title" id="feedbackTitle">Spot On!</h3>
             </div>
             <p class="feedback-explanation" id="feedbackExplanation"></p>
+            <section id="followUp" class="follow-up hidden" aria-label="Optional practice"></section>
             <div class="feedback-actions">
+              <button id="chatgptExplainBtn" class="chatgpt-inline-btn" type="button">Discuss this answer with ChatGPT (online)</button>
               <button id="nextQuestionBtn" class="btn btn-primary btn-lg">
                 Next Question →
               </button>
@@ -228,6 +233,7 @@
           </div>
 
           <div class="results-actions">
+            <button id="practiceMissedBtn" class="btn btn-primary hidden">Practice what I missed</button>
             <button id="retryQuizBtn" class="btn btn-secondary">
               🔄 Retake Quiz
             </button>
@@ -256,7 +262,7 @@
           <span class="step-num">1</span>
           <div>
             <strong>Open in iPad Safari</strong>
-            <p>Connect iPad to your home Wi-Fi and open the local Mac link (or hosted link) once.</p>
+            <p>While online, open <a href="https://lcarey.github.io/offline_quiz/">SciQuiz on GitHub Pages</a> in Safari.</p>
           </div>
         </div>
         <div class="guide-step">
@@ -277,7 +283,7 @@
           <span class="step-num">4</span>
           <div>
             <strong>Enjoy 100% Offline Anywhere</strong>
-            <p>You can turn on <strong>Airplane Mode</strong> or leave home entirely! All audio effects, questions, and scoring work with no internet.</p>
+            <p>Launch SciQuiz from the Home Screen while connected. When the header says <strong>Offline Ready</strong>, try opening a book in Airplane Mode.</p>
           </div>
         </div>
       </div>
@@ -296,9 +302,10 @@
       </div>
       <div class="modal-body">
         <p class="modal-intro">
-          You can add quizzes from any book, school topic, or subject! Drop a JSON file, or paste your quiz data below.
+          You can add quizzes from any book, school topic, or subject! Select a JSON file, or paste your quiz data below.
         </p>
 
+        <p id="importErrors" class="notice hidden" role="alert" tabindex="-1"></p>
         <div class="import-tabs">
           <button class="tab-btn active" id="tabUploadBtn">File Upload</button>
           <button class="tab-btn" id="tabPasteBtn">Paste JSON</button>
@@ -306,15 +313,15 @@
         </div>
 
         <div id="tabUploadContent" class="tab-content">
-          <div class="file-dropzone" id="fileDropzone">
+          <label class="file-dropzone" for="quizFileInput">
             <span class="dropzone-icon">📁</span>
-            <p>Tap to select a <code>.json</code> quiz file from your iPad or Mac</p>
-            <input type="file" id="quizFileInput" accept=".json" class="file-input-hidden">
-          </div>
+            <span>Select a <code>.json</code> quiz file</span>
+            <input type="file" id="quizFileInput" accept=".json" class="sr-only">
+          </label>
         </div>
 
         <div id="tabPasteContent" class="tab-content hidden">
-          <textarea id="pasteJsonInput" class="code-textarea" placeholder="Paste your quiz JSON structure here..."></textarea>
+          <textarea id="pasteJsonInput" aria-label="Quiz JSON" class="code-textarea" placeholder="Paste your quiz JSON structure here..."></textarea>
           <button id="importPasteBtn" class="btn btn-primary" style="margin-top: 10px;">Import JSON</button>
         </div>
 
@@ -388,6 +395,7 @@
     </div>
   </div>
 
+  <script src="quiz-rules.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

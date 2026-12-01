@@ -26,57 +26,121 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 QUIZZES_DIR = BASE_DIR / "quizzes"
 INDEX_FILE = QUIZZES_DIR / "index.json"
 
-def normalize_text(text: str) -> str:
-    """Strip, lower, and remove extra spaces/punctuation for fuzzy comparison."""
-    t = text.strip().lower()
-    t = re.sub(r'^(a|an|the)\s+', '', t)
-    t = re.sub(r'[^\w\s]', '', t)
-    return ' '.join(t.split())
+def load_units():
+    entries = json.loads((QUIZZES_DIR / "units.json").read_text())
+    return {unit: (entry["dimension"], entry["factor"]) for entry in entries for unit in entry["units"]}
+
+
+UNIT_TABLE = load_units()
+
+
+def normalize_text(text: str, mode: str = "text"):
+    value = ' '.join(text.strip().split())
+    if mode == "caseSensitive":
+        return value
+    superscripts = str.maketrans("⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹", "-+0123456789")
+    value = re.sub(r'[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+', lambda m: '^' + m[0].translate(superscripts), value)
+    value = value.replace('−', '-').replace('–', '-')
+    if mode == "quantity":
+        match = re.fullmatch(r'([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(.*)', value)
+        if match:
+            unit = re.sub(r'\s*([/·^])\s*', r'\1', match[2])
+            written = unit.lower()
+            if written in UNIT_TABLE and re.fullmatch(r'[a-z]{3,}(?: [a-z]{2,})*', written):
+                unit = written
+            number = float(match[1])
+            if unit in UNIT_TABLE:
+                dimension, factor = UNIT_TABLE[unit]
+                return "quantity", dimension, float(f"{number * factor:.13g}")
+            return "literal", unit, number
+        value = re.sub(r'^(the|a|an)\s+', '', value, flags=re.I)
+        return value.lower() if re.fullmatch(r'[a-zA-Z ]{3,}', value) else value
+    value = re.sub(r'^(the|a|an)\s+', '', value.lower())
+    if re.search(r'\d', value):
+        return re.sub(r'\s*([:/%.])\s*', r'\1', value)
+    return ' '.join(re.sub(r'[^\w\s^-]|_', ' ', value).split())
+
+
+def matches_answer(question, user_input):
+    mode = question.get("matchMode", "text")
+    value = normalize_text(user_input, mode)
+    if not value:
+        return False
+    for answer in question["acceptedAnswers"]:
+        symbol = (mode == "quantity" and re.fullmatch(r"[A-Za-zΩµμ]+", answer)
+                  and (len(answer) <= 2 or re.search(r"[A-Z]", answer)))
+        if symbol:
+            if user_input.strip() == answer:
+                return True
+        elif value == normalize_text(answer, mode):
+            return True
+    return False
+
 
 def validate_quiz(data: dict, filename: str = "") -> tuple[bool, list[str]]:
-    """Validate a quiz object against framework rules."""
-    errors = []
-    
-    # Check top-level required fields
-    for field in ["id", "title", "description", "questions"]:
-        if field not in data or not data[field]:
-            errors.append(f"Missing or empty top-level field: '{field}'")
-            
-    if not isinstance(data.get("questions", []), list) or len(data.get("questions", [])) == 0:
-        errors.append("Field 'questions' must be a non-empty list.")
-        return False, errors
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
 
-    seen_ids = set()
-    for idx, q in enumerate(data.get("questions", [])):
-        q_id = q.get("id", f"q_{idx+1}")
-        if q_id in seen_ids:
-            errors.append(f"Duplicate question id '{q_id}' at index {idx}")
-        seen_ids.add(q_id)
-        
-        q_type = q.get("type")
-        if q_type not in ["multiple_choice", "short_answer"]:
-            errors.append(f"Question '{q_id}': Invalid type '{q_type}'. Must be 'multiple_choice' or 'short_answer'.")
-            
-        if not q.get("question", "").strip():
-            errors.append(f"Question '{q_id}': 'question' text cannot be empty.")
-            
-        if not q.get("explanation", "").strip():
-            errors.append(f"Question '{q_id}': 'explanation' text cannot be empty.")
-            
-        if q_type == "multiple_choice":
-            options = q.get("options", [])
-            if not isinstance(options, list) or len(options) < 2:
-                errors.append(f"Question '{q_id}': 'options' must be a list with at least 2 choices.")
-            ans_idx = q.get("answerIndex")
-            if not isinstance(ans_idx, int) or ans_idx < 0 or ans_idx >= len(options):
-                errors.append(f"Question '{q_id}': 'answerIndex' ({ans_idx}) is out of range for {len(options)} options.")
-                
-        elif q_type == "short_answer":
-            answers = q.get("acceptedAnswers", [])
-            if not isinstance(answers, list) or len(answers) == 0:
-                errors.append(f"Question '{q_id}': 'acceptedAnswers' must be a non-empty list of valid answers.")
+    if not isinstance(data, dict):
+        return False, ["The quiz must be an object."]
+    errors = [f"Add a nonempty {key}." for key in ("id", "title", "description") if not text(data.get(key))]
+    for key in ("subtitle", "author", "icon", "color"):
+        if key in data and not isinstance(data[key], str):
+            errors.append(f"Use text for {key}.")
+    questions = data.get("questions")
+    if not isinstance(questions, list) or not questions:
+        return False, errors + ["Add at least one question."]
+    targets = {q["id"] for q in questions if isinstance(q, dict) and text(q.get("id")) and q.get("type") == "multiple_choice"}
+    seen = set()
+    for index, q in enumerate(questions, 1):
+        label = f"Question {index}"
+        if not isinstance(q, dict):
+            errors.append(f"{label} must be an object.")
+            continue
+        if not text(q.get("id")) or q["id"] in seen:
+            errors.append(f"{label} needs a unique, nonempty ID.")
+        else:
+            seen.add(q["id"])
+        for key in ("question", "explanation"):
+            if not text(q.get(key)):
+                errors.append(f"{label} needs {key} text.")
+        for key in ("hint", "chapter"):
+            if key in q and not isinstance(q[key], str):
+                errors.append(f"{label} needs text for {key}.")
+        if "diagram" in q and q["diagram"] not in ("electric-field", "pea-cross"):
+            errors.append(f"{label} uses an unknown diagram.")
+        options = q.get("options")
+        count = len(options) if isinstance(options, list) else 0
+        if q.get("type") == "multiple_choice":
+            if count < 2 or not all(map(text, options)):
+                errors.append(f"{label} needs at least two nonempty choices.")
+            answer = q.get("answerIndex")
+            if type(answer) is not int or not 0 <= answer < count:
+                errors.append(f"{label} needs a correct option within its choices.")
+        elif q.get("type") == "short_answer":
+            answers = q.get("acceptedAnswers")
+            if not isinstance(answers, list) or not answers or not all(map(text, answers)):
+                errors.append(f"{label} needs at least one nonempty accepted answer.")
+        else:
+            errors.append(f"{label} needs a supported question type.")
+        if "matchMode" in q and (q.get("type") != "short_answer" or q["matchMode"] not in ("text", "caseSensitive", "quantity")):
+            errors.append(f"{label} has an invalid matchMode.")
+        if "followUps" in q:
+            if q.get("type") != "multiple_choice" or not isinstance(q["followUps"], list):
+                errors.append(f"{label} needs a list of multiple-choice follow-ups.")
+                continue
+            choices = set()
+            for f in q["followUps"]:
+                choice = f.get("choice") if isinstance(f, dict) else None
+                if (type(choice) is not int or not 0 <= choice < count or choice in choices
+                        or choice == q.get("answerIndex") or not text(f.get("feedback"))
+                        or ("reflection" in f and not text(f["reflection"]))
+                        or not text(f.get("questionId")) or f["questionId"] not in targets or f["questionId"] == q.get("id")):
+                    errors.append(f"{label} has an invalid follow-up.")
+                else:
+                    choices.add(choice)
+    return not errors, errors
 
-    return len(errors) == 0, errors
 
 def cmd_validate(args):
     path = Path(args.file)
@@ -100,11 +164,24 @@ def cmd_validate(args):
             print(f"   • {err}")
         sys.exit(1)
 
+def catalog_counts(book):
+    return {"questionCount": len(book["questions"]),
+            "chapters": list(dict.fromkeys(q.get("chapter") or "General" for q in book["questions"]))}
+
+
+def refresh_catalog(args):
+    catalog = json.loads(INDEX_FILE.read_text())
+    for entry in catalog["quizzes"]:
+        entry.update(catalog_counts(json.loads((BASE_DIR / entry["file"]).read_text())))
+    INDEX_FILE.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
+    print("Updated question counts and chapter lists.")
+
+
 def cmd_validate_all(args):
     has_errors = False
     count = 0
     for p in sorted(QUIZZES_DIR.glob("*.json")):
-        if p.name in ["schema.json", "index.json"]:
+        if p.name in ["schema.json", "index.json", "units.json"]:
             continue
         count += 1
         with open(p, "r", encoding="utf-8") as f:
@@ -124,6 +201,11 @@ def cmd_validate_all(args):
                 has_errors = True
                 print(f"❌ {p.name}: {e}")
                 
+    for entry in json.loads(INDEX_FILE.read_text())["quizzes"]:
+        expected = catalog_counts(json.loads((BASE_DIR / entry["file"]).read_text()))
+        if any(entry.get(k) != v for k, v in expected.items()):
+            print(f"Stale catalog entry for {entry['id']}. Run refresh-catalog.")
+            has_errors = True
     if has_errors:
         sys.exit(1)
     else:
@@ -315,7 +397,7 @@ def register_quiz(quiz_path: Path, quiz_data: dict):
         "author": quiz_data.get("author", "Custom"),
         "icon": quiz_data.get("icon", "📖"),
         "color": quiz_data.get("color", "#4F46E5"),
-        "questionCount": len(quiz_data["questions"]),
+        **catalog_counts(quiz_data),
         "book": quiz_data.get("title")
     })
 
@@ -339,6 +421,10 @@ def cmd_test(args):
     for i, q in enumerate(quiz["questions"]):
         print(f"\nQuestion {i+1}/{total} [{q.get('chapter', 'General')}]:")
         print(f"❓ {q['question']}")
+        if q.get("diagram") == "pea-cross":
+            print("       A    a\n  A   AA   Aa\n  a   Aa   aa")
+        elif q.get("diagram") == "electric-field":
+            print("Equal-width regions with parallel rightward arrows. The arrows in A are spaced farther apart than in B.")
 
         if q["type"] == "multiple_choice":
             for idx, opt in enumerate(q["options"]):
@@ -380,9 +466,7 @@ def cmd_test(args):
                 except (KeyboardInterrupt, EOFError):
                     break
 
-            norm_user = normalize_text(user_ans)
-            norm_accepted = [normalize_text(a) for a in q["acceptedAnswers"]]
-            if norm_user in norm_accepted:
+            if matches_answer(q, user_ans):
                 print("✨ CORRECT! 🎉")
                 score += 1
             else:
@@ -410,6 +494,8 @@ def main():
     conv_parser.add_argument("-o", "--output", help="Output JSON path")
     conv_parser.add_argument("--register", action="store_true", help="Add to quizzes/index.json registry")
     conv_parser.set_defaults(func=cmd_convert)
+
+    subparsers.add_parser('refresh-catalog', help='Refresh book counts and chapters').set_defaults(func=refresh_catalog)
 
     test_parser = subparsers.add_parser("test", help="Test quiz interactively in terminal")
     test_parser.add_argument("file", help="Path to quiz JSON file")

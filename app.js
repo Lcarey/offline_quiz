@@ -10,8 +10,8 @@
   const STATE = {
     soundEnabled: localStorage.getItem('sciquiz_sound') !== 'false',
     quizzes: [],
-    customQuizzes: JSON.parse(localStorage.getItem('sciquiz_custom') || '[]'),
-    scores: JSON.parse(localStorage.getItem('sciquiz_scores') || '{}'),
+    customQuizzes: readSaved('sciquiz_custom') || [],
+    scores: Object.assign(Object.create(null), readSaved('sciquiz_scores')),
     
     currentQuiz: null,
     activeBook: null,
@@ -20,34 +20,18 @@
     currentScore: 0,
     currentStreak: 0,
     maxStreak: 0,
-    answeredQuestions: [], // { question, userAns, isCorrect, correctAns }
+    answeredQuestions: [],
+    kind: 'book',
+    runSignature: '',
     isAnswered: false,
     audioCtx: null
   };
 
-  // Pre-bundled fallback quizzes in case fetch fails before SW caches
-  const EMBEDDED_INDEX = [
-    {
-      id: "physics",
-      file: "quizzes/physics.json",
-      title: "The Cartoon Guide to Physics",
-      subtitle: "Motion, Forces, Gravity & Electricity",
-      author: "Larry Gonick & Art Huffman",
-      icon: "⚡",
-      color: "#3B82F6",
-      questionCount: 15
-    },
-    {
-      id: "genetics",
-      file: "quizzes/genetics.json",
-      title: "The Cartoon Guide to Genetics",
-      subtitle: "Peas, DNA, Chromosomes & Molecular Biology",
-      author: "Larry Gonick & Mark Wheelis",
-      icon: "🧬",
-      color: "#10B981",
-      questionCount: 15
-    }
-  ];
+  const fallbackBooks = ['physics', 'genetics'];
+  const unitsReady = fetch('quizzes/units.json').then(response => {
+    if (!response.ok) throw new Error('Unit table unavailable');
+    return response.json();
+  }).then(QuizRules.setUnits).catch(err => console.warn('Using authored answer spellings.', err));
 
   // ================= 2. WEB AUDIO SYNTHESIZER (100% OFFLINE) =================
   function initAudio() {
@@ -194,32 +178,90 @@
     }
   };
 
-  // ================= 4. STRING NORMALIZATION FOR SHORT ANSWER =================
-  function normalizeAnswer(str) {
-    if (!str) return '';
-    const superMap = {
-      '⁰': '^0', '¹': '^1', '²': '^2', '³': '^3', '⁴': '^4',
-      '⁵': '^5', '⁶': '^6', '⁷': '^7', '⁸': '^8', '⁹': '^9', '⁻': '^-'
-    };
-    let s = str.trim().toLowerCase();
-    // Normalize unicode minus and superscripts (e.g. m/s² -> m/s^2)
-    s = s.replace(/[−–]/g, '-');
-    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, ch => superMap[ch] || ch);
-    // Remove leading articles like 'the', 'a', 'an'
-    s = s.replace(/^(the|a|an)\s+/, '');
-    // Preserve letters, digits, whitespace, '-', and '^'
-    s = s.replace(/[^\w\s^-]/g, ' ');
-    return s.replace(/\s+/g, ' ').trim();
+  function escapeText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
   }
 
-  function isAnswerMatch(userInput, acceptedList) {
-    const cleanUser = normalizeAnswer(userInput);
-    if (!cleanUser) return false;
+  function readSaved(key) {
+    try { return JSON.parse(localStorage.getItem(key)); }
+    catch { return null; }
+  }
 
-    return acceptedList.some(target => {
-      const cleanTarget = normalizeAnswer(target);
-      return cleanUser === cleanTarget;
-    });
+  function save(key, data) {
+    try {
+      if (data === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(data));
+      return true;
+    } catch {
+      const warning = document.getElementById('saveWarning');
+      warning.textContent = 'This device could not save your changes. Check available storage before leaving.';
+      warning.classList.remove('hidden');
+      return false;
+    }
+  }
+
+  const runPrefix = 'sciquiz_run:';
+  function runKey(bookId, kind, chapter) {
+    return runPrefix + JSON.stringify([bookId, kind, chapter]);
+  }
+
+  function runsFor(bookId) {
+    return Object.keys(localStorage).filter(key => key.startsWith(runPrefix))
+      .map(readSaved).filter(run => run && Array.isArray(run.ids) && (!bookId || run.bookId === bookId))
+      .sort((a,b) => b.updated - a.updated);
+  }
+
+  // Detect edited questions when resuming an older saved order.
+  function signature(questions) {
+    let hash = 2166136261;
+    for (const ch of JSON.stringify(questions)) hash = Math.imul(hash ^ ch.codePointAt(0), 16777619);
+    return hash.toString(36);
+  }
+
+  function saveRun() {
+    const {activeBook, currentQuiz, activeChapter, currentQuestionIndex, kind} = STATE;
+    const snapshot = {
+      bookId: activeBook.id, kind, chapter: activeChapter, ids: currentQuiz.questions.map(q => q.id),
+      signature: STATE.runSignature, index: currentQuestionIndex, answers: STATE.answeredQuestions,
+      draft: DOM.shortAnswerInput.value, hintOpen: !DOM.hintContent.classList.contains('hidden'), updated: Date.now()
+    };
+    return save(runKey(activeBook.id, kind, activeChapter), snapshot);
+  }
+
+  const reviewKey = bookId => 'sciquiz_review:' + bookId;
+  const day = 86400000;
+  function reviewHistory(bookId) {
+    return Object.assign(Object.create(null), readSaved(reviewKey(bookId)));
+  }
+
+  function recordPractice(id, correct) {
+    const bookId = STATE.activeBook.id;
+    const history = reviewHistory(bookId);
+    const record = history[id];
+    const now = Date.now();
+    if (!correct) {
+      history[id] = {stage: 0, due: now + day};
+    } else if (record && record.due <= now) {
+      const stage = record.stage + 1;
+      if (stage >= 3) delete history[id];
+      else history[id] = {stage, due: now + [1, 3, 7][stage] * day};
+    } else return;
+    save(reviewKey(bookId), history);
+  }
+
+  function dueQuestions(book, history = reviewHistory(book.id)) {
+    const now = Date.now();
+    return book.questions.filter(q => history[q.id]?.due <= now)
+      .sort((a,b) => history[a.id].due - history[b.id].due);
+  }
+
+  function shuffled(items) {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i],copy[j]] = [copy[j],copy[i]];
+    }
+    return copy;
   }
 
   // ================= 5. DOM ELEMENT REFERENCES =================
@@ -297,7 +339,6 @@
     tabUploadContent: document.getElementById('tabUploadContent'),
     tabPasteContent: document.getElementById('tabPasteContent'),
     tabFormatContent: document.getElementById('tabFormatContent'),
-    fileDropzone: document.getElementById('fileDropzone'),
     quizFileInput: document.getElementById('quizFileInput'),
     pasteJsonInput: document.getElementById('pasteJsonInput'),
     importPasteBtn: document.getElementById('importPasteBtn'),
@@ -328,7 +369,12 @@
     else if (viewId === 'quiz') DOM.viewQuiz.classList.add('active');
     else if (viewId === 'results') DOM.viewResults.classList.add('active');
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const heading = document.querySelector('.view-section.active h1, .view-section.active h2');
+    if (heading && viewId !== 'quiz') {
+      heading.tabIndex = -1;
+      heading.focus({preventScroll: true});
+    }
+    window.scrollTo(0, 0);
   }
 
   // ================= 7. QUIZ LOADING & REGISTRATION =================
@@ -340,22 +386,48 @@
         const data = await res.json();
         list = data.quizzes || [];
       } else {
-        list = EMBEDDED_INDEX;
+        throw new Error('Catalog unavailable');
       }
     } catch (e) {
-      console.warn('Using embedded quiz catalog fallback:', e);
-      list = EMBEDDED_INDEX;
+      console.warn('Loading bundled books directly:', e);
+      list = await Promise.all(fallbackBooks.map(id => fetchQuizData({file: `quizzes/${id}.json`}).catch(() => null)));
+      list = list.filter(Boolean);
     }
 
-    // Merge custom quizzes added by user/dad
-    const all = [...list, ...STATE.customQuizzes];
+    await unitsReady;
+    const bundled = new Set([...fallbackBooks, ...list.map(q => q.id)]);
+    const taken = new Set([...bundled, ...STATE.customQuizzes.map(book => book?.id)]);
+    // Older browser imports could omit question IDs. Give those items stable positional IDs.
+    for (const book of STATE.customQuizzes) {
+      if (!book || !Array.isArray(book.questions)) continue;
+      if (bundled.has(book.id)) {
+        let id = book.id + '-custom';
+        while (taken.has(id)) id += '-custom';
+        book.id = id;
+        taken.add(id);
+      }
+      if (!book.description) book.description = book.title;
+      const used = new Set();
+      for (const [index,q] of book.questions.entries()) {
+        if (!q || typeof q !== 'object') continue;
+        if (typeof q.id !== 'string' || !q.id.trim() || used.has(q.id)) {
+          let id = `legacy-${index + 1}`;
+          while (used.has(id) || book.questions.some(other => other?.id === id)) id += '-';
+          q.id = id;
+        }
+        used.add(q.id);
+      }
+    }
+    const all = [...list, ...STATE.customQuizzes.filter(q => q && typeof q.id === 'string' && !bundled.has(q.id))];
     STATE.quizzes = all;
+    STATE.bundledIds = bundled;
     renderHub();
   }
 
   async function fetchQuizData(quizItem) {
     if (quizItem.questions) {
-      // Already fully loaded (e.g. custom quiz)
+      const errors = QuizRules.validate(quizItem);
+      if (errors.length) throw new Error(errors.join('\n'));
       return quizItem;
     }
     const res = await fetch(quizItem.file);
@@ -363,40 +435,51 @@
     return await res.json();
   }
 
-  function renderHub() {
-    DOM.quizGrid.innerHTML = '';
-
-    STATE.quizzes.forEach(q => {
-      const best = STATE.scores[q.id];
-      const card = document.createElement('div');
-      card.className = 'quiz-card';
-      card.style.setProperty('--quiz-accent', q.color || '#4F46E5');
-
-      const glowColor = q.color || '#4F46E5';
-      card.innerHTML = `
-        <div class="quiz-card-glow" style="background-color: ${glowColor}"></div>
-        <div class="quiz-card-header">
-          <span class="quiz-card-icon">${q.icon || '📖'}</span>
-          <div class="quiz-card-titles">
-            <h3>${q.title}</h3>
-            <p class="quiz-card-subtitle">${q.subtitle || q.author || ''}</p>
-          </div>
-        </div>
-        <p class="quiz-card-desc">${q.description || 'Test your knowledge offline!'}</p>
-        <div class="quiz-card-footer">
-          <div class="quiz-card-meta">
-            <span class="quiz-meta-count">📝 ${q.questionCount || (q.questions ? q.questions.length : 15)} Questions</span>
-            ${best ? `<span class="quiz-meta-score">⭐ Best: ${best.score}/${best.total} (${best.percent}%)</span>` : ''}
-          </div>
-          <button class="btn btn-primary btn-sm">Start Quiz →</button>
-        </div>
-      `;
-
-      card.addEventListener('click', () => {
-        Sound.click();
-        openBook(q);
+  function renderResume(container, bookId) {
+    container.replaceChildren();
+    runsFor(bookId).forEach(run => {
+      const meta = STATE.quizzes.find(q => q.id === run.bookId);
+      if (!meta) return;
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-secondary';
+      const name = run.kind === 'chapter' ? run.chapter : {mix:'Quick Mix',practice:'Missed questions',book:'Quiz'}[run.kind];
+      btn.textContent = `Continue ${bookId ? '' : meta.title + ' · '}${name} · question ${run.index + 1} of ${run.ids.length}`;
+      btn.addEventListener('click', async () => {
+        try {
+          STATE.activeBook = await fetchQuizData(meta);
+          startActivity(run.kind, run.chapter, null, run);
+        } catch (err) { alert(`Could not resume: ${err.message}`); }
       });
+      container.append(btn);
+    });
+  }
 
+  function renderHub() {
+    renderResume(document.getElementById('hubResume'));
+    DOM.quizGrid.replaceChildren();
+    STATE.quizzes.forEach(q => {
+      const chapters = Array.isArray(q.questions) ? getChaptersFromBook(q).map(ch => ch.name) : (q.chapters || []);
+      const multi = chapters.length > 1;
+      const best = STATE.scores[q.id];
+      const chapterScores = chapters.map(ch => STATE.scores[`${q.id}::${ch}`]).filter(Boolean);
+      const progress = multi
+        ? `${chapterScores.length} of ${chapters.length} chapters completed · ${chapterScores.filter(s => s.percent >= 80).length} mastered${best ? ` · Earlier book score ${best.score}/${best.total}` : ''}`
+        : (best ? `Best ${best.score}/${best.total} (${best.percent}%)` : '');
+      const card = document.createElement('article');
+      card.className = 'quiz-card';
+      card.innerHTML = `
+        <div class="quiz-card-glow"></div>
+        <div class="quiz-card-header"><span aria-hidden="true" class="quiz-card-icon">${escapeText(q.icon || '📖')}</span>
+        <div class="quiz-card-titles"><h3>${escapeText(q.title)}</h3>
+        <p class="quiz-card-subtitle">${escapeText(q.subtitle || q.author)}</p></div></div>
+        ${q.description && q.description !== q.title ? `<p class="quiz-card-desc">${escapeText(q.description)}</p>` : ''}
+        <div class="quiz-card-footer"><div class="quiz-card-meta">
+        <span class="quiz-meta-count">${q.questions?.length ?? q.questionCount} questions${multi ? ' · ' + chapters.length + ' chapters' : ''}</span>
+        <span class="quiz-meta-score">${escapeText(progress)}</span></div>
+        <button class="btn btn-primary btn-sm">${multi ? 'Choose a chapter' : 'Start quiz'} →</button></div>`;
+      card.querySelector('.quiz-card-glow').style.backgroundColor = q.color || '#4F46E5';
+      card.querySelector('button').setAttribute('aria-label', `${multi ? 'Choose a chapter in' : 'Start'} ${q.title}`);
+      card.addEventListener('click', () => { Sound.click(); openBook(q); });
       DOM.quizGrid.appendChild(card);
     });
   }
@@ -405,6 +488,7 @@
   function getChaptersFromBook(fullQuiz) {
     const map = new Map();
     fullQuiz.questions.forEach(q => {
+      if (!q || typeof q !== 'object') return;
       const ch = q.chapter || 'General';
       if (!map.has(ch)) map.set(ch, []);
       map.get(ch).push(q);
@@ -419,9 +503,8 @@
       const chapters = getChaptersFromBook(fullQuiz);
 
       // If single-chapter or small custom quiz, start directly
-      if (chapters.length <= 1) {
-        STATE.activeChapter = null;
-        startQuiz(fullQuiz);
+      if (chapters.length <= 1 && !dueQuestions(fullQuiz).length) {
+        startActivity('book', null, fullQuiz.questions);
         return;
       }
 
@@ -437,37 +520,43 @@
     DOM.bookBannerTitle.textContent = fullQuiz.title;
     DOM.bookBannerSubtitle.textContent = `${chapters.length} Chapters • ${fullQuiz.questions.length} Total Questions`;
 
+    renderResume(document.getElementById('chapterResume'), fullQuiz.id);
+    const due = dueQuestions(fullQuiz);
+    if (due.length) {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-secondary';
+      btn.textContent = `Practice due questions · ${Math.min(due.length, 5)}`;
+      btn.addEventListener('click', () => startPractice(due.slice(0,5)));
+      document.getElementById('chapterResume').append(btn);
+    }
+    DOM.quickMixBtn.textContent = `Quick Mix · ${Math.min(15,fullQuiz.questions.length)} questions`;
     let completedCount = 0;
     DOM.chaptersGrid.innerHTML = '';
 
     chapters.forEach(ch => {
-      const scoreKey = `${fullQuiz.id}::${ch.name}`;
+      const scoreKey = chapters.length === 1 ? fullQuiz.id : `${fullQuiz.id}::${ch.name}`;
       const best = STATE.scores[scoreKey];
       if (best && best.percent >= 80) completedCount++;
 
-      const card = document.createElement('div');
+      const card = document.createElement('button');
       card.className = 'chapter-card';
       const statusIcon = best ? (best.percent >= 80 ? '✅' : '📝') : '👉';
 
       card.innerHTML = `
-        <div class="chapter-card-top">
-          <div class="chapter-title">${ch.name}</div>
-          <span class="chapter-status-icon">${statusIcon}</span>
-        </div>
-        <div class="chapter-card-bottom">
+        <span class="chapter-card-top">
+          <span class="chapter-title">${escapeText(ch.name)}</span>
+          <span class="chapter-status-icon" aria-hidden="true">${statusIcon}</span>
+        </span>
+        <span class="chapter-card-bottom">
           <span>${ch.questions.length} Questions</span>
           ${best ? `<span class="chapter-best">⭐ ${best.score}/${best.total} (${best.percent}%)</span>` : `<span>Start →</span>`}
-        </div>
+        </span>
       `;
 
       card.addEventListener('click', () => {
         Sound.click();
-        STATE.activeChapter = ch.name;
-        startQuiz({
-          ...fullQuiz,
-          id: scoreKey,
-          questions: ch.questions
-        });
+        if (chapters.length === 1) startActivity('book', null, ch.questions);
+        else startActivity('chapter', ch.name, ch.questions);
       });
 
       DOM.chaptersGrid.appendChild(card);
@@ -476,41 +565,64 @@
     DOM.bookProgressText.textContent = `${completedCount} of ${chapters.length} chapters mastered (80%+)`;
   }
 
-  function startQuickMix() {
-    if (!STATE.activeBook) return;
-    const allQ = [...STATE.activeBook.questions];
-    // Fisher-Yates shuffle
-    for (let i = allQ.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [allQ[i], allQ[j]] = [allQ[j], allQ[i]];
-    }
-    const mix = allQ.slice(0, 15);
-    STATE.activeChapter = 'Quick Mix';
-    startQuiz({
-      ...STATE.activeBook,
-      id: `${STATE.activeBook.id}::Quick Mix`,
-      questions: mix
-    });
+  function startPractice(questions) {
+    // Keep distinct review sets resumable, even if a different chapter ends with mistakes.
+    startActivity('practice', JSON.stringify(questions.map(q => q.id)), questions);
   }
 
-  // ================= 8. QUIZ RUNNER =================
-  async function startQuiz(quizObj) {
-    try {
-      const fullQuiz = quizObj.questions ? quizObj : await fetchQuizData(quizObj);
-      STATE.currentQuiz = fullQuiz;
-      STATE.currentQuestionIndex = 0;
-      STATE.currentScore = 0;
-      STATE.currentStreak = 0;
-      STATE.maxStreak = 0;
-      STATE.answeredQuestions = [];
-      STATE.isAnswered = false;
-
-      updateQuizTopBar();
-      renderQuestion();
-      showView('quiz');
-    } catch (err) {
-      alert(`Could not open quiz: ${err.message}`);
+  function startQuickMix() {
+    const book = STATE.activeBook;
+    const history = reviewHistory(book.id);
+    const due = dueQuestions(book, history).slice(0,3);
+    const selected = new Set(due.map(q => q.id));
+    const fresh = [], later = [];
+    for (const q of book.questions) {
+      if (selected.has(q.id)) continue;
+      if (history[q.id]) later.push(q);
+      else fresh.push(q);
     }
+    const rest = [...shuffled(fresh), ...shuffled(later)];
+    startActivity('mix', null, shuffled([...due, ...rest.slice(0,15-due.length)]));
+  }
+
+  function startActivity(kind, chapter, questions, snapshot) {
+    const book = STATE.activeBook;
+    const key = runKey(book.id, kind, chapter);
+    const saved = snapshot || readSaved(key);
+    if (saved) {
+      const lookup = new Map(book.questions.map(q => [q.id,q]));
+      const restored = saved.ids.map(id => lookup.get(id));
+      if (restored.every(Boolean) && signature(restored) === saved.signature && saved.index >= 0 &&
+          saved.index < restored.length && Array.isArray(saved.answers) &&
+          [saved.index,saved.index + 1].includes(saved.answers.length)) {
+        questions = restored;
+      } else {
+        save(key, null);
+        alert('This book changed since the quiz was saved. Choose an activity to start with the updated questions.');
+        renderHub(); showView('hub'); return;
+      }
+    }
+    if (!questions?.length) return;
+    const id = kind === 'chapter' ? `${book.id}::${chapter}` : kind === 'mix' ? `${book.id}::Quick Mix` : book.id;
+    STATE.currentQuiz = {...book, id, questions};
+    STATE.activeChapter = chapter;
+    STATE.kind = kind;
+    STATE.runSignature = saved?.signature || signature(questions);
+    STATE.currentQuestionIndex = saved?.index ?? 0;
+    STATE.answeredQuestions = saved?.answers ?? [];
+    STATE.currentScore = 0;
+    STATE.currentStreak = 0;
+    STATE.maxStreak = 0;
+    for (const answer of STATE.answeredQuestions) countAnswer(answer.isCorrect);
+    showView('quiz');
+    renderQuestion(saved);
+    if (!saved) saveRun();
+  }
+
+  function countAnswer(correct) {
+    if (correct) STATE.currentScore++;
+    STATE.currentStreak = correct ? STATE.currentStreak + 1 : 0;
+    STATE.maxStreak = Math.max(STATE.maxStreak, STATE.currentStreak);
   }
 
   function updateQuizTopBar() {
@@ -518,7 +630,7 @@
     const current = STATE.currentQuestionIndex + 1;
     DOM.quizProgressText.textContent = `Question ${current} of ${total}`;
     
-    const pct = ((STATE.currentQuestionIndex) / total) * 100;
+    const pct = STATE.answeredQuestions.length / total * 100;
     DOM.progressBarFill.style.width = `${pct}%`;
 
     DOM.currentScoreDisplay.textContent = `⭐ ${STATE.currentScore}`;
@@ -531,7 +643,7 @@
     }
   }
 
-  function renderQuestion() {
+  function renderQuestion(saved) {
     STATE.isAnswered = false;
     const q = STATE.currentQuiz.questions[STATE.currentQuestionIndex];
 
@@ -546,6 +658,15 @@
     DOM.chapterBadge.textContent = q.chapter || `Question ${STATE.currentQuestionIndex + 1}`;
     DOM.qTypeBadge.textContent = q.type === 'short_answer' ? 'Fill in the blank' : 'Multiple Choice';
     DOM.questionText.textContent = q.question;
+    const diagram = QuizRules.diagrams[q.diagram];
+    const image = document.getElementById('questionDiagram');
+    image.classList.toggle('hidden', !diagram);
+    if (diagram) { image.src = diagram.file; image.alt = diagram.alt; }
+    else { image.removeAttribute('src'); image.alt = ''; }
+    DOM.hintContent.classList.toggle('hidden', !saved?.hintOpen);
+    DOM.hintToggleBtn.setAttribute('aria-expanded', String(!!saved?.hintOpen));
+    document.getElementById('answerAnnouncement').textContent = '';
+    document.getElementById('followUp').replaceChildren();
 
     // Reset inputs
     DOM.optionsContainer.innerHTML = '';
@@ -561,11 +682,11 @@
         btn.className = 'option-btn';
         btn.innerHTML = `
           <span class="option-letter">${letters[idx] || (idx+1)}</span>
-          <span class="option-text">${optText}</span>
+          <span class="option-text">${escapeText(optText)}</span>
         `;
         btn.addEventListener('click', () => {
           if (!STATE.isAnswered) {
-            handleAnswer(idx, btn);
+            handleAnswer(idx);
           }
         });
         DOM.optionsContainer.appendChild(btn);
@@ -576,65 +697,107 @@
       DOM.shortAnswerContainer.classList.remove('hidden');
       DOM.shortAnswerInput.disabled = false;
       DOM.submitShortAnswerBtn.disabled = false;
-      setTimeout(() => DOM.shortAnswerInput.focus(), 150);
+      DOM.shortAnswerInput.value = saved?.draft || '';
+      document.getElementById('answerHelp').textContent = ({
+        caseSensitive: 'Uppercase and lowercase letters have different meanings here.',
+        quantity: 'Use the units in the question. You can type ^ for powers, such as m/s^2.'
+      })[q.matchMode] || 'Capitalization and leading articles are flexible for word answers.';
     }
+
+    const answer = STATE.answeredQuestions[STATE.currentQuestionIndex];
+    if (answer) displayAnswer(q, answer);
+    updateQuizTopBar();
+    DOM.questionText.focus();
   }
 
-  function handleAnswer(userChoice, targetElem) {
+  function handleAnswer(choice) {
     if (STATE.isAnswered) return;
-    STATE.isAnswered = true;
-
     const q = STATE.currentQuiz.questions[STATE.currentQuestionIndex];
-    let isCorrect = false;
-    let correctText = "";
+    const isCorrect = q.type === 'multiple_choice' ? choice === q.answerIndex : QuizRules.matches(q,choice);
+    const answer = {choice, isCorrect};
+    STATE.answeredQuestions.push(answer);
+    countAnswer(isCorrect);
+    recordPractice(q.id, isCorrect);
+    displayAnswer(q, answer);
+    updateQuizTopBar();
+    saveRun();
+    if (isCorrect) Sound.correct(); else Sound.wrong();
+    document.getElementById('answerAnnouncement').textContent = `${DOM.feedbackTitle.textContent} ${DOM.feedbackExplanation.textContent}`;
+    DOM.feedbackTitle.focus();
+  }
 
-    if (q.type === 'multiple_choice') {
-      isCorrect = (userChoice === q.answerIndex);
-      correctText = q.options[q.answerIndex];
-
-      // Highlight options
-      const allButtons = DOM.optionsContainer.querySelectorAll('.option-btn');
-      allButtons.forEach((btn, idx) => {
+  function displayAnswer(q, answer) {
+    STATE.isAnswered = true;
+    const mc = q.type === 'multiple_choice';
+    const correct = mc ? q.options[q.answerIndex] : q.acceptedAnswers[0];
+    if (mc) {
+      DOM.optionsContainer.querySelectorAll('button').forEach((btn,index) => {
+        btn.disabled = true;
         btn.classList.add('disabled');
-        if (idx === q.answerIndex) {
-          btn.classList.add('selected-correct');
-        } else if (idx === userChoice && !isCorrect) {
-          btn.classList.add('selected-wrong');
-        }
+        if (index === q.answerIndex) btn.classList.add('selected-correct');
+        else if (index === answer.choice) btn.classList.add('selected-wrong');
       });
-
-    } else if (q.type === 'short_answer') {
-      isCorrect = isAnswerMatch(userChoice, q.acceptedAnswers);
-      correctText = q.acceptedAnswers[0];
+    } else {
+      DOM.shortAnswerInput.value = answer.choice;
       DOM.shortAnswerInput.disabled = true;
       DOM.submitShortAnswerBtn.disabled = true;
     }
+    const branch = q.followUps?.find(f => f.choice === answer.choice);
+    const feedback = answer.isCorrect ? q.explanation : `Correct answer: ${correct}.\n\n${branch?.feedback || q.explanation}`;
+    showFeedback(answer.isCorrect, feedback);
+    DOM.chatgptExplainBtn.classList.toggle('hidden', !navigator.onLine);
+    renderFollowUp(branch,answer);
+  }
 
-    // Scoring & streak
-    if (isCorrect) {
-      STATE.currentScore++;
-      STATE.currentStreak++;
-      if (STATE.currentStreak > STATE.maxStreak) {
-        STATE.maxStreak = STATE.currentStreak;
-      }
-      Sound.correct();
-      showFeedback(true, q.explanation);
-    } else {
-      STATE.currentStreak = 0;
-      Sound.wrong();
-      const answerReveal = `The correct answer is: "${correctText}".\n\n${q.explanation}`;
-      showFeedback(false, answerReveal);
+  function renderFollowUp(branch,answer) {
+    const panel = document.getElementById('followUp');
+    const target = branch && STATE.activeBook.questions.find(q => q.id === branch.questionId);
+    panel.replaceChildren();
+    panel.classList.toggle('hidden', !target);
+    if (!target) return;
+    const heading = document.createElement('h4');
+    heading.textContent = 'Check your thinking · unscored';
+    const prompt = document.createElement('p');
+    prompt.textContent = target.question;
+    panel.append(heading,prompt);
+    if (target.diagram) {
+      const img = document.createElement('img');
+      Object.assign(img, {className:'question-diagram', src:QuizRules.diagrams[target.diagram].file, alt:QuizRules.diagrams[target.diagram].alt});
+      panel.append(img);
     }
-
-    STATE.answeredQuestions.push({
-      question: q.question,
-      userAns: (q.type === 'multiple_choice') ? q.options[userChoice] : userChoice,
-      isCorrect: isCorrect,
-      correctAns: correctText,
-      explanation: q.explanation
+    const group = document.createElement('div');
+    group.className = 'options-grid';
+    panel.append(group);
+    const response = document.createElement('p');
+    response.setAttribute('role','status');
+    response.tabIndex = -1;
+    function reveal(index) {
+      for (const btn of group.children) btn.disabled = true;
+      const correct = target.options[target.answerIndex];
+      const verdict = index === target.answerIndex ? 'Correct.' : 'Correct answer: ' + correct + '.';
+      response.textContent = branch.reflection ? verdict + ' ' + branch.reflection : verdict + ' ' + target.explanation;
+      if (branch.reflection) {
+        const solution = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'Check my reasoning';
+        solution.append(summary, document.createTextNode(target.explanation));
+        panel.append(solution);
+      }
+    }
+    target.options.forEach((option,index) => {
+      const btn = document.createElement('button');
+      btn.textContent = option;
+      btn.className = 'option-btn';
+      btn.addEventListener('click', () => {
+        answer.followChoice = index;
+        reveal(index);
+        saveRun();
+        response.focus();
+      });
+      group.append(btn);
     });
-
-    updateQuizTopBar();
+    panel.append(response);
+    if (Number.isInteger(answer.followChoice)) reveal(answer.followChoice);
   }
 
   function showFeedback(isCorrect, explanation) {
@@ -649,6 +812,7 @@
       DOM.feedbackTitle.textContent = 'Good Try!';
     }
     DOM.feedbackExplanation.textContent = explanation;
+    DOM.feedbackTitle.tabIndex = -1;
 
     const isLast = (STATE.currentQuestionIndex >= STATE.currentQuiz.questions.length - 1);
     DOM.nextQuestionBtn.textContent = isLast ? 'Finish & See Score 🏆' : 'Next Question →';
@@ -660,6 +824,7 @@
       STATE.currentQuestionIndex++;
       updateQuizTopBar();
       renderQuestion();
+      saveRun();
     } else {
       finishQuiz();
     }
@@ -672,15 +837,16 @@
     const percent = Math.round((score / total) * 100);
 
     // Save high score
+    STATE.scores = Object.assign(Object.create(null), readSaved('sciquiz_scores'));
     const prevBest = STATE.scores[STATE.currentQuiz.id];
-    if (!prevBest || score > prevBest.score) {
+    if (STATE.kind !== 'practice' && (!prevBest || percent > prevBest.percent)) {
       STATE.scores[STATE.currentQuiz.id] = {
         score: score,
         total: total,
         percent: percent,
         date: new Date().toISOString()
       };
-      localStorage.setItem('sciquiz_scores', JSON.stringify(STATE.scores));
+      if (!save('sciquiz_scores', STATE.scores)) return;
     }
 
     DOM.resultsScore.textContent = `${score}/${total}`;
@@ -715,17 +881,22 @@
     }
 
     // Build mistakes review list if any questions missed
-    const missed = STATE.answeredQuestions.filter(a => !a.isCorrect);
+    save(runKey(STATE.activeBook.id, STATE.kind, STATE.activeChapter), null);
+    const missed = STATE.answeredQuestions.map((answer,i) => ({answer,q:STATE.currentQuiz.questions[i]})).filter(item => !item.answer.isCorrect);
+    document.getElementById('practiceMissedBtn').classList.toggle('hidden', !missed.length);
     if (missed.length > 0) {
       DOM.mistakesReviewSection.classList.remove('hidden');
       DOM.mistakesList.innerHTML = '';
-      missed.forEach((item, idx) => {
+      missed.forEach(({answer,q}) => {
         const div = document.createElement('div');
         div.className = 'mistake-item';
+        const mc = q.type === 'multiple_choice';
+        const given = mc ? q.options[answer.choice] : answer.choice;
+        const correct = mc ? q.options[q.answerIndex] : q.acceptedAnswers[0];
         div.innerHTML = `
-          <p class="mistake-q"><strong>Q:</strong> ${item.question}</p>
-          <p class="mistake-ans"><strong>Expected:</strong> ${item.correctAns} &nbsp;|&nbsp; <em>${item.explanation}</em></p>
-        `;
+          <p class="mistake-q"><strong>Question</strong> ${escapeText(q.question)}</p>
+          <p class="mistake-ans">Your answer: ${escapeText(given)} · Correct answer: ${escapeText(correct)}</p>
+          <p>${escapeText(q.explanation)}</p>`;
         DOM.mistakesList.appendChild(div);
       });
     } else {
@@ -743,10 +914,9 @@
 
   // ================= 10. CUSTOM QUIZ IMPORT =================
   function handleImportedQuiz(quizData) {
-    if (!quizData.id || !quizData.title || !Array.isArray(quizData.questions) || quizData.questions.length === 0) {
-      alert("Invalid quiz JSON format. Ensure 'id', 'title', and a non-empty 'questions' array exist.");
-      return;
-    }
+    const errors = QuizRules.validate(quizData);
+    if (STATE.bundledIds?.has(quizData?.id)) errors.push('Choose a quiz ID distinct from the built-in books.');
+    if (errors.length) { showImportErrors(errors.join('\n')); return; }
 
     // Assign color/icon if missing
     if (!quizData.icon) quizData.icon = '📘';
@@ -754,19 +924,39 @@
     quizData.questionCount = quizData.questions.length;
 
     // Remove existing if duplicate id
-    STATE.customQuizzes = STATE.customQuizzes.filter(q => q.id !== quizData.id);
-    STATE.customQuizzes.push(quizData);
-    localStorage.setItem('sciquiz_custom', JSON.stringify(STATE.customQuizzes));
-
+    const updated = STATE.customQuizzes.filter(q => q.id !== quizData.id).concat(quizData);
+    if (!save('sciquiz_custom', updated)) { showImportErrors('Could not save this quiz on the device.'); return; }
+    STATE.customQuizzes = updated;
     loadQuizzes();
     DOM.importModal.classList.add('hidden');
     alert(`Successfully added quiz: "${quizData.title}" (${quizData.questions.length} questions)!`);
   }
 
+  function showImportErrors(message) {
+    const el = document.getElementById('importErrors');
+    el.textContent = message;
+    el.classList.toggle('hidden', !message);
+    if (message) el.focus();
+  }
+
   // ================= 11. EVENT LISTENERS =================
   function setupEvents() {
-    // Top Bar Actions
+    window.addEventListener('storage', event => {
+      const currentKey = STATE.activeBook && runKey(STATE.activeBook.id, STATE.kind, STATE.activeChapter);
+      if (event.key === 'sciquiz_scores') STATE.scores = Object.assign(Object.create(null), readSaved(event.key));
+      if (event.key === currentKey && DOM.viewQuiz.classList.contains('active')) {
+        const saved = readSaved(currentKey);
+        if (saved) startActivity(saved.kind, saved.chapter, null, saved);
+        else { renderHub(); showView('hub'); }
+      } else if (event.key?.startsWith(runPrefix) || event.key === 'sciquiz_scores') {
+        if (DOM.viewHub.classList.contains('active')) renderHub();
+        else if (DOM.viewChapters.classList.contains('active') && STATE.activeBook) {
+          renderChapters(STATE.activeBook, getChaptersFromBook(STATE.activeBook));
+        }
+      }
+    });
     DOM.headerHomeBtn.addEventListener('click', () => {
+      if (DOM.viewQuiz.classList.contains('active') && !saveRun()) return;
       Sound.click();
       renderHub();
       showView('hub');
@@ -774,15 +964,11 @@
 
     DOM.quizBackBtn.addEventListener('click', () => {
       Sound.click();
-      if (confirm('Exit current quiz? Your current progress will not be saved.')) {
-        if (STATE.activeBook && getChaptersFromBook(STATE.activeBook).length > 1) {
-          renderChapters(STATE.activeBook, getChaptersFromBook(STATE.activeBook));
-          showView('chapters');
-        } else {
-          renderHub();
-          showView('hub');
-        }
-      }
+      if (!saveRun()) return;
+      if (STATE.activeBook && getChaptersFromBook(STATE.activeBook).length > 1) {
+        renderChapters(STATE.activeBook, getChaptersFromBook(STATE.activeBook));
+        showView('chapters');
+      } else { renderHub(); showView('hub'); }
     });
 
     DOM.chaptersBackBtn.addEventListener('click', () => {
@@ -823,19 +1009,23 @@
     // Question hint toggle
     DOM.hintToggleBtn.addEventListener('click', () => {
       Sound.click();
-      DOM.hintContent.classList.toggle('hidden');
+      const closed = DOM.hintContent.classList.toggle('hidden');
+      DOM.hintToggleBtn.setAttribute('aria-expanded', String(!closed));
+      saveRun();
     });
+
+    DOM.shortAnswerInput.addEventListener('input', saveRun);
 
     // Short answer submit
     DOM.submitShortAnswerBtn.addEventListener('click', () => {
       const val = DOM.shortAnswerInput.value.trim();
-      if (val) handleAnswer(val, DOM.shortAnswerInput);
+      if (val) handleAnswer(val);
     });
 
     DOM.shortAnswerInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         const val = DOM.shortAnswerInput.value.trim();
-        if (val) handleAnswer(val, DOM.shortAnswerInput);
+        if (val) handleAnswer(val);
       }
     });
 
@@ -851,7 +1041,12 @@
     // Results Actions
     DOM.retryQuizBtn.addEventListener('click', () => {
       Sound.click();
-      startQuiz(STATE.currentQuiz);
+      startActivity(STATE.kind, STATE.activeChapter, STATE.currentQuiz.questions);
+    });
+
+    document.getElementById('practiceMissedBtn').addEventListener('click', () => {
+      const missed = STATE.currentQuiz.questions.filter((q,i) => !STATE.answeredQuestions[i].isCorrect);
+      startPractice(missed.slice(0,5));
     });
 
     DOM.returnHubBtn.addEventListener('click', () => {
@@ -863,6 +1058,7 @@
     // Custom Quiz Modal
     DOM.openImportModalBtn.addEventListener('click', () => {
       Sound.click();
+      showImportErrors('');
       DOM.importModal.classList.remove('hidden');
     });
     DOM.closeImportModalBtn.addEventListener('click', () => DOM.importModal.classList.add('hidden'));
@@ -894,7 +1090,6 @@
     });
 
     // Dropzone file picker
-    DOM.fileDropzone.addEventListener('click', () => DOM.quizFileInput.click());
     DOM.quizFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -904,10 +1099,12 @@
           const json = JSON.parse(event.target.result);
           handleImportedQuiz(json);
         } catch (err) {
-          alert(`Invalid JSON file: ${err.message}`);
+          showImportErrors(`Invalid JSON file: ${err.message}`);
         }
       };
+      reader.onerror = () => showImportErrors('Could not read that file. Select it again.');
       reader.readAsText(file);
+      e.target.value = '';
     });
 
     // Paste import
@@ -918,7 +1115,7 @@
         const json = JSON.parse(raw);
         handleImportedQuiz(json);
       } catch (err) {
-        alert(`JSON parse error: ${err.message}`);
+        showImportErrors(`Invalid JSON: ${err.message}`);
       }
     });
 
@@ -948,7 +1145,9 @@
     if (DOM.pendingReportsBtn) {
       DOM.pendingReportsBtn.addEventListener('click', syncPendingBugReports);
     }
+    window.addEventListener('offline', () => DOM.chatgptExplainBtn.classList.add('hidden'));
     window.addEventListener('online', () => {
+      if (STATE.isAnswered) DOM.chatgptExplainBtn.classList.remove('hidden');
       updatePendingReportsUI();
       if (getGhToken() && getBugQueue().length > 0) {
         syncPendingBugReports();
@@ -1034,7 +1233,7 @@
   function buildBugIssuePayload(problemText, solutionText) {
     const quiz = STATE.currentQuiz;
     const q = quiz.questions[STATE.currentQuestionIndex];
-    const bookId = (quiz.id || 'unknown').split('::')[0];
+    const bookId = STATE.activeBook.id;
     const qId = q.id || `index_${STATE.currentQuestionIndex}`;
     const shortQ = (q.question || '').slice(0, 60).replace(/\s+/g, ' ').trim();
 
@@ -1181,7 +1380,7 @@
   }
 
   function openChatGPTExplanation() {
-    if (!STATE.currentQuiz) return;
+    if (!STATE.currentQuiz || !STATE.isAnswered) return;
     const q = STATE.currentQuiz.questions[STATE.currentQuestionIndex];
     if (!q) return;
 

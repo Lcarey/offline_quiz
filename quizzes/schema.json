@@ -3,38 +3,170 @@
   "title": "OfflineQuizDefinition",
   "description": "Schema for offline quiz app books and arbitrary source quizzes",
   "type": "object",
-  "required": ["id", "title", "description", "questions"],
+  "required": [
+    "id",
+    "title",
+    "description",
+    "questions"
+  ],
   "properties": {
-    "id": { "type": "string" },
-    "title": { "type": "string" },
-    "subtitle": { "type": "string" },
-    "author": { "type": "string" },
-    "icon": { "type": "string" },
-    "color": { "type": "string" },
-    "description": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "pattern": "\\S"
+    },
     "questions": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "type", "question", "explanation"],
+        "required": [
+          "id",
+          "type",
+          "question",
+          "explanation"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "type": { "type": "string", "enum": ["multiple_choice", "short_answer"] },
-          "question": { "type": "string" },
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "multiple_choice",
+              "short_answer"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "pattern": "\\S"
+          },
           "options": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 2
           },
-          "answerIndex": { "type": "integer" },
+          "answerIndex": {
+            "type": "integer",
+            "minimum": 0
+          },
           "acceptedAnswers": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1
           },
-          "hint": { "type": "string" },
-          "explanation": { "type": "string" },
-          "chapter": { "type": "string" }
-        }
-      }
+          "hint": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "matchMode": {
+            "enum": [
+              "text",
+              "caseSensitive",
+              "quantity"
+            ]
+          },
+          "diagram": {
+            "enum": [
+              "electric-field",
+              "pea-cross"
+            ]
+          },
+          "followUps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "choice",
+                "feedback",
+                "questionId"
+              ],
+              "properties": {
+                "choice": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "feedback": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "questionId": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "reflection": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "multiple_choice"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "options",
+                "answerIndex"
+              ],
+              "not": {
+                "required": [
+                  "matchMode"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "acceptedAnswers"
+              ],
+              "not": {
+                "required": [
+                  "followUps"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
     }
   }
 }
