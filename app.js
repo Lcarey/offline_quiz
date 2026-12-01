@@ -435,33 +435,36 @@
     return await res.json();
   }
 
-  function renderResume(container, bookId) {
+  function renderResume(container, runs, bookId) {
     container.replaceChildren();
-    runsFor(bookId).forEach(run => {
+    runs.forEach(run => {
       const meta = STATE.quizzes.find(q => q.id === run.bookId);
       if (!meta) return;
       const btn = document.createElement('button');
       btn.className = 'btn btn-secondary';
       const name = run.kind === 'chapter' ? run.chapter : {mix:'Quick Mix',practice:'Missed questions',book:'Quiz'}[run.kind];
       btn.textContent = `Continue ${bookId ? '' : meta.title + ' · '}${name} · question ${run.index + 1} of ${run.ids.length}`;
-      btn.addEventListener('click', async () => {
-        try {
-          STATE.activeBook = await fetchQuizData(meta);
-          startActivity(run.kind, run.chapter, null, run);
-        } catch (err) { alert(`Could not resume: ${err.message}`); }
-      });
+      btn.addEventListener('click', () => openBook(meta, {preferredRun: run}));
       container.append(btn);
     });
   }
 
   function renderHub() {
-    renderResume(document.getElementById('hubResume'));
+    const savedRuns = runsFor();
+    const booksInProgress = new Set(savedRuns.map(run => run.bookId));
+    renderResume(document.getElementById('hubResume'), savedRuns);
     DOM.quizGrid.replaceChildren();
     STATE.quizzes.forEach(q => {
       const chapters = Array.isArray(q.questions) ? getChaptersFromBook(q).map(ch => ch.name) : (q.chapters || []);
       const multi = chapters.length > 1;
       const best = STATE.scores[q.id];
       const chapterScores = chapters.map(ch => STATE.scores[`${q.id}::${ch}`]).filter(Boolean);
+      const hasSavedRun = booksInProgress.has(q.id);
+      const betweenChapters = multi && chapterScores.length > 0 && chapterScores.length < chapters.length;
+      let action = multi ? 'Choose a chapter' : 'Start quiz';
+      if (betweenChapters) action = 'Next chapter';
+      if (hasSavedRun) action = 'Resume quiz';
+      const canBrowse = hasSavedRun || betweenChapters;
       const progress = multi
         ? `${chapterScores.length} of ${chapters.length} chapters completed · ${chapterScores.filter(s => s.percent >= 80).length} mastered${best ? ` · Earlier book score ${best.score}/${best.total}` : ''}`
         : (best ? `Best ${best.score}/${best.total} (${best.percent}%)` : '');
@@ -476,10 +479,16 @@
         <div class="quiz-card-footer"><div class="quiz-card-meta">
         <span class="quiz-meta-count">${q.questions?.length ?? q.questionCount} questions${multi ? ' · ' + chapters.length + ' chapters' : ''}</span>
         <span class="quiz-meta-score">${escapeText(progress)}</span></div>
-        <button class="btn btn-primary btn-sm">${multi ? 'Choose a chapter' : 'Start quiz'} →</button></div>`;
+        <button class="btn btn-primary btn-sm">${action} →</button>
+        ${canBrowse ? `<button class="btn btn-secondary btn-sm" data-browse>${multi ? 'All chapters' : 'All activities'}</button>` : ''}</div>`;
       card.querySelector('.quiz-card-glow').style.backgroundColor = q.color || '#4F46E5';
-      card.querySelector('button').setAttribute('aria-label', `${multi ? 'Choose a chapter in' : 'Start'} ${q.title}`);
-      card.addEventListener('click', () => { Sound.click(); openBook(q); });
+      for (const button of card.querySelectorAll('button')) {
+        button.setAttribute('aria-label', `${button.textContent.replace(' →', '')} · ${q.title}`);
+      }
+      card.addEventListener('click', event => {
+        Sound.click();
+        openBook(q, {browse: Boolean(event.target.closest('[data-browse]'))});
+      });
       DOM.quizGrid.appendChild(card);
     });
   }
@@ -496,16 +505,34 @@
     return Array.from(map.entries()).map(([name, questions]) => ({ name, questions }));
   }
 
-  async function openBook(quizMeta) {
+  async function openBook(quizMeta, {browse = false, preferredRun} = {}) {
     try {
       const fullQuiz = await fetchQuizData(quizMeta);
       STATE.activeBook = fullQuiz;
       const chapters = getChaptersFromBook(fullQuiz);
 
-      // If single-chapter or small custom quiz, start directly
-      if (chapters.length <= 1 && !dueQuestions(fullQuiz).length) {
-        startActivity('book', null, fullQuiz.questions);
-        return;
+      if (!browse) {
+        const runs = runsFor(fullQuiz.id);
+        if (preferredRun) {
+          const index = runs.findIndex(run => run.kind === preferredRun.kind && run.chapter === preferredRun.chapter);
+          if (index > 0) {
+            const [selected] = runs.splice(index, 1);
+            runs.unshift(selected);
+          }
+        }
+        for (const run of runs) {
+          if (startActivity(run.kind, run.chapter, null, run)) return;
+        }
+        if (chapters.length <= 1 && !dueQuestions(fullQuiz).length) {
+          startActivity('book', null, fullQuiz.questions);
+          return;
+        }
+        const unfinished = chapters.filter(ch => !STATE.scores[`${fullQuiz.id}::${ch.name}`]);
+        if (unfinished.length > 0 && unfinished.length < chapters.length) {
+          const next = unfinished[0];
+          startActivity('chapter', next.name, next.questions);
+          return;
+        }
       }
 
       renderChapters(fullQuiz, chapters);
@@ -520,7 +547,7 @@
     DOM.bookBannerTitle.textContent = fullQuiz.title;
     DOM.bookBannerSubtitle.textContent = `${chapters.length} Chapters • ${fullQuiz.questions.length} Total Questions`;
 
-    renderResume(document.getElementById('chapterResume'), fullQuiz.id);
+    renderResume(document.getElementById('chapterResume'), runsFor(fullQuiz.id), fullQuiz.id);
     const due = dueQuestions(fullQuiz);
     if (due.length) {
       const btn = document.createElement('button');
@@ -585,24 +612,24 @@
     startActivity('mix', null, shuffled([...due, ...rest.slice(0,15-due.length)]));
   }
 
-  function startActivity(kind, chapter, questions, snapshot) {
+  function startActivity(kind, chapter, questions, snapshot, syncFromTab = false) {
     const book = STATE.activeBook;
     const key = runKey(book.id, kind, chapter);
-    const saved = snapshot || readSaved(key);
+    let saved = snapshot || readSaved(key);
     if (saved) {
       const lookup = new Map(book.questions.map(q => [q.id,q]));
-      const restored = saved.ids.map(id => lookup.get(id));
-      if (restored.every(Boolean) && signature(restored) === saved.signature && saved.index >= 0 &&
+      const restored = Array.isArray(saved.ids) ? saved.ids.map(id => lookup.get(id)) : [];
+      if (restored.every(Boolean) && signature(restored) === saved.signature && Number.isInteger(saved.index) && saved.index >= 0 &&
           saved.index < restored.length && Array.isArray(saved.answers) &&
-          [saved.index,saved.index + 1].includes(saved.answers.length)) {
+          [saved.index,saved.index + 1].includes(saved.answers.length) &&
+          saved.answers.every(answer => typeof answer?.isCorrect === 'boolean')) {
         questions = restored;
       } else {
         save(key, null);
-        alert('This book changed since the quiz was saved. Choose an activity to start with the updated questions.');
-        renderHub(); showView('hub'); return;
+        saved = null;
       }
     }
-    if (!questions?.length) return;
+    if (!questions?.length) return false;
     const id = kind === 'chapter' ? `${book.id}::${chapter}` : kind === 'mix' ? `${book.id}::Quick Mix` : book.id;
     STATE.currentQuiz = {...book, id, questions};
     STATE.activeChapter = chapter;
@@ -616,7 +643,8 @@
     for (const answer of STATE.answeredQuestions) countAnswer(answer.isCorrect);
     showView('quiz');
     renderQuestion(saved);
-    if (!saved) saveRun();
+    if (!syncFromTab) saveRun();
+    return true;
   }
 
   function countAnswer(correct) {
@@ -946,8 +974,10 @@
       if (event.key === 'sciquiz_scores') STATE.scores = Object.assign(Object.create(null), readSaved(event.key));
       if (event.key === currentKey && DOM.viewQuiz.classList.contains('active')) {
         const saved = readSaved(currentKey);
-        if (saved) startActivity(saved.kind, saved.chapter, null, saved);
-        else { renderHub(); showView('hub'); }
+        if (!saved || !startActivity(saved.kind, saved.chapter, null, saved, true)) {
+          renderHub();
+          showView('hub');
+        }
       } else if (event.key?.startsWith(runPrefix) || event.key === 'sciquiz_scores') {
         if (DOM.viewHub.classList.contains('active')) renderHub();
         else if (DOM.viewChapters.classList.contains('active') && STATE.activeBook) {

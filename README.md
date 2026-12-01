@@ -210,4 +210,4 @@ Register the book in `quizzes/index.json`, run `python3 tools/quiz_creator.py re
 - **Audio Toggle**: Easy mute/unmute button in the top bar.
 - **Best Scores Saved**: Keeps track of highest score and completion date for every quiz.
 
-Quiz progress is saved on this device. Use **Save & exit** or the home button, then choose **Continue** to restore the order, position, typed answer, and feedback. Each book card shows completed and mastered chapters. A chapter is mastered at 80% or higher. Review rounds and optional follow-ups do not change chapter best scores.
+Quiz progress is saved on this device. Tap a book to resume its most recent unfinished chapter, Quick Mix, or practice round at the same question, with your answers and feedback restored. Between chapters, tapping the book starts the first unfinished chapter in book order. Use **All chapters** to pick a different chapter. Each book card shows completed and mastered chapters. A chapter is mastered at 80% or higher. Review rounds and optional follow-ups do not change chapter best scores.
