@@ -75,6 +75,11 @@
             <span>🚩</span> Sync Bug Reports (<span id="pendingReportsCount">0</span>)
           </button>
         </div>
+        <footer class="sync-footer" aria-label="App update information">
+          <p>Last synced online: <time id="lastSyncedOnline">Not yet synced</time></p>
+          <p>Software last updated: <time id="softwareUpdated">Checking…</time> <span id="softwareVersion"></span></p>
+          <p id="syncStatus" role="status" aria-live="polite"></p>
+        </footer>
       </section>
 
       <!-- ================= VIEW 1.5: CHAPTER SELECTOR ================= -->

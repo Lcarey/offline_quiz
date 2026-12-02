@@ -1240,3 +1240,7 @@ body {
 .notice { padding: 12px; margin-bottom: 12px; color: #fde68a; }
 .guide-step a { color: #7dd3fc; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sync-footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; text-align: center; }
+.sync-footer p { margin: 4px 0; }
+.sync-footer time { color: var(--text-main); }
+.sync-footer #syncStatus:empty { display: none; }

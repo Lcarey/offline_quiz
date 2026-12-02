@@ -23,6 +23,7 @@
     baseCount: 0,
     kind: 'book',
     isAnswered: false,
+    updatePending: false,
     audioCtx: null
   };
 
@@ -375,6 +376,7 @@
       heading.focus({preventScroll: true});
     }
     window.scrollTo(0, 0);
+    if (viewId === 'hub' && STATE.updatePending) window.location.reload();
   }
 
   // ================= 7. QUIZ LOADING & REGISTRATION =================
@@ -1485,6 +1487,60 @@
   }
 
   // ================= 12. SERVICE WORKER REGISTRATION =================
+  const syncTimeKey = 'sciquiz_last_synced_online';
+
+  function displayTimestamp(id, value, fallback) {
+    const element = document.getElementById(id);
+    const date = new Date(value || '');
+    if (Number.isNaN(date.getTime())) {
+      element.textContent = fallback;
+      element.removeAttribute('datetime');
+      return;
+    }
+    element.dateTime = date.toISOString();
+    element.title = date.toISOString();
+    element.textContent = new Intl.DateTimeFormat(undefined, {
+      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
+      second: '2-digit', timeZoneName: 'short'
+    }).format(date);
+  }
+
+  async function loadReleaseInfo() {
+    displayTimestamp('lastSyncedOnline', readSaved(syncTimeKey), 'Not yet synced');
+    try {
+      // The service worker serves the release belonging to this cached app.
+      const response = await fetch('release.json');
+      if (!response.ok) throw new Error('Release information unavailable');
+      const release = await response.json();
+      displayTimestamp('softwareUpdated', release.updatedAt, 'Unavailable');
+      document.getElementById('softwareVersion').textContent = `(v${release.version})`;
+    } catch {
+      document.getElementById('softwareUpdated').textContent = 'Unavailable';
+    }
+  }
+
+  function workerStatus(worker, type) {
+    return new Promise((resolve, reject) => {
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => { channel.port1.close(); reject(new Error('Sync check timed out')); }, 15000);
+      channel.port1.onmessage = event => {
+        clearTimeout(timer);
+        channel.port1.close();
+        resolve(event.data);
+      };
+      worker.postMessage({type}, [channel.port2]);
+    });
+  }
+
+  function showSyncStatus(status) {
+    if (status.lastSyncedAt) {
+      save(syncTimeKey, status.lastSyncedAt);
+      displayTimestamp('lastSyncedOnline', status.lastSyncedAt, 'Not yet synced');
+    }
+    setOfflineStatus(status.offlineReady, status.offlineReady ? 'Offline Ready' : 'Online Only',
+      status.offlineReady ? 'Books and app are saved for offline use' : 'Offline download is incomplete');
+  }
+
   function setOfflineStatus(ready, labelText, titleText) {
     if (!DOM.offlineStatusPill) return;
     const dot = DOM.offlineStatusPill.querySelector('.status-dot');
@@ -1506,21 +1562,54 @@
       return;
     }
 
-    setOfflineStatus(false, 'Caching...', 'Caching quizzes for offline use');
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then((reg) => {
-          console.log('[PWA] Service Worker registered:', reg.scope);
-          return navigator.serviceWorker.ready;
-        })
-        .then(() => {
-          setOfflineStatus(true, 'Offline Ready', 'Cached for 100% offline usage on iPad');
-        })
-        .catch((err) => {
-          console.warn('[PWA] ServiceWorker registration failed:', err);
-          setOfflineStatus(false, 'Online Only', 'Offline caching failed');
-        });
+    let registration;
+    let checking = false;
+    let controller = navigator.serviceWorker.controller;
+    const statusText = document.getElementById('syncStatus');
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      const previous = controller;
+      controller = navigator.serviceWorker.controller;
+      if (!previous) return;
+      STATE.updatePending = true;
+      statusText.textContent = 'Software update ready. It will apply when you return to the home screen.';
+      if (DOM.viewHub.classList.contains('active')) window.location.reload();
     });
+
+    async function checkForUpdates() {
+      if (!registration || checking || !navigator.onLine || STATE.updatePending) return;
+      checking = true;
+      statusText.textContent = 'Checking for updates…';
+      try {
+        await registration.update();
+        const status = await workerStatus(navigator.serviceWorker.controller || registration.active, 'SYNC_ONLINE');
+        showSyncStatus(status);
+        if (!STATE.updatePending) statusText.textContent = status.updateAvailable
+          ? 'Downloading a software update…' : status.synced ? '' : 'Could not sync online. Last successful sync shown above.';
+      } catch {
+        if (!STATE.updatePending) statusText.textContent = 'Could not sync online. Last successful sync shown above.';
+      } finally { checking = false; }
+    }
+
+    async function start() {
+      setOfflineStatus(false, 'Caching...', 'Caching quizzes for offline use');
+      try {
+        registration = await navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'});
+        await navigator.serviceWorker.ready;
+        const status = await workerStatus(navigator.serviceWorker.controller || registration.active, 'GET_SYNC_STATUS');
+        showSyncStatus(status);
+        await checkForUpdates();
+      } catch (err) {
+        console.warn('[PWA] ServiceWorker registration failed:', err);
+        setOfflineStatus(false, 'Online Only', 'Offline caching failed');
+      }
+    }
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, {once: true});
+    window.addEventListener('online', checkForUpdates);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkForUpdates();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) checkForUpdates(); });
   }
 
   // ================= 13. INIT =================
@@ -1529,6 +1618,7 @@
     setupEvents();
     updatePendingReportsUI();
     loadQuizzes();
+    loadReleaseInfo();
     registerServiceWorker();
   }
 
