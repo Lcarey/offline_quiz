@@ -59,6 +59,46 @@ const QuizRules = (() => {
 
   const hasText = value => typeof value === 'string' && value.trim().length > 0;
   const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const coreQuestions = book => book.questions.filter(q => !q.recovery);
+  const topicKey = q => JSON.stringify([q.chapter || 'General', q.topic]);
+  const recoveryPool = (book, q) => q.topic ? book.questions.filter(candidate =>
+    candidate.recovery && topicKey(candidate) === topicKey(q)) : [];
+
+  // Rebuild mastery from the answer log, so reloads and other tabs use the same rules.
+  function mastery(book, questions, answers, baseCount, enabled = true) {
+    const groups = new Map();
+    const availableTopics = new Set(book.questions.filter(q => q.recovery).map(topicKey));
+    let score = 0;
+    answers.forEach((answer, i) => {
+      const q = questions[i];
+      if (i < baseCount && answer.isCorrect) { score++; return; }
+      if (!enabled || !q.topic || !availableTopics.has(topicKey(q))) return;
+      const key = topicKey(q);
+      if (!groups.has(key)) groups.set(key, {question: q, remaining: 0, missed: 0});
+      const group = groups.get(key);
+      if (!answer.isCorrect) {
+        group.remaining += 2;
+        if (i < baseCount) group.missed++;
+      } else if (i >= baseCount) group.remaining = Math.max(0, group.remaining - 1);
+    });
+    for (const group of groups.values()) if (!group.remaining) score += group.missed;
+    return {score, total: baseCount, pending: [...groups.values()].filter(g => g.remaining > 0),
+      remaining: [...groups.values()].reduce((sum, g) => sum + g.remaining, 0)};
+  }
+
+  function nextRecovery(book, questions, answers, baseCount, enabled = true) {
+    const group = mastery(book, questions, answers, baseCount, enabled).pending[0];
+    if (!group) return null;
+    const uses = new Map();
+    for (const q of questions) uses.set(q.id, (uses.get(q.id) || 0) + 1);
+    const pool = recoveryPool(book, group.question);
+    // Use every fresh question before recycling. Avoid an immediate repeat on a new cycle.
+    const last = questions.at(-1)?.id;
+    pool.sort((a,b) => (uses.get(a.id) || 0) - (uses.get(b.id) || 0) ||
+      Number(a.id === last) - Number(b.id === last));
+    return pool[0];
+  }
+
   function validate(book) {
     const issues = [];
     if (!isRecord(book)) return ['The quiz must be a JSON object.'];
@@ -79,6 +119,9 @@ const QuizRules = (() => {
       if (!hasText(q.question)) error('needs question text.');
       if (!hasText(q.explanation)) error('needs an explanation.');
       if (['hint','chapter'].some(key => q[key] !== undefined && typeof q[key] !== 'string')) error('needs text for its hint and chapter.');
+      if (q.topic !== undefined && !hasText(q.topic)) error('needs a nonempty topic.');
+      if (q.recovery !== undefined && typeof q.recovery !== 'boolean') error('needs a boolean recovery flag.');
+      if (q.recovery && (!hasText(q.topic) || !hasText(q.chapter))) error('needs a chapter and topic for recovery.');
       if (q.diagram !== undefined && (typeof q.diagram !== 'string' || !Object.hasOwn(diagrams,q.diagram))) error('uses an unknown diagram.');
       if (q.type === 'multiple_choice') {
         if (!Array.isArray(q.options) || q.options.length < 2 || !q.options.every(hasText)) error('needs at least two nonempty choices.');
@@ -99,7 +142,13 @@ const QuizRules = (() => {
         }
       }
     });
+    const coreTopics = new Set(book.questions.filter(q => isRecord(q) && !q.recovery && hasText(q.chapter) && hasText(q.topic)).map(topicKey));
+    book.questions.forEach((q,i) => {
+      if (isRecord(q) && q.recovery && hasText(q.chapter) && hasText(q.topic) && !coreTopics.has(topicKey(q))) {
+        issues.push(`Question ${i + 1} needs a main question with the same chapter and topic.`);
+      }
+    });
     return issues;
   }
-  return { matches, validate, diagrams, setUnits };
+  return { matches, validate, diagrams, setUnits, coreQuestions, recoveryPool, mastery, nextRecovery };
 })();

@@ -9,7 +9,7 @@
       "author": "Larry Gonick & Art Huffman",
       "icon": "⚡",
       "color": "#3B82F6",
-      "questionCount": 360,
+      "questionCount": 1440,
       "book": "The cartoon guide to physics by Huffman, Art Gonick, Larry",
       "chapters": [
         "Chapter 1: Motion",
@@ -36,7 +36,9 @@
         "Chapter 22: AC and DC",
         "Chapter 23: Maxwell’s Equations and Light",
         "Chapter 24: Quantum Electrodynamics"
-      ]
+      ],
+      "coreQuestionCount": 360,
+      "recoveryQuestionCount": 1080
     },
     {
       "id": "genetics",
@@ -46,7 +48,7 @@
       "author": "Larry Gonick & Mark Wheelis",
       "icon": "🧬",
       "color": "#10B981",
-      "questionCount": 195,
+      "questionCount": 780,
       "book": "The cartoon guide to genetics by Larry Gonick & Mark Wheelis",
       "chapters": [
         "Chapter 1: Early Ideas About Heredity",
@@ -62,7 +64,9 @@
         "Chapter 11: Translation and Gene Expression",
         "Chapter 12: Mutations and Gene Regulation",
         "Chapter 13: Genetic Engineering and Its Implications"
-      ]
+      ],
+      "coreQuestionCount": 195,
+      "recoveryQuestionCount": 585
     }
   ]
 }

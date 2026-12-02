@@ -62,7 +62,7 @@ For local development, run `python3 serve.py` and open `http://localhost:8080/` 
 Two comprehensive, age-appropriate quizzes are pre-loaded in the app, directly based on the books in `books/`:
 
 ### 1. *The Cartoon Guide to Physics* (by Larry Gonick & Art Huffman)
-- **360 questions across 24 chapters** (260 multiple choice and 100 short answer)
+- **360 main questions across 24 chapters**, plus **1,080 topic recovery questions** (45 extra per chapter).
 - **Topics**:
   - Galileo's inclined planes and "diluting gravity"
   - Inertia and Newton's First Law
@@ -79,7 +79,7 @@ Two comprehensive, age-appropriate quizzes are pre-loaded in the app, directly b
   - Maxwell's electromagnetic wave theory of light
 
 ### 2. *The Cartoon Guide to Genetics* (by Larry Gonick & Mark Wheelis)
-- **195 questions across 13 chapters** (121 multiple choice and 74 short answer)
+- **195 main questions across 13 chapters**, plus **585 topic recovery questions** (45 extra per chapter).
 - **Topics**:
   - Gregor Mendel's monastery garden and pea plants (*Pisum sativum*)
   - Dominant vs. Recessive traits
@@ -109,6 +109,27 @@ The framework supports two core question types:
 Word answers use case-insensitive matching and ignore leading articles. Add `"matchMode": "caseSensitive"` when capitalization conveys meaning, such as `aa` in a pea cross. Use `"matchMode": "quantity"` for signed measurements and case-sensitive unit symbols. Decimal forms and superscript powers are normalized. The shared `quizzes/units.json` table converts compatible units. For example, `6 m/s`, `600 cm/s`, and `21.6 km/h` all match a key of `6 m/s`. List additional accepted spellings in `acceptedAnswers`. Include a bare number when the prompt supplies the unit and you want to accept it.
 
 Set `diagram` to `electric-field` or `pea-cross` to show a bundled illustration with a text description. To respond to a particular misconception, attach a `followUps` array to a multiple-choice question. Each entry specifies the zero-based wrong `choice`, targeted `feedback`, and the `questionId` of another multiple-choice item in the same book. An optional `reflection` asks the learner to explain their reasoning before uncovering the worked answer. Follow-ups are unscored. See `phys_29` and `gen_52` for examples.
+
+### Perfect scores through topic recovery
+
+Each bundled chapter starts with its original 15 questions. A mistake adds a requirement to answer **two extra questions correctly on the same chapter topic**. Recovery questions appear after the main questions, drawn from the chapter's separate pool of 45. A wrong recovery answer adds two more required correct answers; it does not remove a previous correct answer. Correct main answers and answers on other topics do not satisfy recovery requirements. Fresh recovery questions are used before recycling the least-used questions if a topic's pool runs out.
+
+When all recovery requirements are met, missed main questions earn full credit: the chapter can finish at **15/15 (100%)**. The result still shows the original mistakes, the number of recovery answers, and the actual count of correct responses. **Hints never reduce the score or add recovery questions.** The answer log, current recovery question and open hint are saved for resuming, including offline.
+
+To author a recovery pool, add a nonempty `topic` to related main questions, and mark additional questions with `"recovery": true` plus the same `chapter` and `topic`. Reserved questions stay out of initial chapter quizzes and fresh Quick Mix selections. Imported quizzes without recovery pools keep ordinary scoring. Dedicated missed-question practice and optional misconception follow-ups remain unscored toward chapter bests.
+
+The authored situations and worked numeric examples live in `tools/generate_recovery.py`. To rebuild the bundled pools:
+
+```bash
+python3 tools/generate_recovery.py
+python3 tools/quiz_creator.py refresh-catalog
+python3 tools/quiz_creator.py validate-all
+node --test tests/quiz-rules.test.cjs
+```
+
+The generator preserves all main question IDs and produces deterministic recovery IDs. Supporting references for the science include [NHGRI's genetics glossary](https://www.genome.gov/genetics-glossary), [NCBI's molecular biology glossary](https://www.ncbi.nlm.nih.gov/books/NBK21052/), and [OpenStax's treatment of induction and generators](https://openstax.org/books/college-physics-2e/pages/23-5-electric-generators).
+
+For the optional browser checks, run `python3 serve.py`, install Playwright outside the repository with `npm install --prefix /tmp/sciquiz-browser-check playwright`, then run `NODE_PATH=/tmp/sciquiz-browser-check/node_modules node tests/recovery.browser.cjs`. These checks use installed Chrome and exercise hints, recovery mistakes, reloads, retakes, older saved runs and offline completion. `QUIZ_URL` can select another local port.
 
 ---
 
@@ -209,5 +230,6 @@ Register the book in `quizzes/index.json`, run `python3 tools/quiz_creator.py re
 - **Review Missed Questions**: After a quiz, compare your answers with the explanations and practice up to five missed questions. Misses are due again after one day. Later Quick Mix rounds prioritize up to three due items. Correct answers on due reviews move to three days, then seven days, then leave the review list.
 - **Audio Toggle**: Easy mute/unmute button in the top bar.
 - **Best Scores Saved**: Keeps track of highest score and completion date for every quiz.
+- **Recoverable Perfect Scores**: Two correct topic recovery answers per mistake can restore full credit, with free hints throughout.
 
 Quiz progress is saved on this device. Tap a book to resume its most recent unfinished chapter, Quick Mix, or practice round at the same question, with your answers and feedback restored. Between chapters, tapping the book starts the first unfinished chapter in book order. Use **All chapters** to pick a different chapter. Each book card shows completed and mastered chapters. A chapter is mastered at 80% or higher. Review rounds and optional follow-ups do not change chapter best scores.

@@ -107,6 +107,12 @@ def validate_quiz(data: dict, filename: str = "") -> tuple[bool, list[str]]:
         for key in ("hint", "chapter"):
             if key in q and not isinstance(q[key], str):
                 errors.append(f"{label} needs text for {key}.")
+        if "topic" in q and not text(q["topic"]):
+            errors.append(f"{label} needs a nonempty topic.")
+        if "recovery" in q and type(q["recovery"]) is not bool:
+            errors.append(f"{label} needs a boolean recovery flag.")
+        if q.get("recovery") and (not text(q.get("chapter")) or not text(q.get("topic"))):
+            errors.append(f"{label} needs a chapter and topic for recovery.")
         if "diagram" in q and q["diagram"] not in ("electric-field", "pea-cross"):
             errors.append(f"{label} uses an unknown diagram.")
         options = q.get("options")
@@ -139,6 +145,13 @@ def validate_quiz(data: dict, filename: str = "") -> tuple[bool, list[str]]:
                     errors.append(f"{label} has an invalid follow-up.")
                 else:
                     choices.add(choice)
+    core_topics = {(q.get("chapter"), q.get("topic")) for q in questions
+                   if isinstance(q, dict) and not q.get("recovery")
+                   and text(q.get("chapter")) and text(q.get("topic"))}
+    for index, q in enumerate(questions, 1):
+        if isinstance(q, dict) and q.get("recovery") and text(q.get("chapter")) and text(q.get("topic")):
+            if (q["chapter"], q["topic"]) not in core_topics:
+                errors.append(f"Question {index} needs a main question with the same chapter and topic.")
     return not errors, errors
 
 
@@ -166,6 +179,8 @@ def cmd_validate(args):
 
 def catalog_counts(book):
     return {"questionCount": len(book["questions"]),
+            "coreQuestionCount": sum(not q.get("recovery", False) for q in book["questions"]),
+            "recoveryQuestionCount": sum(q.get("recovery", False) for q in book["questions"]),
             "chapters": list(dict.fromkeys(q.get("chapter") or "General" for q in book["questions"]))}
 
 

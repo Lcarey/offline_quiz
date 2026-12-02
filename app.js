@@ -17,12 +17,11 @@
     activeBook: null,
     activeChapter: null,
     currentQuestionIndex: 0,
-    currentScore: 0,
     currentStreak: 0,
     maxStreak: 0,
     answeredQuestions: [],
+    baseCount: 0,
     kind: 'book',
-    runSignature: '',
     isAnswered: false,
     audioCtx: null
   };
@@ -222,7 +221,8 @@
     const {activeBook, currentQuiz, activeChapter, currentQuestionIndex, kind} = STATE;
     const snapshot = {
       bookId: activeBook.id, kind, chapter: activeChapter, ids: currentQuiz.questions.map(q => q.id),
-      signature: STATE.runSignature, index: currentQuestionIndex, answers: STATE.answeredQuestions,
+      signature: signature(currentQuiz.questions), baseCount: STATE.baseCount,
+      index: currentQuestionIndex, answers: STATE.answeredQuestions,
       draft: DOM.shortAnswerInput.value, hintOpen: !DOM.hintContent.classList.contains('hidden'), updated: Date.now()
     };
     return save(runKey(activeBook.id, kind, activeChapter), snapshot);
@@ -443,7 +443,9 @@
       const btn = document.createElement('button');
       btn.className = 'btn btn-secondary';
       const name = run.kind === 'chapter' ? run.chapter : {mix:'Quick Mix',practice:'Missed questions',book:'Quiz'}[run.kind];
-      btn.textContent = `Continue ${bookId ? '' : meta.title + ' · '}${name} · question ${run.index + 1} of ${run.ids.length}`;
+      const position = run.baseCount && run.index >= run.baseCount
+        ? 'topic recovery' : `question ${run.index + 1} of ${run.baseCount || run.ids.length}`;
+      btn.textContent = `Continue ${bookId ? '' : meta.title + ' · '}${name} · ${position}`;
       btn.addEventListener('click', () => openBook(meta, {preferredRun: run}));
       container.append(btn);
     });
@@ -477,7 +479,7 @@
         <p class="quiz-card-subtitle">${escapeText(q.subtitle || q.author)}</p></div></div>
         ${q.description && q.description !== q.title ? `<p class="quiz-card-desc">${escapeText(q.description)}</p>` : ''}
         <div class="quiz-card-footer"><div class="quiz-card-meta">
-        <span class="quiz-meta-count">${q.questions?.length ?? q.questionCount} questions${multi ? ' · ' + chapters.length + ' chapters' : ''}</span>
+        <span class="quiz-meta-count">${q.questions ? QuizRules.coreQuestions(q).length : (q.coreQuestionCount ?? q.questionCount)} quiz questions${multi ? ' · ' + chapters.length + ' chapters' : ''}${(q.recoveryQuestionCount || q.questions?.some(item => item.recovery)) ? ' · topic recovery included' : ''}</span>
         <span class="quiz-meta-score">${escapeText(progress)}</span></div>
         <button class="btn btn-primary btn-sm">${action} →</button>
         ${canBrowse ? `<button class="btn btn-secondary btn-sm" data-browse>${multi ? 'All chapters' : 'All activities'}</button>` : ''}</div>`;
@@ -496,7 +498,7 @@
   // ================= 7.5 CHAPTER SELECTOR =================
   function getChaptersFromBook(fullQuiz) {
     const map = new Map();
-    fullQuiz.questions.forEach(q => {
+    QuizRules.coreQuestions(fullQuiz).forEach(q => {
       if (!q || typeof q !== 'object') return;
       const ch = q.chapter || 'General';
       if (!map.has(ch)) map.set(ch, []);
@@ -524,7 +526,7 @@
           if (startActivity(run.kind, run.chapter, null, run)) return;
         }
         if (chapters.length <= 1 && !dueQuestions(fullQuiz).length) {
-          startActivity('book', null, fullQuiz.questions);
+          startActivity('book', null, QuizRules.coreQuestions(fullQuiz));
           return;
         }
         const unfinished = chapters.filter(ch => !STATE.scores[`${fullQuiz.id}::${ch.name}`]);
@@ -545,7 +547,7 @@
   function renderChapters(fullQuiz, chapters) {
     DOM.bookBannerIcon.textContent = fullQuiz.icon || '📖';
     DOM.bookBannerTitle.textContent = fullQuiz.title;
-    DOM.bookBannerSubtitle.textContent = `${chapters.length} Chapters • ${fullQuiz.questions.length} Total Questions`;
+    DOM.bookBannerSubtitle.textContent = `${chapters.length} Chapters • ${QuizRules.coreQuestions(fullQuiz).length} quiz questions • ${fullQuiz.questions.filter(q => q.recovery).length} recovery questions`;
 
     renderResume(document.getElementById('chapterResume'), runsFor(fullQuiz.id), fullQuiz.id);
     const due = dueQuestions(fullQuiz);
@@ -556,7 +558,7 @@
       btn.addEventListener('click', () => startPractice(due.slice(0,5)));
       document.getElementById('chapterResume').append(btn);
     }
-    DOM.quickMixBtn.textContent = `Quick Mix · ${Math.min(15,fullQuiz.questions.length)} questions`;
+    DOM.quickMixBtn.textContent = `Quick Mix · ${Math.min(15,QuizRules.coreQuestions(fullQuiz).length)} questions`;
     let completedCount = 0;
     DOM.chaptersGrid.innerHTML = '';
 
@@ -575,7 +577,7 @@
           <span class="chapter-status-icon" aria-hidden="true">${statusIcon}</span>
         </span>
         <span class="chapter-card-bottom">
-          <span>${ch.questions.length} Questions</span>
+          <span>${ch.questions.length} questions${fullQuiz.questions.some(q => q.recovery && q.chapter === ch.name) ? ' + topic recovery' : ''}</span>
           ${best ? `<span class="chapter-best">⭐ ${best.score}/${best.total} (${best.percent}%)</span>` : `<span>Start →</span>`}
         </span>
       `;
@@ -603,7 +605,7 @@
     const due = dueQuestions(book, history).slice(0,3);
     const selected = new Set(due.map(q => q.id));
     const fresh = [], later = [];
-    for (const q of book.questions) {
+    for (const q of QuizRules.coreQuestions(book)) {
       if (selected.has(q.id)) continue;
       if (history[q.id]) later.push(q);
       else fresh.push(q);
@@ -619,10 +621,17 @@
     if (saved) {
       const lookup = new Map(book.questions.map(q => [q.id,q]));
       const restored = Array.isArray(saved.ids) ? saved.ids.map(id => lookup.get(id)) : [];
-      if (restored.every(Boolean) && signature(restored) === saved.signature && Number.isInteger(saved.index) && saved.index >= 0 &&
+      // Old runs predate topic metadata. Match their original content without those new fields.
+      const legacy = saved.baseCount === undefined && signature(restored.map(q => {
+        if (!q) return q;
+        const {topic, recovery, ...original} = q;
+        return original;
+      })) === saved.signature;
+      if (restored.length && restored.every(Boolean) && (signature(restored) === saved.signature || legacy) && Number.isInteger(saved.index) && saved.index >= 0 &&
           saved.index < restored.length && Array.isArray(saved.answers) &&
           [saved.index,saved.index + 1].includes(saved.answers.length) &&
-          saved.answers.every(answer => typeof answer?.isCorrect === 'boolean')) {
+          saved.answers.every(answer => typeof answer?.isCorrect === 'boolean') &&
+          (saved.baseCount === undefined || (Number.isInteger(saved.baseCount) && saved.baseCount > 0 && saved.baseCount <= restored.length))) {
         questions = restored;
       } else {
         save(key, null);
@@ -631,13 +640,12 @@
     }
     if (!questions?.length) return false;
     const id = kind === 'chapter' ? `${book.id}::${chapter}` : kind === 'mix' ? `${book.id}::Quick Mix` : book.id;
-    STATE.currentQuiz = {...book, id, questions};
+    STATE.currentQuiz = {...book, id, questions: questions.slice()};
     STATE.activeChapter = chapter;
     STATE.kind = kind;
-    STATE.runSignature = saved?.signature || signature(questions);
     STATE.currentQuestionIndex = saved?.index ?? 0;
     STATE.answeredQuestions = saved?.answers ?? [];
-    STATE.currentScore = 0;
+    STATE.baseCount = saved?.baseCount ?? questions.length;
     STATE.currentStreak = 0;
     STATE.maxStreak = 0;
     for (const answer of STATE.answeredQuestions) countAnswer(answer.isCorrect);
@@ -648,20 +656,27 @@
   }
 
   function countAnswer(correct) {
-    if (correct) STATE.currentScore++;
     STATE.currentStreak = correct ? STATE.currentStreak + 1 : 0;
     STATE.maxStreak = Math.max(STATE.maxStreak, STATE.currentStreak);
+  }
+
+  function currentMastery() {
+    return QuizRules.mastery(STATE.activeBook, STATE.currentQuiz.questions,
+      STATE.answeredQuestions, STATE.baseCount, STATE.kind !== 'practice');
   }
 
   function updateQuizTopBar() {
     const total = STATE.currentQuiz.questions.length;
     const current = STATE.currentQuestionIndex + 1;
-    DOM.quizProgressText.textContent = `Question ${current} of ${total}`;
+    const mastery = currentMastery();
+    DOM.quizProgressText.textContent = current > STATE.baseCount
+      ? `Topic recovery · ${mastery.remaining} correct answers still needed`
+      : `Question ${current} of ${STATE.baseCount}${mastery.remaining ? ` · ${mastery.remaining} recovery answers needed` : ''}`;
     
-    const pct = STATE.answeredQuestions.length / total * 100;
+    const pct = STATE.answeredQuestions.length / (total + mastery.remaining) * 100;
     DOM.progressBarFill.style.width = `${pct}%`;
 
-    DOM.currentScoreDisplay.textContent = `⭐ ${STATE.currentScore}`;
+    DOM.currentScoreDisplay.textContent = `⭐ ${mastery.score}/${mastery.total}`;
 
     if (STATE.currentStreak >= 2) {
       DOM.quizStreakBadge.classList.remove('hidden');
@@ -685,6 +700,10 @@
 
     DOM.chapterBadge.textContent = q.chapter || `Question ${STATE.currentQuestionIndex + 1}`;
     DOM.qTypeBadge.textContent = q.type === 'short_answer' ? 'Fill in the blank' : 'Multiple Choice';
+    document.getElementById('masteryHelp').textContent = STATE.kind !== 'practice' && QuizRules.recoveryPool(STATE.activeBook, q).length
+      ? 'Hints are free. After a mistake, two correct answers on the same topic earn back full credit.'
+      : 'Hints are free and never reduce your score.';
+    if (STATE.currentQuestionIndex >= STATE.baseCount) DOM.qTypeBadge.textContent = `Topic recovery · ${q.topic}`;
     DOM.questionText.textContent = q.question;
     const diagram = QuizRules.diagrams[q.diagram];
     const image = document.getElementById('questionDiagram');
@@ -771,7 +790,14 @@
       DOM.submitShortAnswerBtn.disabled = true;
     }
     const branch = q.followUps?.find(f => f.choice === answer.choice);
-    const feedback = answer.isCorrect ? q.explanation : `Correct answer: ${correct}.\n\n${branch?.feedback || q.explanation}`;
+    let feedback = answer.isCorrect ? q.explanation : `Correct answer: ${correct}.\n\n${branch?.feedback || q.explanation}`;
+    if (STATE.kind !== 'practice' && QuizRules.recoveryPool(STATE.activeBook, q).length) {
+      if (!answer.isCorrect) feedback += `\n\nYou can still earn 100%! Answer two more questions correctly about ${q.topic}.${STATE.currentQuestionIndex < STATE.baseCount ? ' Recovery comes after the main questions.' : ''}`;
+      else if (STATE.currentQuestionIndex >= STATE.baseCount) {
+        const remaining = currentMastery().remaining;
+        feedback += remaining ? `\n\n${remaining} more correct recovery ${remaining === 1 ? 'answer' : 'answers'} needed.` : '\n\nRecovery complete! You have earned full credit.';
+      }
+    }
     showFeedback(answer.isCorrect, feedback);
     DOM.chatgptExplainBtn.classList.toggle('hidden', !navigator.onLine);
     renderFollowUp(branch,answer);
@@ -843,11 +869,18 @@
     DOM.feedbackTitle.tabIndex = -1;
 
     const isLast = (STATE.currentQuestionIndex >= STATE.currentQuiz.questions.length - 1);
-    DOM.nextQuestionBtn.textContent = isLast ? 'Finish & See Score 🏆' : 'Next Question →';
+    DOM.nextQuestionBtn.textContent = isLast && currentMastery().remaining
+      ? 'Continue Topic Recovery →' : isLast ? 'Finish & See Score 🏆' : 'Next Question →';
   }
 
   function nextQuestion() {
+    if (!STATE.isAnswered) return;
     Sound.click();
+    if (STATE.currentQuestionIndex === STATE.currentQuiz.questions.length - 1) {
+      const next = QuizRules.nextRecovery(STATE.activeBook, STATE.currentQuiz.questions,
+        STATE.answeredQuestions, STATE.baseCount, STATE.kind !== 'practice');
+      if (next) STATE.currentQuiz.questions.push(next);
+    }
     if (STATE.currentQuestionIndex < STATE.currentQuiz.questions.length - 1) {
       STATE.currentQuestionIndex++;
       updateQuizTopBar();
@@ -860,9 +893,9 @@
 
   // ================= 9. RESULTS & CELEBRATION =================
   function finishQuiz() {
-    const total = STATE.currentQuiz.questions.length;
-    const score = STATE.currentScore;
-    const percent = Math.round((score / total) * 100);
+    const {total, score, remaining} = currentMastery();
+    if (remaining) return;
+    const percent = score === total ? 100 : Math.min(99, Math.round((score / total) * 100));
 
     // Save high score
     STATE.scores = Object.assign(Object.create(null), readSaved('sciquiz_scores'));
@@ -879,13 +912,17 @@
 
     DOM.resultsScore.textContent = `${score}/${total}`;
     DOM.resultsPercent.textContent = `${percent}%`;
-    DOM.resultsCorrect.textContent = `${score}`;
+    DOM.resultsCorrect.textContent = `${STATE.answeredQuestions.filter(a => a.isCorrect).length}`;
+    const recoveryCount = STATE.answeredQuestions.length - STATE.baseCount;
+    document.getElementById('resultsRecovery').textContent = recoveryCount
+      ? `Full credit includes ${recoveryCount} topic recovery answers. Hints never reduce your score.`
+      : 'Hints never reduce your score.';
     DOM.resultsStreak.textContent = `${STATE.maxStreak}`;
 
     if (percent === 100) {
       DOM.resultsEmoji.textContent = '👑';
-      DOM.resultsTitle.textContent = 'Flawless Victory!';
-      DOM.resultsSubtitle.textContent = 'You answered every single question perfectly! A true scientific genius!';
+      DOM.resultsTitle.textContent = 'Perfect Score!';
+      DOM.resultsSubtitle.textContent = recoveryCount ? 'You learned from your mistakes and mastered every topic!' : 'You mastered every question!';
       DOM.resultsRating.textContent = 'Genius';
       Sound.fanfare();
       Confetti.start();
@@ -1071,7 +1108,7 @@
     // Results Actions
     DOM.retryQuizBtn.addEventListener('click', () => {
       Sound.click();
-      startActivity(STATE.kind, STATE.activeChapter, STATE.currentQuiz.questions);
+      startActivity(STATE.kind, STATE.activeChapter, STATE.currentQuiz.questions.slice(0, STATE.baseCount));
     });
 
     document.getElementById('practiceMissedBtn').addEventListener('click', () => {

@@ -131,6 +131,14 @@
                 }
               }
             }
+          },
+          "topic": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "recovery": {
+            "type": "boolean",
+            "description": "Reserved for topic recovery; excluded from the initial quiz."
           }
         },
         "allOf": [
@@ -161,6 +169,30 @@
                 "required": [
                   "followUps"
                 ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "recovery": {
+                  "const": true
+                }
+              },
+              "required": [
+                "recovery"
+              ]
+            },
+            "then": {
+              "required": [
+                "chapter",
+                "topic"
+              ],
+              "properties": {
+                "chapter": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
               }
             }
           }
